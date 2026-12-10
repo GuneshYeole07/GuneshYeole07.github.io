@@ -30,10 +30,10 @@ a{color:inherit}
 .band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
 h1{font-size:clamp(46px,7.4vw,104px);font-weight:900;text-shadow:0 4px 40px rgba(0,0,0,.45)}
-h2{font-size:clamp(36px,4.8vw,64px);font-weight:900;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+h2{font-size:clamp(36px,4.8vw,64px);font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 24px rgba(0,0,0,.8)}
 h3{font-size:22px;font-weight:800}
 p{margin:0}
-.lead{font-size:clamp(17px,1.4vw,19px);color:#e1e6ed;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 28px rgba(0,0,0,.85)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:#eef1f5;font-weight:500;text-shadow:0 0 2px #000,0 1px 3px #000,0 2px 10px rgba(0,0,0,.95),0 0 30px rgba(0,0,0,.9)}
 .glass .lead{text-shadow:none}
 .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:24px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
@@ -154,7 +154,7 @@ nav.hide{transform:translateY(-140%)}
 .num b{display:block;font-size:clamp(52px,7vw,96px);font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#ffcfb2);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num span{color:var(--mute);font-weight:600}
 .proc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
-.ptitle{position:sticky;top:120px}
+.ptitle{position:sticky;top:120px;padding:clamp(22px,3vw,36px)}
 .ptitle .lead{margin-top:18px}
 .steps{position:relative;display:grid;gap:22px;padding-left:44px}
 .pline{position:absolute;left:12px;top:10px;bottom:10px;width:4px;border-radius:2px;background:rgba(255,255,255,.15)}
@@ -252,7 +252,7 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
 
 <section class="band" id="process">
   <div class="wrap proc">
-    <div class="ptitle">
+    <div class="ptitle glass">
       <h2 class="split">How we'll work together</h2>
       <p class="lead rise">No surprises. You know exactly what's happening at every step, from the first call to launch day.</p>
     </div>
@@ -298,7 +298,7 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
   </div>
 </section>
 
-<footer><span>© 2026 Gunesh Yeole · v16</span><span>Websites, CRMs and AI tools, made in Pune</span></footer>
+<footer><span>© 2026 Gunesh Yeole · v17</span><span>Websites, CRMs and AI tools, made in Pune</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
