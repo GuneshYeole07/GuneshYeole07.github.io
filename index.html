@@ -47,13 +47,13 @@ p{margin:0}
 .half.b{bottom:0;animation:splitB .9s cubic-bezier(.75,0,.2,1) 2.05s forwards}
 @keyframes splitT{to{transform:translateY(-101%)}}
 @keyframes splitB{to{transform:translateY(101%)}}
-.cn{position:absolute;left:0;right:0;height:200%;display:grid;place-items:center;align-content:center;background:radial-gradient(60% 50% at 50% 50%,#1a2030,#05070c)}
+.cn{position:absolute;left:0;right:0;height:200%;display:grid;place-items:center;align-content:center;background:radial-gradient(55% 45% at 50% 50%,#0e1320,#010204)}
 .half.t .cn{top:0}.half.b .cn{bottom:0}
 .nm{display:block;font-size:clamp(40px,8vw,110px);font-weight:900;letter-spacing:-.04em;line-height:1;text-align:center;white-space:nowrap;clip-path:inset(-40% -10% 0 -10%)}
-.nm span{display:inline-block;transform:translateY(105%);background-image:repeating-linear-gradient(0deg,transparent 0 .13em,rgba(8,12,22,.28) .13em .15em),repeating-linear-gradient(90deg,transparent 0 .11em,rgba(8,12,22,.22) .11em .125em),linear-gradient(180deg,#fff 35%,#ffcfb2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(.18);animation:rise .8s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--i)*.06s) forwards,lit .7s steps(1) calc(.95s + var(--i)*.05s) forwards}
+.nm span{display:inline-block;transform:translateY(105%);background-image:repeating-linear-gradient(0deg,transparent 0 .13em,rgba(2,4,10,.5) .13em .15em),repeating-linear-gradient(90deg,transparent 0 .11em,rgba(2,4,10,.42) .11em .125em),linear-gradient(180deg,#fff 30%,#ffb48a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(.1);animation:rise .8s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--i)*.06s) forwards,lit .7s steps(1) calc(.95s + var(--i)*.05s) forwards}
 .nm .sp{width:.26em;animation:none;transform:none}
 @keyframes rise{to{transform:none}}
-@keyframes lit{0%{filter:brightness(.18)}25%{filter:brightness(.85)}45%{filter:brightness(.35)}70%,100%{filter:brightness(1) drop-shadow(0 0 18px rgba(255,180,138,.35))}}
+@keyframes lit{0%{filter:brightness(.1)}25%{filter:brightness(.9)}45%{filter:brightness(.25)}70%,100%{filter:brightness(1.08) drop-shadow(0 0 22px rgba(255,170,120,.6))}}
 .cn>div{position:relative}
 .cn small{position:absolute;left:0;right:0;top:100%;display:block;margin-top:16px;font-size:clamp(14px,1.8vw,22px);font-weight:500;letter-spacing:.02em;color:#b3bcc9;text-align:center;opacity:0;transform:translateY(8px);animation:sub .6s ease 1.4s forwards}
 @keyframes sub{to{opacity:1;transform:none}}
