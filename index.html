@@ -298,7 +298,7 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
   </div>
 </section>
 
-<footer><span>© 2026 Gunesh Yeole · v15</span><span>Websites, CRMs and AI tools, made in Pune</span></footer>
+<footer><span>© 2026 Gunesh Yeole · v16</span><span>Websites, CRMs and AI tools, made in Pune</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -549,7 +549,6 @@ if(!still&&window.gsap&&window.ScrollTrigger){
  const steps=[...document.querySelectorAll('.step')];G.set(steps,{opacity:.35,x:20});
  steps.forEach(s=>ST.create({trigger:s,start:'top 65%',end:'bottom 35%',onToggle:self=>{if(self.isActive||self.progress>0){G.to(s,{opacity:1,x:0,duration:.6,ease:'power3.out'});s.classList.add('on')}},onLeaveBack:()=>{G.to(s,{opacity:.35,x:20,duration:.5});s.classList.remove('on')}}));
  G.fromTo('#pfill',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 65%',end:'bottom 50%',scrub:true}});
- G.from('.about .glass',{y:60,opacity:0,duration:1.2,ease:'expo.out',stagger:.15,scrollTrigger:{trigger:'.about',start:'top 85%',once:true}});
  G.from('.chips span',{y:14,opacity:0,duration:.5,ease:'back.out(2)',stagger:.025,scrollTrigger:{trigger:'#about .chips',start:'top 92%',once:true}});
  G.from('.ct',{y:50,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.ctiles',start:'top 92%',once:true}});
  document.fonts&&document.fonts.ready.then(()=>ST.refresh());
