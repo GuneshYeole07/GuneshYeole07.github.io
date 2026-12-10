@@ -298,7 +298,7 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
   </div>
 </section>
 
-<footer><span>© 2026 Gunesh Yeole</span><span>Websites, CRMs and AI tools, made in Pune</span></footer>
+<footer><span>© 2026 Gunesh Yeole · v15</span><span>Websites, CRMs and AI tools, made in Pune</span></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -398,6 +398,7 @@ document.getElementById('track').innerHTML=SV.map(v=>`
 const words=[['Websites','#ff4d42'],['Custom CRMs','#4d8bff'],['AI features','#16b36b'],['Dashboards','#ffb400'],['Web apps','#ff4d42'],['Landing pages','#4d8bff']];
 const mqh=words.map(([w,c],i)=>`<span class="${i%2?'o':''}">${w}<i style="--c:${c}"></i></span>`).join('');
 document.getElementById('mq').innerHTML=mqh+mqh;
+{const el=document.getElementById('mq');el.style.animation='none';let x=0,lt=performance.now();const tick=t=>{const half=el.scrollWidth/2,dt=Math.min(64,t-lt);lt=t;if(half>0){x-=dt*half/34000;if(-x>=half)x+=half;el.style.translate=x.toFixed(1)+'px 0'}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 document.querySelectorAll('.js-wa').forEach(a=>a.href=WA);
 const cur=document.getElementById('curtain');cur.addEventListener('click',()=>{cur.classList.add('done');introAt=Math.min(introAt,performance.now())});
 
