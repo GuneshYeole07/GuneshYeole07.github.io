@@ -38,11 +38,27 @@ p{margin:0}
 .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:24px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .w>span{display:inline-block}
-.curtain{position:fixed;inset:0;z-index:60;background:radial-gradient(60% 50% at 50% 55%,#1a2030,#05070c);display:grid;place-items:center;pointer-events:none;animation:cfade .9s ease 1s forwards}
-.curtain b{font-size:clamp(40px,8vw,110px);text-align:center;line-height:1;padding:0 6vw;font-weight:900;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 35%,#ffcfb2);-webkit-background-clip:text;background-clip:text;color:transparent;animation:cpop 1s cubic-bezier(.2,.8,.2,1)}
-.curtain small{display:block;font-size:.34em;font-weight:500;letter-spacing:.02em;margin-top:.35em;color:#b3bcc9;-webkit-text-fill-color:#b3bcc9}
-@keyframes cfade{to{opacity:0;visibility:hidden}}
-@keyframes cpop{from{opacity:0;transform:scale(.8);letter-spacing:.2em}}
+/* intro: letters rise like buildings, windows switch on, then the screen splits open onto the city */
+.curtain{position:fixed;inset:0;z-index:60;cursor:pointer;animation:cgone 0s linear 3s forwards}
+.curtain.done{display:none}
+@keyframes cgone{to{visibility:hidden;pointer-events:none}}
+.half{position:absolute;left:0;right:0;height:50%;overflow:hidden;will-change:transform}
+.half.t{top:0;animation:splitT .9s cubic-bezier(.75,0,.2,1) 2.05s forwards}
+.half.b{bottom:0;animation:splitB .9s cubic-bezier(.75,0,.2,1) 2.05s forwards}
+@keyframes splitT{to{transform:translateY(-101%)}}
+@keyframes splitB{to{transform:translateY(101%)}}
+.cn{position:absolute;left:0;right:0;height:200%;display:grid;place-items:center;align-content:center;background:radial-gradient(60% 50% at 50% 50%,#1a2030,#05070c)}
+.half.t .cn{top:0}.half.b .cn{bottom:0}
+.nm{display:block;font-size:clamp(40px,8vw,110px);font-weight:900;letter-spacing:-.04em;line-height:1;text-align:center;white-space:nowrap;clip-path:inset(-40% -10% 0 -10%)}
+.nm span{display:inline-block;transform:translateY(105%);background-image:repeating-linear-gradient(0deg,transparent 0 .13em,rgba(8,12,22,.28) .13em .15em),repeating-linear-gradient(90deg,transparent 0 .11em,rgba(8,12,22,.22) .11em .125em),linear-gradient(180deg,#fff 35%,#ffcfb2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(.18);animation:rise .8s cubic-bezier(.2,.8,.2,1) calc(.25s + var(--i)*.06s) forwards,lit .7s steps(1) calc(.95s + var(--i)*.05s) forwards}
+.nm .sp{width:.26em;animation:none;transform:none}
+@keyframes rise{to{transform:none}}
+@keyframes lit{0%{filter:brightness(.18)}25%{filter:brightness(.85)}45%{filter:brightness(.35)}70%,100%{filter:brightness(1) drop-shadow(0 0 18px rgba(255,180,138,.35))}}
+.cn>div{position:relative}
+.cn small{position:absolute;left:0;right:0;top:100%;display:block;margin-top:16px;font-size:clamp(14px,1.8vw,22px);font-weight:500;letter-spacing:.02em;color:#b3bcc9;text-align:center;opacity:0;transform:translateY(8px);animation:sub .6s ease 1.4s forwards}
+@keyframes sub{to{opacity:1;transform:none}}
+.seam{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;z-index:2;background:linear-gradient(90deg,transparent,#ffb48a 30%,#fff 50%,#ffb48a 70%,transparent);transform:scaleX(0);opacity:0;animation:seam 1s ease 1.6s forwards}
+@keyframes seam{1%{opacity:1}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--r) 0 25%,var(--b) 25% 50%,var(--g) 50% 75%,var(--a) 75%)}
 nav{position:fixed;top:14px;left:max(3vw,10px);right:max(3vw,10px);z-index:20;transition:transform .4s cubic-bezier(.2,.8,.2,1);will-change:transform;backface-visibility:hidden}
 .nav.glass{transform:translateZ(0)}
@@ -174,7 +190,7 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="scrim" aria-hidden="true"></div>
-<div class="curtain" aria-hidden="true"><b>Gunesh Yeole<small>Portfolio</small></b></div>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="half t"><div class="cn"><div><b class="nm"><span style="--i:0">G</span><span style="--i:1">u</span><span style="--i:2">n</span><span style="--i:3">e</span><span style="--i:4">s</span><span style="--i:5">h</span><span class="sp"></span><span style="--i:6">Y</span><span style="--i:7">e</span><span style="--i:8">o</span><span style="--i:9">l</span><span style="--i:10">e</span></b><small>Portfolio</small></div></div></div><div class="half b"><div class="cn"><div><b class="nm"><span style="--i:0">G</span><span style="--i:1">u</span><span style="--i:2">n</span><span style="--i:3">e</span><span style="--i:4">s</span><span style="--i:5">h</span><span class="sp"></span><span style="--i:6">Y</span><span style="--i:7">e</span><span style="--i:8">o</span><span style="--i:9">l</span><span style="--i:10">e</span></b><small>Portfolio</small></div></div></div><div class="seam"></div></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
 <nav id="nav"><div class="nav glass">
@@ -289,6 +305,7 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
 {
 const WA='https://wa.me/919172872209?text='+encodeURIComponent('Hi Gunesh, I saw your portfolio and I want to discuss a project.');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let introAt=performance.now()+2100;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const lite=matchMedia('(pointer:coarse)').matches||innerWidth<900;
 const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -378,6 +395,7 @@ const words=[['Websites','#ff4d42'],['Custom CRMs','#4d8bff'],['AI features','#1
 const mqh=words.map(([w,c],i)=>`<span class="${i%2?'o':''}">${w}<i style="--c:${c}"></i></span>`).join('');
 document.getElementById('mq').innerHTML=mqh+mqh;
 document.querySelectorAll('.js-wa').forEach(a=>a.href=WA);
+const cur=document.getElementById('curtain');cur.addEventListener('click',()=>{cur.classList.add('done');introAt=Math.min(introAt,performance.now())});
 
 /* ---------- filters ---------- */
 const tabs=document.getElementById('tabs');
@@ -469,7 +487,7 @@ const city=()=>{
   const n=sm(.06,.62,cp);U.uNight.value=n;
   U.uSkyT.value.copy(dT).lerp(nT,n);U.uSkyH.value.copy(dH).lerp(nH,n);U.uFogC.value.copy(dF).lerp(nF,n);scene.fog.color.copy(U.uFogC.value);
   U.uSun.value.set(.3,.08-.2*n,-1).normalize();
-  const pos=cP.getPoint(cp),tg=cT.getPoint(cp),e=still?1:1-Math.pow(1-Math.min(1,Math.max(0,(t-.6)/3.4)),3);
+  const pos=cP.getPoint(cp),tg=cT.getPoint(cp),e=still?1:1-Math.pow(1-Math.min(1,Math.max(0,(now-introAt)/3400)),3);
   pos.lerpVectors(start,pos,e);pos.x+=mx*8;pos.y-=my*4;cam.position.copy(pos);cam.lookAt(tg);sky.position.copy(pos);
   pm.opacity=.25+.75*(Math.sin(t*3.2)>.55?1:0);
   if(!still){const lim=HALF*G;for(let k=0;k<NC;k++){const c=cs[k];c.t+=c.v*dt;if(c.t>lim)c.t=-lim;if(c.t<-lim)c.t=lim;
@@ -505,9 +523,9 @@ if(!still&&window.gsap&&window.ScrollTrigger){
  if(window.Lenis&&!lite){lenis=new Lenis({duration:1.2,smoothWheel:true});lenis.on('scroll',ST.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
   const mq=document.getElementById('mq');let sk=0;lenis.on('scroll',e=>{const v=Math.max(-14,Math.min(14,-e.velocity*.4));if(Math.abs(v-sk)>.3){sk=v;G.to(mq,{skewX:v,duration:.5,ease:'power3.out',overwrite:true})}})}
  document.querySelectorAll('.split').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ')});
- G.from('.hero h1 .w>span',{yPercent:120,rotate:4,duration:1.3,ease:'expo.out',stagger:.06,delay:1.5});
- G.from('.avail',{y:20,opacity:0,duration:1,ease:'power3.out',delay:1.4});
- G.from('.hero .rise',{y:40,opacity:0,duration:1.1,ease:'power3.out',stagger:.15,delay:2});
+ G.from('.hero h1 .w>span',{yPercent:120,rotate:4,duration:1.3,ease:'expo.out',stagger:.06,delay:2.5});
+ G.from('.avail',{y:20,opacity:0,duration:1,ease:'power3.out',delay:2.4});
+ G.from('.hero .rise',{y:40,opacity:0,duration:1.1,ease:'power3.out',stagger:.15,delay:2.9});
  G.to('.hero .wrap',{y:-120,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  document.querySelectorAll('section .split').forEach(h=>G.from(h.querySelectorAll('.w>span'),{yPercent:120,rotate:3,duration:1.1,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:h,start:'top 88%',once:true}}));
  G.utils.toArray('section .rise').forEach(el=>G.from(el,{y:40,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
