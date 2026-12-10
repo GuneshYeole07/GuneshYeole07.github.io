@@ -38,9 +38,9 @@ p{margin:0}
 .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);border-radius:24px}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .w>span{display:inline-block}
-.curtain{position:fixed;inset:0;z-index:60;background:#05070c;display:grid;place-items:center;pointer-events:none;animation:cfade .9s ease 1s forwards}
-.curtain b{font-size:clamp(40px,8vw,110px);text-align:center;line-height:1;padding:0 6vw;font-weight:900;letter-spacing:-.04em;background:linear-gradient(90deg,var(--r),var(--b),var(--g),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent;animation:cpop 1s cubic-bezier(.2,.8,.2,1)}
-.curtain small{display:block;font-size:.4em;letter-spacing:.01em;margin-top:.25em}
+.curtain{position:fixed;inset:0;z-index:60;background:radial-gradient(60% 50% at 50% 55%,#1a2030,#05070c);display:grid;place-items:center;pointer-events:none;animation:cfade .9s ease 1s forwards}
+.curtain b{font-size:clamp(40px,8vw,110px);text-align:center;line-height:1;padding:0 6vw;font-weight:900;letter-spacing:-.04em;background:linear-gradient(180deg,#fff 35%,#ffcfb2);-webkit-background-clip:text;background-clip:text;color:transparent;animation:cpop 1s cubic-bezier(.2,.8,.2,1)}
+.curtain small{display:block;font-size:.34em;font-weight:500;letter-spacing:.02em;margin-top:.35em;color:#b3bcc9;-webkit-text-fill-color:#b3bcc9}
 @keyframes cfade{to{opacity:0;visibility:hidden}}
 @keyframes cpop{from{opacity:0;transform:scale(.8);letter-spacing:.2em}}
 .prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--r) 0 25%,var(--b) 25% 50%,var(--g) 50% 75%,var(--a) 75%)}
