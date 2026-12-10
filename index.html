@@ -166,7 +166,7 @@ a.ct:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4)}
 footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
 @media(max-width:900px){.hrow,.hs-head,.fr,.proc,.about{grid-template-columns:minmax(0,1fr)}.fr:nth-child(even) .fm{order:0}.hs-track{flex-direction:column;width:auto;padding-left:0}.svc{width:auto}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bc.wide{grid-column:span 2}.ptitle{position:static}.ctiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.nlinks{display:none}.nav{padding-left:14px;flex-wrap:nowrap;gap:10px}.nav .btn{min-height:44px;padding:0 16px;font-size:15px}.bento{grid-template-columns:minmax(0,1fr)}.bc.wide{grid-column:auto;grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}.num{border-left:0;border-top:1px solid var(--line)}.num:first-child{border-top:0}.ctiles{grid-template-columns:minmax(0,1fr)}.fact{grid-template-columns:minmax(0,1fr);gap:2px}.hero{padding-top:110px}}
-@media(max-width:900px),(pointer:coarse){.glass,.btn{backdrop-filter:none;-webkit-backdrop-filter:none}.glass{background:rgba(10,13,22,.84)}.fm .glow{display:none}h1,h2{text-shadow:0 2px 12px rgba(0,0,0,.6)}.mqw{box-shadow:none}}
+.lowfx .glass,.lowfx .btn{backdrop-filter:none;-webkit-backdrop-filter:none}.lowfx .glass{background:rgba(10,13,22,.84)}.lowfx .fm .glow{display:none}.lowfx h1,.lowfx h2{text-shadow:0 2px 12px rgba(0,0,0,.6)}.lowfx .mqw{box-shadow:none}
 @media(prefers-reduced-motion:reduce){.curtain{display:none}.mq{animation:none}.shot,nav,.step{transition:none}.avail i,.live-dot,.cue span::after{animation:none}}
 </style>
 </head>
@@ -290,7 +290,9 @@ const WA='https://wa.me/919172872209?text='+encodeURIComponent('Hi Gunesh, I saw
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const lite=matchMedia('(pointer:coarse)').matches||innerWidth<900;
-const weak=lite&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3);
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const lowfx=lite&&!ios;if(lowfx)document.documentElement.classList.add('lowfx');
+const weak=lowfx&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3);
 const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -389,7 +391,7 @@ let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e
 const city=()=>{
  const T3=THREE,cv=document.getElementById('bg'),mob=lite;
  const ren=new T3.WebGLRenderer({canvas:cv,antialias:!mob,powerPreference:'high-performance'});
- ren.setPixelRatio(Math.min(devicePixelRatio,mob?1:1.6));ren.setSize(innerWidth,innerHeight,false);
+ ren.setPixelRatio(Math.min(devicePixelRatio,mob?(ios?1.5:1):1.6));ren.setSize(innerWidth,innerHeight,false);
  const scene=new T3.Scene(),cam=new T3.PerspectiveCamera(mob?62:50,innerWidth/innerHeight,.5,2600);
  scene.fog=new T3.Fog(0xd48a64,150,900);
  const U={uNight:{value:0},uFogC:{value:new T3.Color()},uFogN:{value:150},uFogF:{value:900},uSkyT:{value:new T3.Color()},uSkyH:{value:new T3.Color()},uSun:{value:new T3.Vector3(.3,.08,-1).normalize()}};
@@ -421,7 +423,7 @@ const city=()=>{
   col*=mix(.3,1.,smoothstep(0.,14.,vW.y));
   gl_FragColor=vec4(mix(col,uFogC,smoothstep(uFogN,uFogF,vD)),1.);}`;
  let sd=5;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
- const G=14,RW=4.6,HALF=mob?8:15,inner=G-RW,bl=[];
+ const G=14,RW=4.6,HALF=mob?(ios?11:8):15,inner=G-RW,bl=[];
  for(let i=-HALF;i<HALF;i++)for(let j=-HALF;j<HALF;j++){
   const cx=i*G+G/2,cz=j*G+G/2,dd=Math.hypot(cx*.9,cz+60),down=Math.exp(-(dd*dd)/(2*85*85));
   if(Math.abs(cx)<G)continue;if(down<.08&&rnd()<.08)continue;
@@ -446,7 +448,7 @@ const city=()=>{
   float lamp=road*smoothstep(.5,0.,length(fract(vW.xz/7.)-.5));c+=lamp*uNight*vec3(.5,.32,.14)*.5+road*uNight*vec3(.06,.04,.02);
   gl_FragColor=vec4(mix(c,uFogC,smoothstep(uFogN,uFogF,vD)),1.);}`}));
  gm.rotation.x=-Math.PI/2;scene.add(gm);
- const NC=mob?90:520,cars=new T3.InstancedMesh(new T3.BoxGeometry(.5,.32,2.6),new T3.MeshBasicMaterial({color:0xffffff}),NC),cs=[];
+ const NC=mob?(ios?220:90):520,cars=new T3.InstancedMesh(new T3.BoxGeometry(.5,.32,2.6),new T3.MeshBasicMaterial({color:0xffffff}),NC),cs=[];
  const head=new T3.Color(1,.93,.78),tail=new T3.Color(1,.16,.1);
  for(let k=0;k<NC;k++){const ax=rnd()<.5?0:1,road=(Math.floor(rnd()*HALF*2)-HALF)*G,dir=rnd()<.5?1:-1;
   cs.push({ax,road:road+dir*1.1,dir,t:(rnd()*2-1)*HALF*G,v:(9+rnd()*14)*dir});cars.setColorAt(k,dir>0?head:tail)}
@@ -460,7 +462,7 @@ const city=()=>{
  const start=V([0,520,700]),Q=new T3.Quaternion(),Y=new T3.Quaternion().setFromAxisAngle(new T3.Vector3(0,1,0),Math.PI/2),I=new T3.Quaternion(),P=new T3.Vector3(),Sc=new T3.Vector3(1,1,1);
  let cp=0,t0=performance.now(),last=t0;
  const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
- const frame=now=>{requestAnimationFrame(frame);if(document.hidden)return;if(mob&&now-last<31)return;
+ const frame=now=>{requestAnimationFrame(frame);if(document.hidden)return;if(lowfx&&now-last<31)return;
   const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
   const m=document.documentElement.scrollHeight-innerHeight,tp=m>0?Math.min(1,Math.max(0,scrollY/m)):0;cp+=(tp-cp)*(still?1:.06);
   const n=sm(.06,.62,cp);U.uNight.value=n;
