@@ -186,7 +186,6 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
 @media(max-width:900px){.hrow,.hs-head,.fr,.proc,.about{grid-template-columns:minmax(0,1fr)}.fr:nth-child(even) .fm{order:0}.hs-track{flex-direction:column;width:auto;padding-left:0}.svc{width:auto}.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bc.wide{grid-column:span 2}.ptitle{position:static}.ctiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.nlinks{display:none}.nav{padding-left:14px;flex-wrap:nowrap;gap:10px}.nav .btn{min-height:44px;padding:0 16px;font-size:15px}.bento{grid-template-columns:minmax(0,1fr)}.bc.wide{grid-column:auto;grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}.num{border-left:0;border-top:1px solid var(--line)}.num:first-child{border-top:0}.ctiles{grid-template-columns:minmax(0,1fr)}.fact{grid-template-columns:minmax(0,1fr);gap:2px}.hero{padding-top:110px}}
 .lowfx .glass,.lowfx .btn{backdrop-filter:none;-webkit-backdrop-filter:none}.lowfx .glass{background:rgba(10,13,22,.84)}.lowfx .fm .glow{display:none}.lowfx h1,.lowfx h2{text-shadow:0 2px 12px rgba(0,0,0,.6)}.lowfx .mqw{box-shadow:none}
-@media(prefers-reduced-motion:reduce){.curtain{animation:cgone 0s linear 2.4s forwards}.half{animation:cfade .6s ease 1.7s forwards!important}.seam{display:none}.nm span{transform:none;filter:none;opacity:0;animation:fadein .5s ease calc(.2s + var(--i)*.05s) forwards!important}.mq{animation-duration:60s}.shot,nav,.step{transition:none}.avail i,.live-dot,.cue span::after{animation:none}}
 @keyframes cfade{to{opacity:0}}@keyframes fadein{to{opacity:1}}
 </style>
 </head>
@@ -308,7 +307,7 @@ footer{padding:22px max(5vw,16px) 30px;display:flex;justify-content:space-betwee
 <script>
 {
 const WA='https://wa.me/919172872209?text='+encodeURIComponent('Hi Gunesh, I saw your portfolio and I want to discuss a project.');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=false;
 let introAt=performance.now()+2100;
 requestAnimationFrame(()=>requestAnimationFrame(()=>{document.documentElement.classList.add('go');introAt=performance.now()+2100}));
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
