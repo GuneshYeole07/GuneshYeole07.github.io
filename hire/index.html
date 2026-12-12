@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gunesh Yeole – Developer</title>
+<meta name="description" content="Gunesh Yeole – Full Stack and Python Developer in Pune. Projects, experience, skills, publications and resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a hiring manager's first 30 seconds: calm, confident, every fact checkable
+   IDEA   the same sunset city as the freelance site, seen at night from an office window: work first, decoration second
+   PICTURE a lit night skyline across the hero, windows switching on; below it plain, scannable sections
+   COLOUR night navy ground, white ink, peach accent from the sunset; status green for "open to work"
+   TYPE   Figtree 900 for the name and titles, Figtree for text, JetBrains Mono for tech chips
+   LAYOUT hero with role and actions, facts strip, experience timeline, project cards, skills grid, papers and education, contact */
+:root{color-scheme:dark;--bg:#0a0e1a;--bg2:#10162a;--card:#131a30;--line:rgba(255,255,255,.1);--ink:#f3f5f9;--mute:#a7b0c0;--acc:#ffb48a;--acc2:#ff8a5c;--ok:#35e08a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.kick{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:10px}
+h2{font-size:clamp(32px,4.2vw,46px);font-weight:900}
+.sub{color:var(--mute);margin-top:12px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s,transform .2s;cursor:pointer;font-family:inherit;font-size:16px;color:var(--ink)}
+.btn:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0f08}
+.btn.pri:hover{background:#ffc7a6}
+.btn svg{width:19px;height:19px;flex:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(10,14,26,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nv{display:flex;align-items:center;gap:22px;height:64px}
+.brand{font-weight:900;font-size:18px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(160deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;color:#1a0f08;font-size:13px;font-weight:900}
+.nl{display:flex;gap:22px;font-weight:600;color:var(--mute)}
+.nl a{text-decoration:none;padding:8px 0}.nl a:hover{color:var(--ink)}
+.nv .btn{min-height:40px;padding:0 16px;font-size:15px}
+@media(max-width:760px){.nl{display:none}}
+</style>
+<nav><div class="wrap nv">
+  <a class="brand" href="#top"><i>GY</i>Gunesh Yeole</a>
+  <div class="nl"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <a class="btn pri" href="Gunesh_Yeole_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-content:center;padding:110px 0 0;overflow:hidden;background:radial-gradient(90% 60% at 70% 110%,rgba(255,138,92,.28),transparent 60%),linear-gradient(#060914,#0a0e1a 60%,#141a33)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(170px,24vw,260px)}
+.open{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(53,224,138,.35);background:rgba(53,224,138,.08);font-weight:700;font-size:14px;margin-bottom:22px}
+.open b{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(53,224,138,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(53,224,138,0)}100%{box-shadow:0 0 0 0 rgba(53,224,138,0)}}
+.hero h1{font-size:clamp(46px,8vw,96px);font-weight:900;letter-spacing:-.035em}
+.role{font-size:clamp(22px,3vw,32px);font-weight:800;margin-top:12px;background:linear-gradient(90deg,#fff,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.pitch{color:#d3d9e4;font-size:clamp(17px,1.5vw,19px);max-width:58ch;margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--mute);font-size:15px;font-weight:600}
+#sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(170px,26vw,290px);z-index:1;display:block}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="open"><b></b>Open to full-time roles · Pune or remote</div>
+    <h1>Gunesh Yeole</h1>
+    <p class="role">Full Stack &amp; Python Developer</p>
+    <p class="pitch">2026 Computer Engineering graduate. I build web apps end to end: React and Next.js frontends, Python (FastAPI) and Node.js backends, PostgreSQL and MongoDB, deployed with Docker. I've shipped websites for real clients, a multi-tenant SaaS with live payments, and AI features with LLM APIs.</p>
+    <div class="acts">
+      <a class="btn pri" href="Gunesh_Yeole_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download resume</a>
+      <a class="btn" href="https://github.com/GuneshYeole07" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/gunesh-yeole-462b8b37a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></svg>LinkedIn</a>
+    </div>
+    <div class="meta"><span>Pune, India</span><span>guneshyeole76@gmail.com</span><span>+91 91728 72209</span></div>
+  </div>
+  <svg id="sky" viewBox="0 0 1440 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</header>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.fact{padding:clamp(20px,3vw,32px) max(2vw,14px);border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-size:clamp(32px,4.5vw,52px);font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--acc)}
+.fact span{color:var(--mute);font-weight:600;font-size:15px}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+</style>
+<section aria-label="Quick facts"><div class="wrap facts">
+  <div class="fact"><b>2</b><span>published research papers</span></div>
+  <div class="fact"><b>2</b><span>client websites for real businesses</span></div>
+  <div class="fact"><b>7+</b><span>projects across web, SaaS and AI</span></div>
+  <div class="fact"><b>2026</b><span>B.E. Computer Engineering, SPPU</span></div>
+</div></section>
+
+<style>
+.tl{margin-top:40px;position:relative;padding-left:30px;border-left:2px solid var(--line)}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-39px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(255,180,138,.18)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
+.jh h3{font-size:24px;font-weight:800}
+.when{color:var(--acc);font-weight:700;white-space:nowrap}
+.org{color:var(--mute);font-weight:600;margin-top:4px}
+.job ul{margin:18px 0 0;padding-left:20px;display:grid;gap:10px;color:#d3d9e4;max-width:78ch}
+.job li::marker{color:var(--acc)}
+.job li b{color:#fff}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <p class="kick">Experience</p>
+  <h2 class="rv">Real clients, shipped work</h2>
+  <div class="tl rv">
+    <div class="job">
+      <div class="jh"><h3>Freelance Full Stack Developer</h3><span class="when">Nov 2026 – Present</span></div>
+      <p class="org">Self-employed · Client websites and CRM solutions · Pune</p>
+      <ul>
+        <li><b>JODO (real estate):</b> designed and built a marketing website as a Progressive Web App with Next.js, React, TypeScript, Tailwind CSS, GSAP and Framer Motion, deployed on Vercel.</li>
+        <li>Built an interactive 3D building explorer (Three.js, React Three Fiber) with a scroll-driven tour, lighting modes and floor-by-floor view, plus a Hindi/Marathi toggle and a WhatsApp enquiry flow for leads.</li>
+        <li><b>Prasanna Industries LLP (manufacturing):</b> building a responsive, animated corporate website for a dripper manufacturer, gathering requirements directly with the client and shipping in iterations.</li>
+        <li><b>AI review web app:</b> built and deployed a QR-code web app that turns customer highlights into AI-drafted reviews and routes low ratings to private feedback.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#projects{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .25s}
+.pc:hover{border-color:rgba(255,180,138,.45);transform:translateY(-3px)}
+.pc.big{grid-column:span 2}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pc h3{font-size:23px;font-weight:800}
+.st{font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.st.live{color:var(--ok);border-color:rgba(53,224,138,.4)}
+.st.wip{color:var(--acc);border-color:rgba(255,180,138,.4)}
+.pc p{color:#cdd4df}
+.pc ul{margin:0;padding-left:18px;color:#cdd4df;display:grid;gap:6px}
+.pc li::marker{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.chips span{font:500 12.5px "JetBrains Mono",ui-monospace,monospace;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#dfe4ec}
+.lk{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:6px}
+.lk a{font-weight:800;text-decoration:none;border-bottom:2px solid var(--acc);padding:6px 0}
+.lk a:hover{color:var(--acc)}
+.lk em{color:var(--mute);font-style:normal;font-size:14px;font-weight:600;padding:6px 0}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.pc.big{grid-column:auto}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <p class="kick">Projects</p>
+  <h2 class="rv">Things I've built</h2>
+  <p class="sub rv">Python and full stack work first. Each card links to the code or the live app where it's public.</p>
+  <div class="grid" id="pgrid"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.sg{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.sg h3{font-size:17px;font-weight:800;margin-bottom:12px;color:var(--acc)}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <p class="kick">Skills</p>
+  <h2 class="rv">What I work with</h2>
+  <div class="sk" id="skgrid"></div>
+</div></section>
+
+<style>
+#papers{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.box h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.box .org{margin:0 0 12px}
+.box p,.box li{color:#cdd4df}
+.box ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.box li::marker{color:var(--acc)}
+.if{display:flex;gap:12px;margin:14px 0 4px}
+.if span{padding:8px 14px;border-radius:12px;background:rgba(255,180,138,.1);border:1px solid rgba(255,180,138,.3);font-weight:800}
+.if small{display:block;color:var(--mute);font-weight:600;font-size:12.5px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="papers"><div class="wrap">
+  <p class="kick">Research &amp; education</p>
+  <h2 class="rv">Published while studying</h2>
+  <div class="two">
+    <div class="box rv">
+      <h3>Two research papers on NavNet</h3>
+      <p class="org">Co-author · real-time group navigation system</p>
+      <p>Both papers come from my final year project NavNet: live group location tracking, convoy management, SOS alerts and OpenStreetMap routing across a Node.js backend, Flutter app and React dashboard.</p>
+      <div class="if"><span><small>Journal impact factor</small>9.87</span><span><small>Journal impact factor</small>8.41</span></div>
+    </div>
+    <div class="box rv">
+      <h3>B.E. Computer Engineering</h3>
+      <p class="org">KJ College of Engineering &amp; Management Research, Pune (SPPU) · 2022 – 2026</p>
+      <ul>
+        <li>Core subjects: Data Structures &amp; Algorithms, OOP, DBMS, Machine Learning</li>
+        <li>Certification: Python, IIT Bombay Spoken Tutorial (90%)</li>
+        <li>Certification: Data Cleaning, Kaggle</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ct{text-align:center}
+.ct h2{font-size:clamp(36px,5.4vw,64px);max-width:16ch;margin:0 auto}
+.ct .sub{margin:16px auto 0}
+.ct .acts{justify-content:center}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px;text-align:left}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;display:grid;gap:4px;transition:border-color .2s,transform .2s}
+a.cc:hover{border-color:rgba(255,180,138,.5);transform:translateY(-3px)}
+.cc span{color:var(--mute);font-size:13px;font-weight:600}
+.cc b{font-weight:800;overflow-wrap:anywhere}
+.copy{justify-self:start;margin-top:6px;background:none;border:1.5px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;font:700 13px Figtree,sans-serif;padding:6px 14px;min-height:36px;cursor:pointer}
+.alt{margin-top:40px;color:var(--mute)}
+.alt a{color:var(--acc);font-weight:700}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+  <p class="kick">Contact</p>
+  <h2 class="rv">Hiring for a developer role? Let's talk.</h2>
+  <p class="sub rv">I'm looking for full stack, backend, frontend or Python developer roles in Pune or remote.</p>
+  <div class="acts rv">
+    <a class="btn pri" href="mailto:guneshyeole76@gmail.com">Email me</a>
+    <a class="btn" href="Gunesh_Yeole_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+  </div>
+  <div class="cards">
+    <div class="cc"><span>Email</span><b>guneshyeole76@gmail.com</b><button class="copy" id="cpy" type="button">Copy</button></div>
+    <div class="cc"><span>Phone</span><b style="white-space:nowrap">+91 91728 72209</b></div>
+    <a class="cc" href="https://www.linkedin.com/in/gunesh-yeole-462b8b37a" target="_blank" rel="noopener"><span>LinkedIn</span><b>gunesh-yeole ↗</b></a>
+    <a class="cc" href="https://github.com/GuneshYeole07" target="_blank" rel="noopener"><span>GitHub</span><b>GuneshYeole07 ↗</b></a>
+  </div>
+  <p class="alt">Need a website or CRM for your business instead? See my <a href="https://guneshyeole07.github.io" target="_blank" rel="noopener">freelance portfolio</a>.</p>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Gunesh Yeole</span><span>Full Stack &amp; Python Developer · Pune</span></div></footer>
+
+<script>
+{
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const GH='https://github.com/GuneshYeole07/';
+const P=[
+ {n:'LLM Token Auditor',big:1,st:'In progress',c:'wip',d:'A platform that sits between a company and its LLM APIs (OpenAI, Claude), logs every call and shows token usage and cost per employee.',b:['Per-employee usage limits and token-waste detection','Anomaly detection and spend forecasting with Celery workers and Redis','Containerized with Docker Compose'],t:['Python','FastAPI','Next.js','TypeScript','PostgreSQL','TimescaleDB','Redis','Docker'],l:[['View code',GH+'AI-Usage-Cost-Tracker']]},
+ {n:'Finance CRM SaaS',st:'Built',d:'Multi-tenant CRM for finance businesses: clients, invoicing, expenses, GST and profit & loss reports.',b:['Razorpay live payments and SMTP email','Authentication, authorization and tenant data isolation'],t:['Node.js','Express','React','MongoDB Atlas','Razorpay'],l:[],note:'Code private, demo on request'},
+ {n:'NavNet – Navigation Network',st:'Built · 2 papers',d:'Group navigation and convoy app with live location, SOS alerts and OpenStreetMap routing.',b:['Node.js/Express REST backend, Flutter app, React client and admin dashboard','Python FastAPI analytics service; Cloudflare Pages and Oracle Cloud'],t:['Node.js','Flutter','React','FastAPI','OpenStreetMap'],l:[['View code',GH+'Navigation-Network-NAVNET']]},
+ {n:'AI Review Web App',st:'Live',c:'live',d:'Guests scan a QR code, tap what they liked, and AI drafts a review in their own words. Low ratings go to private feedback.',b:[],t:['Web app','LLM API','Render'],l:[['Live app','https://icaro-webapp.onrender.com/'],['View code',GH+'icaro-webapp']]},
+ {n:'Insight Copilot',st:'Built',d:'Upload a CSV and ask questions in plain English. A RAG chatbot for business data.',b:[],t:['Python','Streamlit','Gemini','FAISS','sentence-transformers'],l:[]},
+ {n:'News Bias Analyzer',st:'Live',c:'live',d:'Analyses news articles for political bias. Deployed on Streamlit Cloud.',b:[],t:['Python','NLP','Streamlit'],l:[['View code',GH+'news-bias-analyzer']]},
+ {n:'Melly – Offline Voice Assistant',st:'In progress',c:'wip',d:'A voice assistant that runs a local LLM fully offline, with content moderation. Wakes by name and opens apps and folders by voice.',b:[],t:['Python','Local LLM','Speech recognition'],l:[]}
+];
+document.getElementById('pgrid').innerHTML=P.map(p=>`
+ <article class="pc rv${p.big?' big':''}">
+  <div class="ph"><h3>${esc(p.n)}</h3><span class="st ${p.c||''}">${esc(p.st)}</span></div>
+  <p>${esc(p.d)}</p>
+  ${p.b.length?`<ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  <div class="chips">${p.t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <div class="lk">${p.l.map(([k,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join('')}${p.note?`<em>${esc(p.note)}</em>`:''}</div>
+ </article>`).join('');
+
+const SK=[
+ ['Languages',['Python','JavaScript','TypeScript','SQL','HTML','CSS','Dart']],
+ ['Backend',['FastAPI','Node.js','Express','REST APIs','Auth','Celery']],
+ ['Frontend',['React','Next.js','Tailwind CSS','Three.js','GSAP','Flutter']],
+ ['Databases',['PostgreSQL','MongoDB','Redis','TimescaleDB','SQLite','Prisma']],
+ ['DevOps & cloud',['Git','Docker','Docker Compose','Vercel','Render','Oracle Cloud']],
+ ['AI',['LLM APIs','LangChain','RAG','FAISS','Gemini','OpenAI']]
+];
+document.getElementById('skgrid').innerHTML=SK.map(([h,a])=>`<div class="sg rv"><h3>${esc(h)}</h3><div class="chips">${a.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+/* night skyline: buildings with windows that switch on */
+const sky=document.getElementById('sky');
+let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+let g='',w='',x=-10;
+while(x<1450){
+ const bw=34+r()*58,h=60+r()*170*(1-Math.abs(x-980)/1400)+(Math.abs(x-980)<220?r()*70:0);
+ const y=290-h;
+ g+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${bw.toFixed(0)}" height="${h.toFixed(0)}" fill="${r()>.5?'#0d1222':'#111830'}"/>`;
+ if(h>140&&r()>.6)g+=`<rect x="${(x+bw/2-1).toFixed(0)}" y="${(y-18).toFixed(0)}" width="2" height="18" fill="#111830"/><circle class="av" cx="${(x+bw/2).toFixed(0)}" cy="${(y-19).toFixed(0)}" r="2.4" fill="#ff4d42"/>`;
+ for(let wy=y+10;wy<282;wy+=13)for(let wx=x+7;wx<x+bw-9;wx+=10){
+  if(r()<.42){const d=(r()*5).toFixed(2);w+=`<rect class="wn" style="animation-delay:${d}s" x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="5" height="7" fill="${r()>.8?'#cfe1ff':'#ffd59e'}"/>`}
+ }
+ x+=bw+2+r()*6;
+}
+sky.innerHTML=`<style>.wn{opacity:0;animation:on .4s steps(1) forwards}.av{animation:bl 1.6s steps(1) infinite}@keyframes on{to{opacity:.9}}@keyframes bl{50%{opacity:.15}}</style>${g}${w}`;
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const cb=document.getElementById('cpy');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('guneshyeole76@gmail.com');cb.textContent='Copied'}catch(e){cb.textContent='Select to copy'}setTimeout(()=>cb.textContent='Copy',2200)});
+}
+</script>
+</body>
+</html>
