@@ -47,13 +47,15 @@ html,body{height:100%}
 .lite .smoke,.lite .strobe,.lite .vsplit,.lite .scan,.lite .vhs{display:none!important}
 .lite .laser,.lite .pyro{filter:none!important;box-shadow:none!important}
 .lite [style*="drop-shadow"]{filter:none!important}
-@media (prefers-reduced-motion:reduce){.glitch,.neon,.jump,.eq,.laser,.pyro,.strobe,.smoke,.ticker{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.glitch,.strobe,.ph{animation:none!important}.laser{animation-duration:7s!important}.jump{animation-duration:1.1s!important}}
 @media (max-width:760px){.crowd{height:20vh!important}}
 html,body{overflow:hidden;width:100%;overscroll-behavior:none}[data-root]{touch-action:pan-y;max-width:100vw}
+@media (max-width:760px){.herobottom{bottom:118px!important;gap:6px!important;font-size:10px!important;letter-spacing:.08em!important;padding:0 16px;text-align:center}.datechip{letter-spacing:.06em!important;font-size:12px!important}}
+.strobe{opacity:0}
 </style>
 
 <script>
-(function(){try{var n=navigator,low=(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceMemory<=2)||/Android [4-6]\b/.test(n.userAgent)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(low)document.documentElement.className+=' lite'}catch(e){}})();
+(function(){try{var n=navigator,low=(n.deviceMemory&&n.deviceMemory<=2)||/Android [4-6]\b/.test(n.userAgent);if(low)document.documentElement.className+=' lite'}catch(e){}})();
 </script>
 </head>
 <body>
@@ -141,9 +143,9 @@ html,body{overflow:hidden;width:100%;overscroll-behavior:none}[data-root]{touch-
 <div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; font-family: Anton, sans-serif; font-size: 15vw; font-size: clamp(72px, 15vw, 240px); line-height: 0.86; text-transform: uppercase; text-align: center; pointer-events: none">
 <div class="glitch" style="transform: translateX(calc(var(--p1) * -120vw)) rotate(calc(var(--p1) * -14deg))">Static</div>
 <div style="transform: translateX(calc(var(--p1) * 120vw)) rotate(calc(var(--p1) * 14deg)); -webkit-text-stroke: 3px #E6FF00; color: transparent">Fest</div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 1.3vw; font-size: clamp(13px, 1.3vw, 18px); letter-spacing: 0.2em; margin-top: 18px; background: #F4F1EA; color: #070707; padding: 6px 14px; line-height: 1.5; max-width: 92vw; opacity: calc(1 - var(--p1) * 3)">2 DAYS · LOUD PARK, NAVI MUMBAI · 12–13 DEC</div>
+<div class="datechip" style="font-family: 'JetBrains Mono', monospace; font-size: 1.3vw; font-size: clamp(13px, 1.3vw, 18px); letter-spacing: 0.2em; margin-top: 18px; background: #F4F1EA; color: #070707; padding: 6px 14px; line-height: 1.5; max-width: 92vw; opacity: calc(1 - var(--p1) * 3)">2 DAYS · LOUD PARK, NAVI MUMBAI · 12–13 DEC</div>
 </div>
-<div style="position: absolute; bottom: 72px; left: 0; right: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; opacity: calc(1 - var(--p1) * 5)">
+<div class="herobottom" style="position: absolute; bottom: 72px; left: 0; right: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; opacity: calc(1 - var(--p1) * 5)">
 <span style="background: #E6FF00; color: #070707; padding: 4px 10px; font-weight: 700">HIP-HOP FESTIVAL · STREAMED LIVE</span>
 <span style="background: rgba(7,7,7,0.8); padding: 4px 10px; font-size: 11px">FAN-MADE CONCEPT · NOT AN OFFICIAL EVENT PAGE</span>
 <span>SCROLL TO GET IN THE PIT</span>
