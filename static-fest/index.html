@@ -47,13 +47,13 @@ html,body{height:100%}
 .lite .smoke,.lite .strobe,.lite .vsplit,.lite .scan,.lite .vhs{display:none!important}
 .lite .laser,.lite .pyro{filter:none!important;box-shadow:none!important}
 .lite [style*="drop-shadow"]{filter:none!important}
-.lite .glitch,.lite .neon,.lite .jump,.lite .eq{animation:none!important}
 @media (prefers-reduced-motion:reduce){.glitch,.neon,.jump,.eq,.laser,.pyro,.strobe,.smoke,.ticker{animation:none!important}}
 @media (max-width:760px){.crowd{height:20vh!important}}
+html,body{overflow:hidden;width:100%;overscroll-behavior:none}[data-root]{touch-action:pan-y;max-width:100vw}
 </style>
 
 <script>
-(function(){try{var n=navigator,low=(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=3)||/Android [4-8]\b/.test(n.userAgent)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(low)document.documentElement.className+=' lite'}catch(e){}})();
+(function(){try{var n=navigator,low=(n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceMemory<=2)||/Android [4-6]\b/.test(n.userAgent)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(low)document.documentElement.className+=' lite'}catch(e){}})();
 </script>
 </head>
 <body>
@@ -104,10 +104,6 @@ html,body{height:100%}
 </div>
 </div>
 
-<aside class="chat" aria-label="Live chat" style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; pointer-events: none">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; background: rgba(7,7,7,0.7); padding: 4px 8px; align-self: flex-start">CROWD CHAT · <span data-b="chatRate"></span> msg/min</div>
-<div id="chatList" style="display: flex; flex-direction: column; gap: 8px"></div>
-</aside>
 
 <div style="position: absolute; left: 32px; right: 32px; bottom: 28px; z-index: 65; display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; pointer-events: none">
 <span style="white-space: nowrap; background: rgba(7,7,7,0.75); padding: 4px 8px">CLIP <span data-b="clip"></span> / 09</span>
@@ -415,7 +411,7 @@ html,body{height:100%}
 <div style="max-width: 1100px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; font-weight: 700">CLIP 08 — JOIN THE STREAM · DOORS IN <span data-b="countdown"></span></div>
 <div class="glitch" style="font-family: Anton, sans-serif; font-size: 11vw; font-size: clamp(60px, 11vw, 170px); line-height: 0.9; text-transform: uppercase">You pulling up?</div>
-<p style="margin: 0; max-width: 540px; font-size: 20px; line-height: 1.5">Drop your name and you'll show up in the crowd chat right now.</p>
+<p style="margin: 0; max-width: 540px; font-size: 20px; line-height: 1.5">Drop your name and you'll pop up as a live alert on the stream.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
 <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 280px; max-width: 420px">
 <label for="fan-name" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">YOUR NAME</label>
@@ -490,12 +486,12 @@ html,body{height:100%}
     render();
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
-  function loop(){v*=0.88;root.style.setProperty('--v',v<0.01?'0':v.toFixed(3));if(!LITE)requestAnimationFrame(loop)}
+  function loop(){v*=0.88;root.style.setProperty('--v',v<0.01?'0':v.toFixed(3));requestAnimationFrame(loop)}
   function renderChat(){
     var n=msgs.length, base=[0,1,2,3,4].map(function(k){return msgs[(st.idx+k)%n]});
     var mine=st.joined.slice(-2).map(function(nm){return {user:'@'+nm,text:'is pulling up',color:'#E6FF00'}});
     var chat=base.slice(0,5-mine.length).concat(mine);
-    document.getElementById('chatList').innerHTML=chat.map(function(m){return '<div style="background: rgba(18,16,14,0.9); border: 1px solid rgba(255,255,255,0.08); padding: 8px 10px; line-height: 1.4"><strong style="color: '+m.color+'">'+esc(m.user)+'</strong> <span style="color: #D6D1C8">'+esc(m.text)+'</span></div>'}).join('');
+    var cl=document.getElementById('chatList');if(cl)cl.innerHTML=chat.map(function(m){return '<div style="background: rgba(18,16,14,0.9); border: 1px solid rgba(255,255,255,0.08); padding: 8px 10px; line-height: 1.4"><strong style="color: '+m.color+'">'+esc(m.user)+'</strong> <span style="color: #D6D1C8">'+esc(m.text)+'</span></div>'}).join('');
   }
   function render(){
     var now=Date.now(), d=new Date(now), target=Date.parse(EVENT_DATE);
@@ -510,10 +506,10 @@ html,body{height:100%}
     set('hype',Math.round(p4*100)); set('hypeLabel',labels[Math.min(4,Math.floor(p4*5))]);
     set('alt',Math.round(400-p6*320));
     var last=st.joined[st.joined.length-1];
-    set('joinNote',last?'✓ @'+last+' is in the crowd chat':'Your name appears live in the chat on the right.');
+    set('joinNote',last?'✓ @'+last+' just pulled up':'Your name pops up as a live alert at the top.');
   }
   var LITE=/\blite\b/.test(document.documentElement.className);
-  setInterval(render,LITE?1000:250);
+  setInterval(render,LITE?500:250);
   setInterval(function(){var g=st.viewers<1800000?1.05+Math.random()*0.05:0.995+Math.random()*0.01;st.viewers=Math.round(st.viewers*g);st.idx++;renderChat();render()},1200);
   setInterval(function(){st.tIdx++;st.custom=null;render()},3000);
   var pass=false;try{window.addEventListener('t',null,Object.defineProperty({},'passive',{get:function(){pass=true}}))}catch(e){}
