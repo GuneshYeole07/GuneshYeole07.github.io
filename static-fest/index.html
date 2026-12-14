@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STATIC FEST · Livestream event site concept</title>
+<meta name="description" content="A fan-made, scroll-driven livestream-style website concept for a two-day hip-hop festival. Built by Gunesh Yeole.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Anton&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#070707;overflow:hidden}
+a{color:#FF5A1F}a:hover{color:#FF7A45}
+[data-root]{--v:0;--mx:-200px;--my:-200px}
+[data-stage]{--p1:0;--p2:0;--p3:0;--p4:0;--p5:0;--p6:0;--p9:0}
+[data-scroller]{scrollbar-width:none}[data-scroller]::-webkit-scrollbar{display:none}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@keyframes glitch{0%,86%,100%{text-shadow:4px 0 #FF5A1F,-4px 0 #E6FF00;transform:none}88%{text-shadow:-8px 0 #FF5A1F,8px 0 #E6FF00;transform:translateX(6px) skewX(-8deg)}91%{text-shadow:10px 0 #FF5A1F,-10px 0 #E6FF00;transform:translateX(-8px);clip-path:inset(20% 0 35% 0)}94%{transform:translateX(3px) skewX(5deg);clip-path:none}}
+@keyframes laser{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+@keyframes pyro{0%,70%,100%{opacity:0;transform:scaleY(.4)}74%{opacity:1;transform:scaleY(1.1)}82%{opacity:.7;transform:scaleY(1)}}
+@keyframes strobe{0%,92%,100%{opacity:0}94%{opacity:.5}}
+@keyframes eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@keyframes ping{0%{transform:scale(.4);opacity:1}100%{transform:scale(3);opacity:0}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes toast{0%{transform:translateX(120%);opacity:0}10%,85%{transform:none;opacity:1}100%{transform:translateX(120%);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes boot{0%,75%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes bootbar{from{width:0}to{width:100%}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.rec{animation:blink 1s steps(1) infinite}.glitch{animation:glitch 3s infinite}.laser{position:absolute;bottom:-5%;left:50%;width:3px;height:120%;transform-origin:bottom center;animation:laser 3.2s ease-in-out infinite alternate;filter:blur(.5px)}.pyro{animation:pyro 2.6s ease-out infinite;transform-origin:bottom}.strobe{animation:strobe 2.3s steps(1) infinite}.eq{transform-origin:bottom;animation:eq .5s ease-in-out infinite}.ping{animation:ping 1.6s ease-out infinite}.ticker{animation:ticker 16s linear infinite}.toast{animation:toast 3s ease-in-out infinite}.bob{animation:bob 1.4s ease-in-out infinite}.boot{animation:boot 2.4s ease-in forwards}.bootbar{animation:bootbar 1.8s ease-out forwards}.jump{animation:jump .45s ease-in-out infinite}
+@keyframes flicker{0%,17%,21%,60%,63%,100%{opacity:1}19%,61%{opacity:.5}}.neon{animation:flicker 4.5s infinite}
+.scan{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.outline{color:transparent;-webkit-text-stroke:2px #070707}
+.sprockets{background:repeating-linear-gradient(90deg,transparent 0 18px,#F4F1EA 18px 34px,transparent 34px 52px)}
+.perf{background:radial-gradient(circle at 50% 50%,#070707 7px,transparent 8px) 0 0/22px 22px repeat-y}
+.cursor{position:absolute;left:0;top:0;transform:translate(var(--mx),var(--my));pointer-events:none;z-index:70}
+.chat{position:absolute;right:28px;bottom:72px;width:270px;z-index:40}.toastbox{position:absolute;right:28px;top:84px;z-index:45}.hudmid{display:flex}
+@media (max-width:760px){.chat{display:none}.hudmid{display:none}.toastbox{left:16px;right:16px}}
+@media (hover:none){.cursor{display:none}}
+
+html,body{height:100%}
+[data-root]{height:100%;height:100dvh}
+[data-scroller]{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+:root{--pw:56vw;--reel:226vw}
+@media (max-width:760px){:root{--pw:84vw;--reel:352vw}.chat{display:none!important}.reelstrip{transform:rotate(-3deg)!important}.actrow{flex-direction:column;gap:2vh!important}.actfig{height:24vh!important}.camgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cursor{display:none}}
+.lite .smoke,.lite .strobe,.lite .vsplit,.lite .scan,.lite .vhs{display:none!important}
+.lite .laser,.lite .pyro{filter:none!important;box-shadow:none!important}
+.lite [style*="drop-shadow"]{filter:none!important}
+.lite .glitch,.lite .neon,.lite .jump,.lite .eq{animation:none!important}
+@media (prefers-reduced-motion:reduce){.glitch,.neon,.jump,.eq,.laser,.pyro,.strobe,.smoke,.ticker{animation:none!important}}
+</style>
+
+<script>
+(function(){try{var n=navigator,low=(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.deviceMemory&&n.deviceMemory<=3)||/Android [4-8]\b/.test(n.userAgent)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(low)document.documentElement.className+=' lite'}catch(e){}})();
+</script>
+</head>
+<body>
+
+
+<div data-root style="position: relative; height: 100%; overflow: hidden; background: #070707; color: #F4F1EA; font-family: 'Space Grotesk', Inter, system-ui, sans-serif">
+
+<div class="boot" aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 90; background: #070707; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.12em">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px"><span class="rec" style="width: 12px; height: 12px; border-radius: 50%; background: #FF5A1F; display: inline-block"></span>PULLING UP TO THE FESTIVAL STREAM</div>
+<div style="width: 260px; height: 3px; background: rgba(255,255,255,0.15)"><div class="bootbar" style="height: 3px; background: #E6FF00"></div></div>
+<div style="font-size: 11px; color: #A8A29A">3 STAGES · 2 DAYS · LIVE</div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 60; pointer-events: none">
+<div class="scan" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0"></div>
+<div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(255,90,31,0.25); mix-blend-mode: screen; opacity: var(--v)" class="vsplit; transform: translateX(calc(var(--v) * 14px))"></div>
+<div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(230,255,0,0.18); mix-blend-mode: screen; opacity: var(--v)" class="vsplit; transform: translateX(calc(var(--v) * -14px))"></div>
+<div style="position: absolute; top: 16px; left: 16px; width: 36px; height: 36px; border-top: 2px solid #F4F1EA; border-left: 2px solid #F4F1EA"></div>
+<div style="position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-top: 2px solid #F4F1EA; border-right: 2px solid #F4F1EA"></div>
+<div style="position: absolute; bottom: 16px; left: 16px; width: 36px; height: 36px; border-bottom: 2px solid #F4F1EA; border-left: 2px solid #F4F1EA"></div>
+<div style="position: absolute; bottom: 16px; right: 16px; width: 36px; height: 36px; border-bottom: 2px solid #F4F1EA; border-right: 2px solid #F4F1EA"></div>
+</div>
+
+<div class="cursor" aria-hidden="true">
+<div style="position: relative; width: 64px; height: 64px; margin: -32px 0 0 -32px">
+<div style="position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-top: 2px solid #E6FF00; border-left: 2px solid #E6FF00"></div>
+<div style="position: absolute; top: 0; right: 0; width: 14px; height: 14px; border-top: 2px solid #E6FF00; border-right: 2px solid #E6FF00"></div>
+<div style="position: absolute; bottom: 0; left: 0; width: 14px; height: 14px; border-bottom: 2px solid #E6FF00; border-left: 2px solid #E6FF00"></div>
+<div style="position: absolute; bottom: 0; right: 0; width: 14px; height: 14px; border-bottom: 2px solid #E6FF00; border-right: 2px solid #E6FF00"></div>
+<div style="position: absolute; top: 29px; left: 29px; width: 6px; height: 6px; border-radius: 50%; background: #FF5A1F"></div>
+</div>
+</div>
+
+<header style="position: absolute; top: 28px; left: 32px; right: 32px; z-index: 65; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; pointer-events: none">
+<div style="display: flex; align-items: center; gap: 10px; background: rgba(7,7,7,0.75); padding: 8px 12px">
+<span class="rec" style="width: 12px; height: 12px; border-radius: 50%; background: #FF5A1F; display: inline-block"></span><strong style="color: #FF5A1F">LIVE</strong><span>STATIC FEST</span>
+</div>
+<div class="hudmid" style="align-items: center; gap: 14px; background: rgba(7,7,7,0.75); padding: 8px 12px; font-size: 14px"><span style="color: #A8A29A">DOORS IN</span><span style="color: #E6FF00"><span data-b="countdown"></span></span></div>
+<div style="display: flex; align-items: center; gap: 8px; background: #E6FF00; color: #070707; padding: 8px 12px; font-weight: 700">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#070707" stroke-width="2.4" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span><span data-b="viewers"></span></span>
+</div>
+</header>
+
+<div class="toastbox" aria-live="polite" style="pointer-events: none">
+<div class="toast" style="display: flex; align-items: center; gap: 12px; background: #F4F1EA; color: #070707; padding: 12px 16px; min-width: 250px; box-shadow: 6px 6px 0 #FF5A1F">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" stroke-width="2.4" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+<div style="display: flex; flex-direction: column"><strong style="font-size: 14px"><span data-b="toastTitle"></span></strong><span style="font-size: 12px; color: #3A3632"><span data-b="toastSub"></span></span></div>
+</div>
+</div>
+
+<aside class="chat" aria-label="Live chat" style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; pointer-events: none">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; background: rgba(7,7,7,0.7); padding: 4px 8px; align-self: flex-start">CROWD CHAT · <span data-b="chatRate"></span> msg/min</div>
+<div id="chatList" style="display: flex; flex-direction: column; gap: 8px"></div>
+</aside>
+
+<div style="position: absolute; left: 32px; right: 32px; bottom: 28px; z-index: 65; display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; pointer-events: none">
+<span style="white-space: nowrap; background: rgba(7,7,7,0.75); padding: 4px 8px">CLIP <span data-b="clip"></span> / 09</span>
+<div style="flex: 1; height: 4px; background: rgba(255,255,255,0.2)"><div style="height: 4px; background: #FF5A1F; width: 0%" id="progressBar"></div></div>
+<span style="white-space: nowrap; background: rgba(7,7,7,0.75); padding: 4px 8px"><span data-b="clipName"></span></span>
+</div>
+
+<div data-scroller style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow-y: auto; overflow-x: hidden">
+<div data-stage style="position: relative">
+
+<section data-scene="1" style="position: relative; height: 340vh; background: #070707">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: calc(1 - var(--p1) * 0.6)">
+<div class="laser" style="background: #E6FF00; box-shadow: 0 0 14px #E6FF00"></div>
+<div class="laser" style="background: #FF5A1F; box-shadow: 0 0 14px #FF5A1F; animation-delay: -1.1s"></div>
+<div class="laser" style="background: #F4F1EA; box-shadow: 0 0 14px #F4F1EA; animation-delay: -2.2s; animation-duration: 2.4s"></div>
+<div class="laser" style="background: #E6FF00; box-shadow: 0 0 14px #E6FF00; animation-delay: -0.6s; animation-duration: 4s"></div>
+<div class="pyro" style="position: absolute; bottom: 0; left: 12%; width: 90px; height: 46vh; background: radial-gradient(50% 100% at 50% 100%, #FFD23F, #FF5A1F 45%, transparent 75%)"></div>
+<div class="pyro" style="position: absolute; bottom: 0; right: 12%; width: 90px; height: 46vh; background: radial-gradient(50% 100% at 50% 100%, #FFD23F, #FF5A1F 45%, transparent 75%); animation-delay: -1.3s"></div>
+<div class="strobe" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #F4F1EA"></div>
+</div>
+<svg aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 26vh; transform: translateY(calc(var(--p1) * 26vh))"><path class="jump" d="M0 220 V150 L40 140 L52 60 L64 138 L120 130 L150 150 L200 120 L214 40 L228 118 L290 140 L340 128 L380 150 L430 110 L446 30 L462 108 L520 140 L580 130 L640 150 L690 120 L704 50 L718 118 L780 135 L840 125 L900 150 L950 115 L966 35 L982 112 L1040 140 L1100 128 L1160 150 L1210 118 L1226 45 L1242 116 L1300 138 L1360 130 L1440 145 V220 Z" fill="#000000"></path></svg>
+<div style="position: absolute; left: 50%; top: 50%; width: 250px; height: 500px; margin: -250px 0 0 -125px; border: 10px solid #1A1714; border-radius: 38px; background: #FF5A1F; overflow: hidden; transform: rotate(calc(-8deg + var(--p1) * 8deg)) scale(calc(0.58 + var(--p1) * var(--p1) * 9)); box-shadow: 0 30px 90px rgba(255,90,31,0.4); z-index: 1">
+<div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #120A05; opacity: calc(1 - var(--p1) * 1.6)">
+<div class="laser" style="background: #E6FF00; height: 90%"></div>
+<div class="laser" style="background: #FF5A1F; height: 90%; animation-delay: -1.5s"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, #000)"></div>
+<div style="position: absolute; top: 16px; left: 14px; right: 14px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px"><span style="background: #FF5A1F; color: #070707; padding: 3px 8px; font-weight: 700">● REC</span><span style="background: rgba(0,0,0,0.6); padding: 3px 8px">MAIN STAGE</span></div>
+<div style="position: absolute; left: 14px; bottom: 16px; font-family: Anton, sans-serif; font-size: 30px; line-height: 1; text-transform: uppercase">Front row<br><span style="color: #E6FF00">POV</span></div>
+</div>
+</div>
+<div style="position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; font-family: Anton, sans-serif; font-size: 15vw; font-size: clamp(72px, 15vw, 240px); line-height: 0.86; text-transform: uppercase; text-align: center; pointer-events: none">
+<div class="glitch" style="transform: translateX(calc(var(--p1) * -120vw)) rotate(calc(var(--p1) * -14deg))">Static</div>
+<div style="transform: translateX(calc(var(--p1) * 120vw)) rotate(calc(var(--p1) * 14deg)); -webkit-text-stroke: 3px #E6FF00; color: transparent">Fest</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 1.3vw; font-size: clamp(13px, 1.3vw, 18px); letter-spacing: 0.2em; margin-top: 18px; background: #F4F1EA; color: #070707; padding: 6px 14px; opacity: calc(1 - var(--p1) * 3)">2 DAYS · LOUD PARK, NAVI MUMBAI · 12–13 DEC</div>
+</div>
+<div style="position: absolute; bottom: 72px; left: 0; right: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; opacity: calc(1 - var(--p1) * 5)">
+<span style="background: #E6FF00; color: #070707; padding: 4px 10px; font-weight: 700">HIP-HOP FESTIVAL · STREAMED LIVE</span>
+<span style="background: rgba(7,7,7,0.8); padding: 4px 10px; font-size: 11px">FAN-MADE CONCEPT · NOT AN OFFICIAL EVENT PAGE</span>
+<span>SCROLL TO GET IN THE PIT</span>
+<svg class="bob" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F4F1EA" stroke-width="2.4" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"></path></svg>
+</div>
+</div>
+</section>
+
+<section data-scene="2" style="position: relative; height: 440vh; background: #FF5A1F; color: #070707">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center">
+<div class="outline" aria-hidden="true" style="position: absolute; top: 5vh; left: 0; white-space: nowrap; font-family: Anton, sans-serif; font-size: 24vw; line-height: 1; text-transform: uppercase; transform: translateX(calc(10vw - var(--p2) * 130vw))">The lineup · The lineup</div>
+<div class="reelstrip" style="position: relative; background: #070707; padding: 34px 0; transform: rotate(-3deg) scale(1.08)">
+<div class="sprockets" aria-hidden="true" style="position: absolute; top: 9px; left: 0; right: 0; height: 14px; transform: translateX(calc(var(--p2) * -400px))"></div>
+<div class="sprockets" aria-hidden="true" style="position: absolute; bottom: 9px; left: 0; right: 0; height: 14px; transform: translateX(calc(var(--p2) * -400px))"></div>
+<div style="display: flex; gap: 4vw; width: max-content; transform: translateX(calc(8vw - var(--p2) * var(--reel)))">
+<div style="width: var(--pw); height: 54vh; box-sizing: border-box; background: #E6FF00; padding: 4vh 3vw; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; font-weight: 700">CLIP 02 — THE LINEUP</div>
+<div style="font-family: Anton, sans-serif; font-size: 6.5vw; font-size: clamp(40px, 6.5vw, 110px); line-height: 0.92; text-transform: uppercase">Who's going<br>live on stage</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px">KEEP SCROLLING →</div>
+</div>
+<div style="width: var(--pw); height: 54vh; box-sizing: border-box; background: #0A0710; color: #F4F1EA; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 4vh 3vw">
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: radial-gradient(60% 65% at 60% 50%, rgba(255,122,26,0.35), transparent 72%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; transform: perspective(500px) rotateX(68deg); transform-origin: bottom; background-image: linear-gradient(#FF7A1A 2px, transparent 2px), linear-gradient(90deg, #FF7A1A 2px, transparent 2px); background-size: 48px 48px; opacity: 0.3"></div>
+<div aria-hidden="true" style="position: absolute; top: 2vh; right: 2vh; bottom: 2vh; left: 2vh; border: 2px solid #FF7A1A; box-shadow: 0 0 14px #FF7A1A, inset 0 0 14px #FF7A1A"></div>
+<div style="position: relative; display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span style="color: #FF7A1A">DAY 1 · 12 DEC · HEADLINER</span><span>● LIVE AT [TIME]</span></div>
+<div class="actrow" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2.5vw; padding: 0 1vw">
+<div class="neon" style="font-family: Anton, sans-serif; font-size: 6vw; font-size: clamp(40px, 6vw, 110px); line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; color: #FFFFFF; transform: rotate(-3deg); text-shadow: 0 0 4px #FFFFFF, 0 0 10px #FF7A1A, 0 0 22px #FF7A1A, 0 0 48px #FF7A1A, 1px 1px 0 #7A2500, 2px 2px 0 #7A2500, 3px 3px 0 #7A2500, 4px 4px 0 #7A2500, 5px 5px 0 #7A2500, 6px 6px 0 #7A2500, 7px 7px 0 #7A2500, 10px 14px 30px rgba(0,0,0,0.8)">Burna<br>Boy</div>
+<svg viewBox="0 0 260 320" role="img" aria-label="Neon hologram of a performer rapping into a microphone" class="actfig" style="flex: 0 0 auto; height: 40vh; width: auto; overflow: visible; filter: drop-shadow(0 0 10px #FF7A1A)"><defs><g id="f-act1"><path d="M58 320 C56 272 60 236 72 214 C84 194 102 184 122 182 L150 182 C172 184 190 194 200 214 C212 238 216 276 214 320 Z"></path><path d="M98 190 C102 172 114 166 126 166 L148 166 C160 168 170 176 174 192 Z"></path><path d="M122 146 L124 176 L150 176 L152 146 Z"></path><path d="M114 98 C114 74 130 60 148 60 C168 60 182 76 182 98 C184 104 188 112 186 118 C184 122 180 122 178 124 C176 134 170 144 160 150 C150 156 134 156 126 148 C118 140 114 120 114 98 Z"></path><path d="M116 104 C108 102 106 116 112 124 C116 126 118 122 118 118 Z"></path><path d="M110 98 C108 66 126 50 150 50 C172 50 188 64 188 90 L188 94 C162 90 134 92 110 100 Z"></path><path d="M156 90 C178 84 206 88 220 96 C212 104 186 106 164 102 Z"></path><path d="M34 96 C28 80 36 62 50 60 C66 58 76 70 74 86 C72 100 62 106 50 104 C42 103 37 101 34 96 Z"></path><path d="M162 168 C160 156 170 150 180 154 C190 158 192 170 186 180 C180 188 166 184 162 168 Z"></path><path d="M84 214 C64 186 52 150 50 112" fill="none" stroke-width="26" stroke-linecap="round"></path><path d="M190 210 C212 230 222 258 210 268 C200 276 188 240 176 180" fill="none" stroke-width="24" stroke-linecap="round"></path></g><linearGradient id="g-act1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1A" stop-opacity="0.95"></stop><stop offset="0.45" stop-color="#7A2500"></stop><stop offset="1" stop-color="#0A0710"></stop></linearGradient><linearGradient id="l-act1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A1A" stop-opacity="0.32"></stop><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"></stop></linearGradient><pattern id="s-act1" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="#FFFFFF" opacity="0.16"></rect></pattern><mask id="m-act1"><use href="#f-act1" fill="#FFFFFF" stroke="#FFFFFF"></use></mask></defs><path d="M112 -10 L150 -10 L270 330 L-10 330 Z" fill="url(#l-act1)"></path><ellipse cx="136" cy="318" rx="118" ry="9" fill="#FF7A1A" opacity="0.35"></ellipse><use href="#f-act1" fill="none" stroke="#2EE6FF" stroke-width="2" opacity="0.5" transform="translate(-5 0)"></use><use href="#f-act1" fill="none" stroke="#FF2DA6" stroke-width="2" opacity="0.5" transform="translate(5 0)"></use><g mask="url(#m-act1)"><rect x="0" y="0" width="260" height="320" fill="url(#g-act1)"></rect><rect x="0" y="0" width="260" height="320" fill="url(#s-act1)"></rect><g fill="none" stroke="#FF7A1A" stroke-width="1.6" opacity="0.55"><path d="M72 222 C112 232 164 232 200 222"></path><path d="M64 250 C110 262 168 262 210 250"></path><path d="M60 286 C110 300 170 300 212 286"></path><path d="M40 80 L68 78 M38 90 L68 90"></path></g><path d="M136 184 L136 320" stroke="#FF7A1A" stroke-width="2" opacity="0.7"></path></g><use href="#f-act1" fill="none" stroke="#FF7A1A" stroke-width="2.6" stroke-linejoin="round"></use><path d="M112 92 C136 86 164 84 188 88" fill="none" stroke="#FF7A1A" stroke-width="2.5"></path><path d="M136 104 L184 100 L183 112 C176 116 166 116 160 110 L156 110 C152 116 142 118 137 112 Z" fill="#FF7A1A"></path><path d="M142 106 L154 105" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path><path d="M112 186 C118 214 156 214 162 186" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 2"></path><circle cx="137" cy="215" r="7" fill="#FFFFFF"></circle><path d="M174 172 L180 148" stroke="#E5E5EA" stroke-width="7" stroke-linecap="round"></path><circle cx="181" cy="139" r="10" fill="#FFFFFF" stroke="#FF7A1A" stroke-width="3"></circle><path d="M174 136 L188 136 M174 141 L188 141" stroke="#7A2500" stroke-width="1.5"></path><g class="neon" style="animation-delay: -0.7s"><circle cx="36" cy="40" r="3" fill="#FFFFFF"></circle><circle cx="226" cy="60" r="2.5" fill="#FF7A1A"></circle><circle cx="20" cy="150" r="2" fill="#FF7A1A"></circle><circle cx="238" cy="170" r="3" fill="#FFFFFF"></circle></g></svg>
+</div>
+<p style="position: relative; margin: 0; font-size: 1.3vw; font-size: clamp(14px, 1.3vw, 19px); line-height: 1.45; font-weight: 700">Afrobeats energy on the main stage.</p>
+</div>
+<div style="width: var(--pw); height: 54vh; box-sizing: border-box; background: #0A0710; color: #F4F1EA; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 4vh 3vw">
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: radial-gradient(60% 65% at 60% 50%, rgba(34,227,255,0.3), transparent 72%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; transform: perspective(500px) rotateX(68deg); transform-origin: bottom; background-image: linear-gradient(#22E3FF 2px, transparent 2px), linear-gradient(90deg, #22E3FF 2px, transparent 2px); background-size: 48px 48px; opacity: 0.3"></div>
+<div aria-hidden="true" style="position: absolute; top: 2vh; right: 2vh; bottom: 2vh; left: 2vh; border: 2px solid #22E3FF; box-shadow: 0 0 14px #22E3FF, inset 0 0 14px #22E3FF"></div>
+<div style="position: relative; display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span style="color: #22E3FF">DAY 1 · 12 DEC · HEADLINER</span><span>● LIVE AT [TIME]</span></div>
+<div class="actrow" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2.5vw; padding: 0 1vw">
+<div class="neon" style="font-family: Anton, sans-serif; font-size: 6vw; font-size: clamp(40px, 6vw, 110px); line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; color: #FFFFFF; transform: rotate(-3deg); text-shadow: 0 0 4px #FFFFFF, 0 0 10px #22E3FF, 0 0 22px #22E3FF, 0 0 48px #22E3FF, 1px 1px 0 #004A63, 2px 2px 0 #004A63, 3px 3px 0 #004A63, 4px 4px 0 #004A63, 5px 5px 0 #004A63, 6px 6px 0 #004A63, 7px 7px 0 #004A63, 10px 14px 30px rgba(0,0,0,0.8)">Metro<br>Boomin</div>
+<svg viewBox="0 0 260 320" role="img" aria-label="Neon hologram of a performer rapping into a microphone" class="actfig" style="flex: 0 0 auto; height: 40vh; width: auto; overflow: visible; transform: scaleX(-1); filter: drop-shadow(0 0 10px #22E3FF)"><defs><g id="f-act2"><path d="M58 320 C56 272 60 236 72 214 C84 194 102 184 122 182 L150 182 C172 184 190 194 200 214 C212 238 216 276 214 320 Z"></path><path d="M98 190 C102 172 114 166 126 166 L148 166 C160 168 170 176 174 192 Z"></path><path d="M122 146 L124 176 L150 176 L152 146 Z"></path><path d="M114 98 C114 74 130 60 148 60 C168 60 182 76 182 98 C184 104 188 112 186 118 C184 122 180 122 178 124 C176 134 170 144 160 150 C150 156 134 156 126 148 C118 140 114 120 114 98 Z"></path><path d="M116 104 C108 102 106 116 112 124 C116 126 118 122 118 118 Z"></path><path d="M110 98 C108 66 126 50 150 50 C172 50 188 64 188 90 L188 94 C162 90 134 92 110 100 Z"></path><path d="M156 90 C178 84 206 88 220 96 C212 104 186 106 164 102 Z"></path><path d="M34 96 C28 80 36 62 50 60 C66 58 76 70 74 86 C72 100 62 106 50 104 C42 103 37 101 34 96 Z"></path><path d="M162 168 C160 156 170 150 180 154 C190 158 192 170 186 180 C180 188 166 184 162 168 Z"></path><path d="M84 214 C64 186 52 150 50 112" fill="none" stroke-width="26" stroke-linecap="round"></path><path d="M190 210 C212 230 222 258 210 268 C200 276 188 240 176 180" fill="none" stroke-width="24" stroke-linecap="round"></path></g><linearGradient id="g-act2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22E3FF" stop-opacity="0.95"></stop><stop offset="0.45" stop-color="#004A63"></stop><stop offset="1" stop-color="#0A0710"></stop></linearGradient><linearGradient id="l-act2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22E3FF" stop-opacity="0.32"></stop><stop offset="1" stop-color="#22E3FF" stop-opacity="0"></stop></linearGradient><pattern id="s-act2" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="#FFFFFF" opacity="0.16"></rect></pattern><mask id="m-act2"><use href="#f-act2" fill="#FFFFFF" stroke="#FFFFFF"></use></mask></defs><path d="M112 -10 L150 -10 L270 330 L-10 330 Z" fill="url(#l-act2)"></path><ellipse cx="136" cy="318" rx="118" ry="9" fill="#22E3FF" opacity="0.35"></ellipse><use href="#f-act2" fill="none" stroke="#2EE6FF" stroke-width="2" opacity="0.5" transform="translate(-5 0)"></use><use href="#f-act2" fill="none" stroke="#FF2DA6" stroke-width="2" opacity="0.5" transform="translate(5 0)"></use><g mask="url(#m-act2)"><rect x="0" y="0" width="260" height="320" fill="url(#g-act2)"></rect><rect x="0" y="0" width="260" height="320" fill="url(#s-act2)"></rect><g fill="none" stroke="#22E3FF" stroke-width="1.6" opacity="0.55"><path d="M72 222 C112 232 164 232 200 222"></path><path d="M64 250 C110 262 168 262 210 250"></path><path d="M60 286 C110 300 170 300 212 286"></path><path d="M40 80 L68 78 M38 90 L68 90"></path></g><path d="M136 184 L136 320" stroke="#22E3FF" stroke-width="2" opacity="0.7"></path></g><use href="#f-act2" fill="none" stroke="#22E3FF" stroke-width="2.6" stroke-linejoin="round"></use><path d="M112 92 C136 86 164 84 188 88" fill="none" stroke="#22E3FF" stroke-width="2.5"></path><path d="M136 104 L184 100 L183 112 C176 116 166 116 160 110 L156 110 C152 116 142 118 137 112 Z" fill="#22E3FF"></path><path d="M142 106 L154 105" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path><path d="M112 186 C118 214 156 214 162 186" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 2"></path><circle cx="137" cy="215" r="7" fill="#FFFFFF"></circle><path d="M174 172 L180 148" stroke="#E5E5EA" stroke-width="7" stroke-linecap="round"></path><circle cx="181" cy="139" r="10" fill="#FFFFFF" stroke="#22E3FF" stroke-width="3"></circle><path d="M174 136 L188 136 M174 141 L188 141" stroke="#004A63" stroke-width="1.5"></path><g class="neon" style="animation-delay: -1.6s"><circle cx="36" cy="40" r="3" fill="#FFFFFF"></circle><circle cx="226" cy="60" r="2.5" fill="#22E3FF"></circle><circle cx="20" cy="150" r="2" fill="#22E3FF"></circle><circle cx="238" cy="170" r="3" fill="#FFFFFF"></circle></g></svg>
+</div>
+<p style="position: relative; margin: 0; font-size: 1.3vw; font-size: clamp(14px, 1.3vw, 19px); line-height: 1.45; font-weight: 700">Closing night one with the beats.</p>
+</div>
+<div style="width: var(--pw); height: 54vh; box-sizing: border-box; background: #0A0710; color: #F4F1EA; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 4vh 3vw">
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: radial-gradient(60% 65% at 60% 50%, rgba(198,255,26,0.3), transparent 72%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; transform: perspective(500px) rotateX(68deg); transform-origin: bottom; background-image: linear-gradient(#C6FF1A 2px, transparent 2px), linear-gradient(90deg, #C6FF1A 2px, transparent 2px); background-size: 48px 48px; opacity: 0.3"></div>
+<div aria-hidden="true" style="position: absolute; top: 2vh; right: 2vh; bottom: 2vh; left: 2vh; border: 2px solid #C6FF1A; box-shadow: 0 0 14px #C6FF1A, inset 0 0 14px #C6FF1A"></div>
+<div style="position: relative; display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span style="color: #C6FF1A">DAY 2 · 13 DEC · HEADLINER</span><span>● LIVE AT [TIME]</span></div>
+<div class="actrow" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2.5vw; padding: 0 1vw">
+<div class="neon" style="font-family: Anton, sans-serif; font-size: 6vw; font-size: clamp(40px, 6vw, 110px); line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; color: #FFFFFF; transform: rotate(-3deg); text-shadow: 0 0 4px #FFFFFF, 0 0 10px #C6FF1A, 0 0 22px #C6FF1A, 0 0 48px #C6FF1A, 1px 1px 0 #3D5200, 2px 2px 0 #3D5200, 3px 3px 0 #3D5200, 4px 4px 0 #3D5200, 5px 5px 0 #3D5200, 6px 6px 0 #3D5200, 7px 7px 0 #3D5200, 10px 14px 30px rgba(0,0,0,0.8)">Gunna</div>
+<svg viewBox="0 0 260 320" role="img" aria-label="Neon hologram of a performer rapping into a microphone" class="actfig" style="flex: 0 0 auto; height: 40vh; width: auto; overflow: visible; filter: drop-shadow(0 0 10px #C6FF1A)"><defs><g id="f-act3"><path d="M58 320 C56 272 60 236 72 214 C84 194 102 184 122 182 L150 182 C172 184 190 194 200 214 C212 238 216 276 214 320 Z"></path><path d="M98 190 C102 172 114 166 126 166 L148 166 C160 168 170 176 174 192 Z"></path><path d="M122 146 L124 176 L150 176 L152 146 Z"></path><path d="M114 98 C114 74 130 60 148 60 C168 60 182 76 182 98 C184 104 188 112 186 118 C184 122 180 122 178 124 C176 134 170 144 160 150 C150 156 134 156 126 148 C118 140 114 120 114 98 Z"></path><path d="M116 104 C108 102 106 116 112 124 C116 126 118 122 118 118 Z"></path><path d="M110 98 C108 66 126 50 150 50 C172 50 188 64 188 90 L188 94 C162 90 134 92 110 100 Z"></path><path d="M156 90 C178 84 206 88 220 96 C212 104 186 106 164 102 Z"></path><path d="M34 96 C28 80 36 62 50 60 C66 58 76 70 74 86 C72 100 62 106 50 104 C42 103 37 101 34 96 Z"></path><path d="M162 168 C160 156 170 150 180 154 C190 158 192 170 186 180 C180 188 166 184 162 168 Z"></path><path d="M84 214 C64 186 52 150 50 112" fill="none" stroke-width="26" stroke-linecap="round"></path><path d="M190 210 C212 230 222 258 210 268 C200 276 188 240 176 180" fill="none" stroke-width="24" stroke-linecap="round"></path></g><linearGradient id="g-act3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6FF1A" stop-opacity="0.95"></stop><stop offset="0.45" stop-color="#3D5200"></stop><stop offset="1" stop-color="#0A0710"></stop></linearGradient><linearGradient id="l-act3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6FF1A" stop-opacity="0.32"></stop><stop offset="1" stop-color="#C6FF1A" stop-opacity="0"></stop></linearGradient><pattern id="s-act3" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="#FFFFFF" opacity="0.16"></rect></pattern><mask id="m-act3"><use href="#f-act3" fill="#FFFFFF" stroke="#FFFFFF"></use></mask></defs><path d="M112 -10 L150 -10 L270 330 L-10 330 Z" fill="url(#l-act3)"></path><ellipse cx="136" cy="318" rx="118" ry="9" fill="#C6FF1A" opacity="0.35"></ellipse><use href="#f-act3" fill="none" stroke="#2EE6FF" stroke-width="2" opacity="0.5" transform="translate(-5 0)"></use><use href="#f-act3" fill="none" stroke="#FF2DA6" stroke-width="2" opacity="0.5" transform="translate(5 0)"></use><g mask="url(#m-act3)"><rect x="0" y="0" width="260" height="320" fill="url(#g-act3)"></rect><rect x="0" y="0" width="260" height="320" fill="url(#s-act3)"></rect><g fill="none" stroke="#C6FF1A" stroke-width="1.6" opacity="0.55"><path d="M72 222 C112 232 164 232 200 222"></path><path d="M64 250 C110 262 168 262 210 250"></path><path d="M60 286 C110 300 170 300 212 286"></path><path d="M40 80 L68 78 M38 90 L68 90"></path></g><path d="M136 184 L136 320" stroke="#C6FF1A" stroke-width="2" opacity="0.7"></path></g><use href="#f-act3" fill="none" stroke="#C6FF1A" stroke-width="2.6" stroke-linejoin="round"></use><path d="M112 92 C136 86 164 84 188 88" fill="none" stroke="#C6FF1A" stroke-width="2.5"></path><path d="M136 104 L184 100 L183 112 C176 116 166 116 160 110 L156 110 C152 116 142 118 137 112 Z" fill="#C6FF1A"></path><path d="M142 106 L154 105" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path><path d="M112 186 C118 214 156 214 162 186" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 2"></path><circle cx="137" cy="215" r="7" fill="#FFFFFF"></circle><path d="M174 172 L180 148" stroke="#E5E5EA" stroke-width="7" stroke-linecap="round"></path><circle cx="181" cy="139" r="10" fill="#FFFFFF" stroke="#C6FF1A" stroke-width="3"></circle><path d="M174 136 L188 136 M174 141 L188 141" stroke="#3D5200" stroke-width="1.5"></path><g class="neon" style="animation-delay: -2.5s"><circle cx="36" cy="40" r="3" fill="#FFFFFF"></circle><circle cx="226" cy="60" r="2.5" fill="#C6FF1A"></circle><circle cx="20" cy="150" r="2" fill="#C6FF1A"></circle><circle cx="238" cy="170" r="3" fill="#FFFFFF"></circle></g></svg>
+</div>
+<p style="position: relative; margin: 0; font-size: 1.3vw; font-size: clamp(14px, 1.3vw, 19px); line-height: 1.45; font-weight: 700">Main stage on night two.</p>
+</div>
+<div style="width: var(--pw); height: 54vh; box-sizing: border-box; background: #0A0710; color: #F4F1EA; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 4vh 3vw">
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: radial-gradient(60% 65% at 60% 50%, rgba(255,45,166,0.35), transparent 72%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; transform: perspective(500px) rotateX(68deg); transform-origin: bottom; background-image: linear-gradient(#FF2DA6 2px, transparent 2px), linear-gradient(90deg, #FF2DA6 2px, transparent 2px); background-size: 48px 48px; opacity: 0.3"></div>
+<div aria-hidden="true" style="position: absolute; top: 2vh; right: 2vh; bottom: 2vh; left: 2vh; border: 2px solid #FF2DA6; box-shadow: 0 0 14px #FF2DA6, inset 0 0 14px #FF2DA6"></div>
+<div style="position: relative; display: flex; justify-content: space-between; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span style="color: #FF2DA6">DAY 2 · 13 DEC · HEADLINER</span><span>● LIVE AT [TIME]</span></div>
+<div class="actrow" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2.5vw; padding: 0 1vw">
+<div class="neon" style="font-family: Anton, sans-serif; font-size: 6vw; font-size: clamp(40px, 6vw, 110px); line-height: 0.92; letter-spacing: 0.02em; text-transform: uppercase; color: #FFFFFF; transform: rotate(-3deg); text-shadow: 0 0 4px #FFFFFF, 0 0 10px #FF2DA6, 0 0 22px #FF2DA6, 0 0 48px #FF2DA6, 1px 1px 0 #6B0042, 2px 2px 0 #6B0042, 3px 3px 0 #6B0042, 4px 4px 0 #6B0042, 5px 5px 0 #6B0042, 6px 6px 0 #6B0042, 7px 7px 0 #6B0042, 10px 14px 30px rgba(0,0,0,0.8)">Karan<br>Aujla</div>
+<svg viewBox="0 0 260 320" role="img" aria-label="Neon hologram of a performer rapping into a microphone" class="actfig" style="flex: 0 0 auto; height: 40vh; width: auto; overflow: visible; transform: scaleX(-1); filter: drop-shadow(0 0 10px #FF2DA6)"><defs><g id="f-act4"><path d="M58 320 C56 272 60 236 72 214 C84 194 102 184 122 182 L150 182 C172 184 190 194 200 214 C212 238 216 276 214 320 Z"></path><path d="M98 190 C102 172 114 166 126 166 L148 166 C160 168 170 176 174 192 Z"></path><path d="M122 146 L124 176 L150 176 L152 146 Z"></path><path d="M114 98 C114 74 130 60 148 60 C168 60 182 76 182 98 C184 104 188 112 186 118 C184 122 180 122 178 124 C176 134 170 144 160 150 C150 156 134 156 126 148 C118 140 114 120 114 98 Z"></path><path d="M116 104 C108 102 106 116 112 124 C116 126 118 122 118 118 Z"></path><path d="M110 98 C108 66 126 50 150 50 C172 50 188 64 188 90 L188 94 C162 90 134 92 110 100 Z"></path><path d="M156 90 C178 84 206 88 220 96 C212 104 186 106 164 102 Z"></path><path d="M34 96 C28 80 36 62 50 60 C66 58 76 70 74 86 C72 100 62 106 50 104 C42 103 37 101 34 96 Z"></path><path d="M162 168 C160 156 170 150 180 154 C190 158 192 170 186 180 C180 188 166 184 162 168 Z"></path><path d="M84 214 C64 186 52 150 50 112" fill="none" stroke-width="26" stroke-linecap="round"></path><path d="M190 210 C212 230 222 258 210 268 C200 276 188 240 176 180" fill="none" stroke-width="24" stroke-linecap="round"></path></g><linearGradient id="g-act4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF2DA6" stop-opacity="0.95"></stop><stop offset="0.45" stop-color="#6B0042"></stop><stop offset="1" stop-color="#0A0710"></stop></linearGradient><linearGradient id="l-act4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF2DA6" stop-opacity="0.32"></stop><stop offset="1" stop-color="#FF2DA6" stop-opacity="0"></stop></linearGradient><pattern id="s-act4" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.3" fill="#FFFFFF" opacity="0.16"></rect></pattern><mask id="m-act4"><use href="#f-act4" fill="#FFFFFF" stroke="#FFFFFF"></use></mask></defs><path d="M112 -10 L150 -10 L270 330 L-10 330 Z" fill="url(#l-act4)"></path><ellipse cx="136" cy="318" rx="118" ry="9" fill="#FF2DA6" opacity="0.35"></ellipse><use href="#f-act4" fill="none" stroke="#2EE6FF" stroke-width="2" opacity="0.5" transform="translate(-5 0)"></use><use href="#f-act4" fill="none" stroke="#FF2DA6" stroke-width="2" opacity="0.5" transform="translate(5 0)"></use><g mask="url(#m-act4)"><rect x="0" y="0" width="260" height="320" fill="url(#g-act4)"></rect><rect x="0" y="0" width="260" height="320" fill="url(#s-act4)"></rect><g fill="none" stroke="#FF2DA6" stroke-width="1.6" opacity="0.55"><path d="M72 222 C112 232 164 232 200 222"></path><path d="M64 250 C110 262 168 262 210 250"></path><path d="M60 286 C110 300 170 300 212 286"></path><path d="M40 80 L68 78 M38 90 L68 90"></path></g><path d="M136 184 L136 320" stroke="#FF2DA6" stroke-width="2" opacity="0.7"></path></g><use href="#f-act4" fill="none" stroke="#FF2DA6" stroke-width="2.6" stroke-linejoin="round"></use><path d="M112 92 C136 86 164 84 188 88" fill="none" stroke="#FF2DA6" stroke-width="2.5"></path><path d="M136 104 L184 100 L183 112 C176 116 166 116 160 110 L156 110 C152 116 142 118 137 112 Z" fill="#FF2DA6"></path><path d="M142 106 L154 105" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"></path><path d="M112 186 C118 214 156 214 162 186" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 2"></path><circle cx="137" cy="215" r="7" fill="#FFFFFF"></circle><path d="M174 172 L180 148" stroke="#E5E5EA" stroke-width="7" stroke-linecap="round"></path><circle cx="181" cy="139" r="10" fill="#FFFFFF" stroke="#FF2DA6" stroke-width="3"></circle><path d="M174 136 L188 136 M174 141 L188 141" stroke="#6B0042" stroke-width="1.5"></path><g class="neon" style="animation-delay: -3.4s"><circle cx="36" cy="40" r="3" fill="#FFFFFF"></circle><circle cx="226" cy="60" r="2.5" fill="#FF2DA6"></circle><circle cx="20" cy="150" r="2" fill="#FF2DA6"></circle><circle cx="238" cy="170" r="3" fill="#FFFFFF"></circle></g></svg>
+</div>
+<p style="position: relative; margin: 0; font-size: 1.3vw; font-size: clamp(14px, 1.3vw, 19px); line-height: 1.45; font-weight: 700">Closing out the whole weekend.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section data-scene="3" style="position: relative; height: 340vh; background: #070707">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 1400px">
+<div style="position: absolute; top: 12vh; left: 0; right: 0; text-align: center; z-index: 2; opacity: calc(1 - var(--p3) * 1.5); pointer-events: none">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #E6FF00; letter-spacing: 0.12em">CLIP 03 — EVERY STAGE, EVERY ANGLE</div>
+<div style="font-family: Anton, sans-serif; font-size: 7vw; font-size: clamp(44px, 7vw, 110px); line-height: 1; text-transform: uppercase">Watch from anywhere</div>
+</div>
+<div class="camgrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 94vw; max-width: 1100px; transform: translateY(calc((1 - var(--p3)) * 14vh)) rotateX(calc((1 - var(--p3)) * 58deg)) rotateZ(calc((1 - var(--p3)) * 20deg)) scale(calc(0.72 + var(--p3) * 0.34)); transform-style: preserve-3d">
+
+<div style="aspect-ratio: 16 / 10; min-height: 110px; background: #FF5A1F; color: #070707; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'JetBrains Mono', monospace; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+<div style="display: flex; justify-content: space-between; font-size: 10px"><span>MAIN STAGE · CAM 1</span><span class="rec">● LIVE</span></div>
+<div><div style="font-family: Anton, sans-serif; font-size: 2.4vw; font-size: clamp(18px, 2.4vw, 34px); text-transform: uppercase; line-height: 1.05">Main stage</div><div style="font-size: 0.95vw; font-size: clamp(10px, 0.95vw, 13px); margin-top: 4px">Headliners, pyro, full production</div></div>
+<div style="font-size: 10px"><span data-b="clock"></span></div>
+</div>
+
+<div style="aspect-ratio: 16 / 10; min-height: 110px; background: #1A1714; color: #E6FF00; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'JetBrains Mono', monospace; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+<div style="display: flex; justify-content: space-between; font-size: 10px"><span>PIT CAM · CAM 2</span><span class="rec">● LIVE</span></div>
+<div><div style="font-family: Anton, sans-serif; font-size: 2.4vw; font-size: clamp(18px, 2.4vw, 34px); text-transform: uppercase; line-height: 1.05">The pit</div><div style="font-size: 0.95vw; font-size: clamp(10px, 0.95vw, 13px); margin-top: 4px">Front row, no barriers on the energy</div></div>
+<div style="font-size: 10px"><span data-b="clock"></span></div>
+</div>
+
+<div style="aspect-ratio: 16 / 10; min-height: 110px; background: #2B2B2B; color: #F4F1EA; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'JetBrains Mono', monospace; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+<div style="display: flex; justify-content: space-between; font-size: 10px"><span>STAGE 2 · CAM 3</span><span class="rec">● LIVE</span></div>
+<div><div style="font-family: Anton, sans-serif; font-size: 2.4vw; font-size: clamp(18px, 2.4vw, 34px); text-transform: uppercase; line-height: 1.05">Second stage</div><div style="font-size: 0.95vw; font-size: clamp(10px, 0.95vw, 13px); margin-top: 4px">Rising artists all day</div></div>
+<div style="font-size: 10px"><span data-b="clock"></span></div>
+</div>
+
+<div style="aspect-ratio: 16 / 10; min-height: 110px; background: #06240F; color: #7CFF9B; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'JetBrains Mono', monospace; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+<div style="display: flex; justify-content: space-between; font-size: 10px"><span>BACKSTAGE · CAM 4</span><span class="rec">● LIVE</span></div>
+<div><div style="font-family: Anton, sans-serif; font-size: 2.4vw; font-size: clamp(18px, 2.4vw, 34px); text-transform: uppercase; line-height: 1.05">Backstage</div><div style="font-size: 0.95vw; font-size: clamp(10px, 0.95vw, 13px); margin-top: 4px">Interviews and pre-show moments</div></div>
+<div style="font-size: 10px"><span data-b="clock"></span></div>
+</div>
+
+<div style="aspect-ratio: 16 / 10; min-height: 110px; background: #0B1F3A; color: #BFD7FF; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'JetBrains Mono', monospace; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+<div style="display: flex; justify-content: space-between; font-size: 10px"><span>DRONE · CAM 5</span><span class="rec">● LIVE</span></div>
+<div><div style="font-family: Anton, sans-serif; font-size: 2.4vw; font-size: clamp(18px, 2.4vw, 34px); text-transform: uppercase; line-height: 1.05">Crowd from above</div><div style="font-size: 0.95vw; font-size: clamp(10px, 0.95vw, 13px); margin-top: 4px">The whole festival at once</div></div>
+<div style="font-size: 10px"><span data-b="clock"></span></div>
+</div>
+
+<div style="aspect-ratio: 16 / 10; min-height: 110px; background: #E6FF00; color: #070707; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'JetBrains Mono', monospace; overflow: hidden; border: 1px solid rgba(255,255,255,0.12)">
+<div style="display: flex; justify-content: space-between; font-size: 10px"><span>MERCH · CAM 6</span><span class="rec">● LIVE</span></div>
+<div><div style="font-family: Anton, sans-serif; font-size: 2.4vw; font-size: clamp(18px, 2.4vw, 34px); text-transform: uppercase; line-height: 1.05">Merch drops</div><div style="font-size: 0.95vw; font-size: clamp(10px, 0.95vw, 13px); margin-top: 4px">Limited pieces, live restocks</div></div>
+<div style="font-size: 10px"><span data-b="clock"></span></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section data-scene="4" style="position: relative; height: 300vh; background: #070707">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center">
+<div aria-hidden="true" style="position: absolute; left: 4vw; right: 4vw; bottom: 0; height: 70vh; display: flex; align-items: flex-end; gap: 0.8vw; opacity: 0.55">
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 40%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: 0s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 77%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.13s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 59%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.26s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 41%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.39s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 78%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.02s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 60%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.15s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 42%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.28s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 79%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.41s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 61%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.04s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 43%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.17s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 80%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.3s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 62%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.43s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 44%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.06s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 81%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.19s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 63%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.32s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 45%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.45s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 82%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.08s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 64%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.21s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 46%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.34s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 83%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.47s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 65%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.1s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 47%); background: #E6FF00"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.23s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 84%); background: #FF5A1F"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.36s"></div></div>
+
+<div style="flex: 1; height: calc(6% + var(--p4) * 66%); background: #F4F1EA"><div class="eq" style="width: 100%; height: 100%; background: inherit; animation-delay: -0.49s"></div></div>
+
+</div>
+<div class="pyro" aria-hidden="true" style="position: absolute; bottom: 0; left: 30%; width: 120px; height: calc(var(--p4) * 70vh); background: radial-gradient(50% 100% at 50% 100%, #FFD23F, #FF5A1F 45%, transparent 75%)"></div>
+<div class="pyro" aria-hidden="true" style="position: absolute; bottom: 0; right: 30%; width: 120px; height: calc(var(--p4) * 70vh); background: radial-gradient(50% 100% at 50% 100%, #FFD23F, #FF5A1F 45%, transparent 75%); animation-delay: -1.2s"></div>
+<div style="position: relative; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF5A1F; letter-spacing: 0.12em">CLIP 04 — MOSH METER</div>
+<div class="glitch" style="position: relative; font-family: Anton, sans-serif; font-size: 22vw; font-size: clamp(110px, 22vw, 340px); line-height: 0.88; transform: scale(calc(0.7 + var(--p4) * 0.4))"><span data-b="hype"></span>%</div>
+<div style="position: relative; font-family: Anton, sans-serif; font-size: 3.4vw; font-size: clamp(26px, 3.4vw, 48px); text-transform: uppercase; background: #E6FF00; color: #070707; padding: 2px 16px; transform: rotate(-2deg)"><span data-b="hypeLabel"></span></div>
+<div style="position: relative; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.2em">KEEP SCROLLING TO TURN IT UP</div>
+</div>
+</section>
+
+<section data-scene="5" style="position: relative; height: 320vh; background: #FF5A1F; color: #070707">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; box-sizing: border-box; padding: 100px 32px 90px; display: flex; flex-direction: column; justify-content: center; gap: 22px; max-width: 1200px; margin: 0 auto">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; font-weight: 700">CLIP 05 — THE WEEKEND</div>
+<div style="font-family: Anton, sans-serif; font-size: 6vw; font-size: clamp(40px, 6vw, 90px); line-height: 1; text-transform: uppercase">Two days. No skips.</div>
+</div>
+<svg viewBox="0 0 1200 200" width="100%" style="max-height: 22vh" aria-hidden="true" preserveAspectRatio="none">
+<path d="M20 170 C 220 170, 240 30, 600 60 S 980 180, 1180 30" stroke="rgba(7,7,7,0.3)" stroke-width="3" stroke-dasharray="10 8" fill="none"></path>
+<path d="M20 170 C 220 170, 240 30, 600 60 S 980 180, 1180 30" pathLength="1" stroke="#070707" stroke-width="8" fill="none" stroke-linecap="round" style="stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p5))"></path>
+<circle cx="20" cy="170" r="14" fill="#070707"></circle>
+<circle cx="1180" cy="30" r="18" fill="#E6FF00" stroke="#070707" stroke-width="4" style="opacity: clamp(0, calc((var(--p5) - 0.9) * 10), 1)"></circle>
+</svg>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #070707; color: #F4F1EA; padding: 22px; display: flex; flex-direction: column; gap: 8px; opacity: clamp(0.2, calc(var(--p5) * 6), 1); transform: translateY(calc((1 - clamp(0, calc(var(--p5) * 6), 1)) * 30px))"><span style="align-self: flex-start; background: #E6FF00; color: #070707; font-family: Anton, sans-serif; font-size: 20px; padding: 2px 10px">DAY 01 · 12 DEC</span><strong style="font-family: Anton, sans-serif; font-weight: 400; font-size: 34px; text-transform: uppercase">Pull up</strong><span style="color: #D6D1C8; line-height: 1.5; font-size: 15px">Burna Boy and Metro Boomin headline the first night.</span></div>
+<div style="background: #070707; color: #F4F1EA; padding: 22px; display: flex; flex-direction: column; gap: 8px; opacity: clamp(0.2, calc((var(--p5) - 0.5) * 6), 1); transform: translateY(calc((1 - clamp(0, calc((var(--p5) - 0.5) * 6), 1)) * 30px))"><span style="align-self: flex-start; background: #E6FF00; color: #070707; font-family: Anton, sans-serif; font-size: 20px; padding: 2px 10px">DAY 02 · 13 DEC</span><strong style="font-family: Anton, sans-serif; font-weight: 400; font-size: 34px; text-transform: uppercase">Go out loud</strong><span style="color: #D6D1C8; line-height: 1.5; font-size: 15px">Gunna and Karan Aujla close out the weekend.</span></div>
+</div>
+</div>
+</section>
+
+<section data-scene="6" style="position: relative; height: 300vh; background: #0D0D0D">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; top: -40%; right: -40%; bottom: -40%; left: -40%; background-color: #101A10; background-image: linear-gradient(rgba(230,255,0,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(230,255,0,0.12) 1px, transparent 1px), linear-gradient(rgba(230,255,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(230,255,0,0.05) 1px, transparent 1px); background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px; transform: scale(calc(0.8 + var(--p6) * 1.8)) rotate(calc(var(--p6) * 25deg))">
+<div style="position: absolute; left: 10%; right: 10%; top: 48%; height: 26px; background: #2A2A2A"></div>
+<div style="position: absolute; top: 10%; bottom: 10%; left: 47%; width: 22px; background: #2A2A2A"></div>
+<div style="position: absolute; left: 52%; top: 30%; width: 14%; height: 14%; background: rgba(230,255,0,0.12); border: 2px dashed #E6FF00"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0">
+<div class="ping" style="position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 3px solid #FF5A1F"></div>
+<svg width="44" height="56" viewBox="0 0 24 30" style="position: absolute; left: -22px; top: -54px"><path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 18 12 18s12-9 12-18C24 5.4 18.6 0 12 0z" fill="#FF5A1F"></path><circle cx="12" cy="12" r="5" fill="#070707"></circle></svg>
+</div>
+<div style="position: absolute; top: 12vh; left: 32px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E6FF00; line-height: 1.7">DRONE CAM · ALT <span data-b="alt"></span>m<br>GPS LOCK ✓</div>
+<div style="position: absolute; bottom: 90px; left: 32px; right: 32px; display: flex; flex-direction: column; gap: 10px; opacity: clamp(0, calc((var(--p6) - 0.45) * 4), 1); transform: translateY(calc((1 - clamp(0, calc((var(--p6) - 0.45) * 4), 1)) * 40px))">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FF5A1F; letter-spacing: 0.12em">CLIP 06 — LOCATION LOCKED</div>
+<div style="font-family: Anton, sans-serif; font-size: 8vw; font-size: clamp(48px, 8vw, 120px); line-height: 0.95; text-transform: uppercase">Loud Park</div>
+<div style="font-size: 18px; color: #D6D1C8">Kharghar · Navi Mumbai · 12–13 December 2026</div>
+</div>
+</div>
+</section>
+
+<section data-scene="7" style="position: relative; background: #F4F1EA; color: #070707; padding: 18vh 32px 10vh">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 6vh">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #C2410C; letter-spacing: 0.12em; font-weight: 700">CLIP 07 — GET YOUR PASS</div>
+<div style="font-family: Anton, sans-serif; font-size: 7vw; font-size: clamp(44px, 7vw, 110px); line-height: 0.95; text-transform: uppercase">Pick your access</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; margin-top: 10px; color: #3A3632">Concept pricing for this design demo. No real tickets are sold here.</div>
+</div>
+
+<div style="position: sticky; top: 13vh; display: flex; background: #070707; color: #F4F1EA; min-height: 46vh; box-shadow: 0 -20px 60px rgba(0,0,0,0.25)">
+<div style="flex: 1; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span>STATIC FEST · 2-DAY PASS</span><span>GA-0001</span></div>
+<div style="font-family: Anton, sans-serif; font-size: 8vw; font-size: clamp(54px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">General</div>
+<div style="font-size: 17px; line-height: 1.5; max-width: 460px">Both days, every stage, the full festival floor.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="font-family: Anton, sans-serif; font-size: 36px">₹2,500</span><a href="#join" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #F4F1EA; color: #070707; font-weight: 700; text-decoration: none">Get this pass</a></div>
+</div>
+<div class="perf" aria-hidden="true" style="width: 22px"></div>
+<div aria-hidden="true" style="width: 90px; display: flex; align-items: center; justify-content: center; border-left: 2px dashed #F4F1EA"><div style="width: 46px; height: 70%; background: repeating-linear-gradient(0deg, #F4F1EA 0 3px, transparent 3px 6px, #F4F1EA 6px 7px, transparent 7px 11px)"></div></div>
+</div>
+
+<div style="position: sticky; top: calc(13vh + 28px); display: flex; background: #FF5A1F; color: #070707; min-height: 46vh; box-shadow: 0 -20px 60px rgba(0,0,0,0.25)">
+<div style="flex: 1; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span>STATIC FEST · 2-DAY PASS</span><span>VIP-0001</span></div>
+<div style="font-family: Anton, sans-serif; font-size: 8vw; font-size: clamp(54px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">VIP</div>
+<div style="font-size: 17px; line-height: 1.5; max-width: 460px">Fast-lane entry, VIP viewing deck, lounge and dedicated bars.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="font-family: Anton, sans-serif; font-size: 36px">₹10,000</span><a href="#join" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #070707; color: #FF5A1F; font-weight: 700; text-decoration: none">Get this pass</a></div>
+</div>
+<div class="perf" aria-hidden="true" style="width: 22px"></div>
+<div aria-hidden="true" style="width: 90px; display: flex; align-items: center; justify-content: center; border-left: 2px dashed #070707"><div style="width: 46px; height: 70%; background: repeating-linear-gradient(0deg, #070707 0 3px, transparent 3px 6px, #070707 6px 7px, transparent 7px 11px)"></div></div>
+</div>
+
+<div style="position: sticky; top: calc(13vh + 56px); display: flex; background: #E6FF00; color: #070707; min-height: 46vh; box-shadow: 0 -20px 60px rgba(0,0,0,0.25)">
+<div style="flex: 1; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700"><span>STATIC FEST · 2-DAY PASS</span><span>PLT-0001</span></div>
+<div style="font-family: Anton, sans-serif; font-size: 8vw; font-size: clamp(54px, 8vw, 120px); line-height: 0.9; text-transform: uppercase">Platinum</div>
+<div style="font-size: 17px; line-height: 1.5; max-width: 460px">Side-stage views, artist-area access and premium hospitality.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><span style="font-family: Anton, sans-serif; font-size: 36px">₹15,000</span><a href="#join" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: #070707; color: #E6FF00; font-weight: 700; text-decoration: none">Get this pass</a></div>
+</div>
+<div class="perf" aria-hidden="true" style="width: 22px"></div>
+<div aria-hidden="true" style="width: 90px; display: flex; align-items: center; justify-content: center; border-left: 2px dashed #070707"><div style="width: 46px; height: 70%; background: repeating-linear-gradient(0deg, #070707 0 3px, transparent 3px 6px, #070707 6px 7px, transparent 7px 11px)"></div></div>
+</div>
+
+<div style="height: 18vh"></div>
+</div>
+</section>
+
+<section id="join" data-scene="8" style="position: relative; min-height: 100vh; background: #E6FF00; color: #070707; box-sizing: border-box; padding: 16vh 32px 14vh; display: flex; align-items: center">
+<div style="max-width: 1100px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; font-weight: 700">CLIP 08 — JOIN THE STREAM · DOORS IN <span data-b="countdown"></span></div>
+<div class="glitch" style="font-family: Anton, sans-serif; font-size: 11vw; font-size: clamp(60px, 11vw, 170px); line-height: 0.9; text-transform: uppercase">You pulling up?</div>
+<p style="margin: 0; max-width: 540px; font-size: 20px; line-height: 1.5">Drop your name and you'll show up in the crowd chat right now.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 280px; max-width: 420px">
+<label for="fan-name" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.1em">YOUR NAME</label>
+<input id="fan-name" type="text" placeholder="e.g. Gunesh" maxlength="24" autocomplete="off" style="min-height: 54px; padding: 0 16px; border: 3px solid #070707; background: #F4F1EA; color: #070707; font: inherit; font-size: 18px; box-sizing: border-box">
+</div>
+<button type="button" id="joinBtn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; background: #070707; color: #E6FF00; border: 0; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer"><span class="rec" style="width: 10px; height: 10px; border-radius: 50%; background: #FF5A1F; display: inline-block"></span>I'm pulling up</button>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700"><span data-b="joinNote"></span></div>
+</div>
+</section>
+
+<section data-scene="9" style="position: relative; height: 260vh; background: #070707">
+<div style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; width: 80vw; height: 70vh; background: #FF5A1F; box-shadow: 0 0 120px rgba(255,90,31,0.6); display: flex; align-items: center; justify-content: center; font-family: Anton, sans-serif; font-size: 11vw; color: #070707; text-transform: uppercase; transform: scaleY(calc(1 - clamp(0, calc(var(--p9) * 1.6), 0.995))) scaleX(calc(1 - clamp(0, calc((var(--p9) - 0.6) * 2.5), 0.99))); filter: brightness(calc(1 + var(--p9) * 2)); opacity: calc(1 - clamp(0, calc((var(--p9) - 0.85) * 7), 1))">Static Fest</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; opacity: clamp(0, calc((var(--p9) - 0.75) * 5), 1)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.2em; color: #A8A29A">CLIP 09 — STREAM ENDED</div>
+<div style="font-family: Anton, sans-serif; font-size: 8vw; font-size: clamp(48px, 8vw, 120px); line-height: 0.95; text-transform: uppercase">See you in the pit</div>
+<button type="button" id="replayBtn" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; background: #E6FF00; color: #070707; border: 0; font: inherit; font-weight: 700; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#070707" stroke-width="2.4" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Run it back</button>
+<p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A8A29A; max-width: 520px; line-height: 1.6">Fan-made design concept by Gunesh Yeole. Not an official event page and not affiliated with any artist or festival. No tickets are sold here.</p>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var EVENT_DATE = '2026-12-12T16:00:00+05:30';
+  var msgs = [
+    {user:'@mira_codes',text:'ALREADY IN THE PIT',color:'#FF8A65'},
+    {user:'@dev.ankit',text:'that pyro tho',color:'#E6FF00'},
+    {user:'@sana.flows',text:'day 2 lineup is crazy',color:'#FFD23F'},
+    {user:'@rohan_k',text:'front row POV hits different',color:'#A7F3D0'},
+    {user:'@liz',text:'who else got VIP??',color:'#FDBA74'},
+    {user:'@arjun',text:'turn it UP',color:'#F4F1EA'},
+    {user:'@noor',text:'mosh meter at 100 lol',color:'#93C5FD'},
+    {user:'@kabir',text:'stream quality insane',color:'#F9A8D4'}
+  ];
+  var toasts = [
+    ['Set time announced','Headliner on stage at [TIME]'],
+    ['Crowd surge','Main stage is packed'],
+    ['Merch drop','Limited tees at the merch tent'],
+    ['Pit is open','Mosh meter climbing fast'],
+    ['Surprise guest','Someone just pulled up on stage']
+  ];
+  var names = ['COLD OPEN','THE LINEUP','EVERY STAGE','MOSH METER','THE WEEKEND','LOCATION','PASSES','JOIN THE STREAM','STREAM ENDED'];
+  var labels = ['Warming up','Getting loud','Pit is opening','Absolute chaos','FULL SEND'];
+  var st = {viewers:4200, idx:0, tIdx:0, joined:[], custom:null};
+  var prog=0, active=0, p4=0, p6=0, v=0, lastY=0, ticking=false;
+  var root=document.querySelector('[data-root]'), sc=document.querySelector('[data-scroller]'), stage=document.querySelector('[data-stage]');
+  var scenes=[].slice.call(stage.querySelectorAll('[data-scene]'));
+  var input=document.getElementById('fan-name');
+  function go(y){try{sc.scrollTo({top:y,behavior:'smooth'})}catch(e){sc.scrollTop=y}}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+  function pad(n){n=String(n);return n.length<2?'0'+n:n}
+  function fmt(x){if(x>=1e6)return (x/1e6).toFixed(2)+'M';if(x>=1e4)return (x/1e3).toFixed(1)+'K';return x.toLocaleString('en-US')}
+  function set(name,val){var els=document.querySelectorAll('[data-b="'+name+'"]');for(var i=0;i<els.length;i++){if(els[i].textContent!==String(val))els[i].textContent=val}}
+  function update(){
+    ticking=false;
+    var top=sc.scrollTop, vh=sc.clientHeight; active=0;
+    scenes.forEach(function(el,i){
+      var id=el.getAttribute('data-scene'), h=el.offsetHeight-vh;
+      var p=h>0?Math.min(1,Math.max(0,(top-el.offsetTop)/h)):(top>=el.offsetTop?1:0);
+      stage.style.setProperty('--p'+id,p.toFixed(4));
+      if(id==='4')p4=p; if(id==='6')p6=p;
+      if(top+vh/2>=el.offsetTop)active=i;
+    });
+    var max=sc.scrollHeight-vh; prog=max>0?top/max:0;
+    v=Math.min(1,v+Math.abs(top-lastY)/140); lastY=top;
+    render();
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  function loop(){v*=0.88;root.style.setProperty('--v',v<0.01?'0':v.toFixed(3));if(!LITE)requestAnimationFrame(loop)}
+  function renderChat(){
+    var n=msgs.length, base=[0,1,2,3,4].map(function(k){return msgs[(st.idx+k)%n]});
+    var mine=st.joined.slice(-2).map(function(nm){return {user:'@'+nm,text:'is pulling up',color:'#E6FF00'}});
+    var chat=base.slice(0,5-mine.length).concat(mine);
+    document.getElementById('chatList').innerHTML=chat.map(function(m){return '<div style="background: rgba(18,16,14,0.9); border: 1px solid rgba(255,255,255,0.08); padding: 8px 10px; line-height: 1.4"><strong style="color: '+m.color+'">'+esc(m.user)+'</strong> <span style="color: #D6D1C8">'+esc(m.text)+'</span></div>'}).join('');
+  }
+  function render(){
+    var now=Date.now(), d=new Date(now), target=Date.parse(EVENT_DATE);
+    var left=isNaN(target)?0:Math.max(0,Math.floor((target-now)/1000));
+    set('countdown',pad(Math.floor(left/86400))+'d '+pad(Math.floor(left/3600)%24)+':'+pad(Math.floor(left/60)%60)+':'+pad(left%60));
+    set('viewers',fmt(st.viewers));
+    set('clip','0'+(active+1)); set('clipName',names[active]);
+    document.getElementById('progressBar').style.width=Math.round(prog*100)+'%';
+    set('chatRate',300+(st.idx*11)%120);
+    var t=st.custom||toasts[st.tIdx%toasts.length]; set('toastTitle',t[0]); set('toastSub',t[1]);
+    set('clock',pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()));
+    set('hype',Math.round(p4*100)); set('hypeLabel',labels[Math.min(4,Math.floor(p4*5))]);
+    set('alt',Math.round(400-p6*320));
+    var last=st.joined[st.joined.length-1];
+    set('joinNote',last?'✓ @'+last+' is in the crowd chat':'Your name appears live in the chat on the right.');
+  }
+  var LITE=/\blite\b/.test(document.documentElement.className);
+  setInterval(render,LITE?1000:250);
+  setInterval(function(){var g=st.viewers<1800000?1.05+Math.random()*0.05:0.995+Math.random()*0.01;st.viewers=Math.round(st.viewers*g);st.idx++;renderChat();render()},1200);
+  setInterval(function(){st.tIdx++;st.custom=null;render()},3000);
+  var pass=false;try{window.addEventListener('t',null,Object.defineProperty({},'passive',{get:function(){pass=true}}))}catch(e){}
+  sc.addEventListener('scroll',onScroll,pass?{passive:true}:false);
+  window.addEventListener('resize',onScroll);
+  root.addEventListener('mousemove',function(e){var r=root.getBoundingClientRect();root.style.setProperty('--mx',(e.clientX-r.left)+'px');root.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  function join(){var nm=input.value.trim().replace(/\s+/g,'_').slice(0,24);if(!nm)return;st.joined.push(nm);input.value='';st.custom=['@'+nm+' is pulling up','Welcome to the crowd'];renderChat();render()}
+  document.getElementById('joinBtn').addEventListener('click',join);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')join()});
+  document.getElementById('replayBtn').addEventListener('click',function(){go(0)});
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#join"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();var el=document.getElementById('join');go(el.offsetTop)})});
+  renderChat(); update(); loop();
+})();
+
+</script>
+</body>
+</html>
