@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meet Glimmy</title>
+<meta name="description" content="Meet Glimmy, a playful character concept for Glimmer, Koregaon Park.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Meet Glimmy">
+<meta property="og:description" content="Half cup, half foam, fully awake. Turn the sound on.">
+<meta name="theme-color" content="#b9dcff">
+<link rel="icon" href="logo.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Lilita;src:url(lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:500;src:url(figtree500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:800;src:url(figtree800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--fg:#590828;--g:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#b9dcff;color:var(--fg);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{font-family:Lilita,Impact,sans-serif;font-weight:400;line-height:.98;margin:0}
+p{margin:0}a{color:inherit}
+button,select,.btn{font:800 16px/1 Figtree,system-ui,sans-serif;color:inherit;min-height:46px;border-radius:99px;border:2px solid currentColor;background:none;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid #ff9aa0;outline-offset:3px}
+section{position:relative}
+.stack{display:grid}
+.pin{grid-area:1/1;position:sticky;top:0;align-self:start;height:100vh;height:100svh;overflow:hidden}
+.back{z-index:1}.front{z-index:3;pointer-events:none}.front a,.front button,.front select{pointer-events:auto}
+#bg{position:fixed;z-index:0;top:0;left:0;right:0;height:100vh}
+#bg::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(60% 60% at 50% 45%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%)}
+#gl{position:fixed;z-index:2;top:0;left:0;width:100vw;height:100vh;height:100svh;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+
+<style>
+nav{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;padding:14px var(--g)}
+nav img{width:50px;height:50px;border-radius:50%;display:block}
+nav .sp{flex:1}nav a.t{font-weight:800;text-decoration:none;margin-right:26px;padding:12px 0}
+@media(max-width:760px){nav .t{display:none}}
+#snd{padding:0;width:46px;margin-right:10px}#snd .on{display:none}#snd[aria-pressed=true] .on{display:block}#snd[aria-pressed=true] .off{display:none}
+#hey{position:absolute;left:63%;top:40%;background:#fff;color:#590828;border:3px solid #590828;border-radius:26px;min-height:54px;padding:0 22px;font-size:18px;transition:opacity .3s}
+#hey::before{content:"";position:absolute;left:18px;bottom:-15px;width:22px;height:15px;background:#590828;clip-path:polygon(0 0,100% 0,0 100%)}
+#hey::after{content:"";position:absolute;left:21px;bottom:-9px;width:15px;height:11px;background:#fff;clip-path:polygon(0 0,100% 0,0 100%)}
+#hey.gone,#hey.far{opacity:0;visibility:hidden}
+@media(max-width:760px){#hey{left:auto;right:18px;top:29%;min-height:46px;font-size:16px;padding:0 16px}}
+#hero{height:620vh}
+#street{position:absolute;left:0;bottom:0;height:74%;display:flex;will-change:transform}
+#street img,.cf img{height:100%;width:auto;max-width:none;display:block}#street picture{flex:none;height:100%;margin-right:-.4px}
+.pin{contain:paint}
+.wm{position:absolute;display:block}
+#photo{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;will-change:opacity;overflow:hidden;background:rgba(24,6,24,.8)}
+.cf{position:absolute;bottom:0;left:50%;height:74%;transform:translateX(-50%)}
+#sg,#lit{opacity:0;will-change:opacity}
+#dk{position:absolute;top:0;left:0;right:0;bottom:0;background:#1d0610;opacity:0;will-change:opacity}
+.cap{position:absolute;left:0;right:0;top:12vh;text-align:center;padding:0 18px;will-change:opacity}
+.cap h1,.cap h2{font-size:clamp(42px,8.4vw,128px);max-width:9.5em;margin:0 auto}
+.cap p{margin-top:14px;font-size:18px}
+#go{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:800}
+.no3d #gl{display:none}
+@media(max-height:500px) and (min-width:560px){nav .t{display:none}nav img{width:40px;height:40px}.cap{top:7vh}.cap h1,.cap h2{font-size:9.5vh;max-width:none}.cap p{display:none}#hey{top:32%;min-height:44px;font-size:15px}#go{bottom:2px;font-size:13px}}
+@media(max-width:360px){#snd{width:44px;margin-right:6px}#bagBtn{padding:0 14px}}
+</style>
+<nav aria-label="Main">
+  <a href="#hero" aria-label="Glimmer, back to top"><img src="logo.webp" alt="Glimmer Speciality Coffee" width="50" height="50"></a><span class="sp"></span>
+  <a class="t" href="#specials">Coffee specials</a><a class="t" href="#beans">Beans</a><a class="t" href="#find">Find us</a>
+  <button id="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path class="on" d="M16.5 9q2 3 0 6M19.3 6.5q3.8 5.500 0 11"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+  <button id="bagBtn" type="button">Bag&nbsp;<span id="bagN">0</span></button>
+</nav>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<section id="hero" class="stack">
+  <div class="pin back"><div id="street" aria-hidden="true"><picture><source media="(max-width:760px),(max-height:500px)" srcset="st0-s.webp 2x, st0.webp 3x"><img src="st0.webp" width="1000" height="600" alt="" decoding="async"></picture><picture><source media="(max-width:760px),(max-height:500px)" srcset="st1-s.webp 2x, st1.webp 3x"><img src="st1.webp" width="1000" height="600" alt="" decoding="async"></picture><picture><source media="(max-width:760px),(max-height:500px)" srcset="st2-s.webp 2x, st2.webp 3x"><img src="st2.webp" width="1000" height="600" alt="" decoding="async"></picture><picture><source media="(max-width:760px),(max-height:500px)" srcset="st3-s.webp 2x, st3.webp 3x"><img src="st3.webp" width="1000" height="600" alt="" decoding="async"></picture><svg class="wm" viewBox="-185 155 370 70" style="left:73.625%;width:9.250%;top:25.833%;height:11.667%" aria-hidden="true"><path id="wmk" d="M-169.1 162.2L-171.3 163.2L-173.8 164.6L-175.5 165.9L-177.3 167.7L-178.8 170.2L-180.3 173.7L-181.2 176.8L-181.9 182.3L-182.0 188.9L-181.8 195.4L-181.2 200.4L-180.6 202.5L-180.4 204.1L-179.0 208.4L-177.5 211.6L-175.1 214.9L-173.9 215.9L-172.5 216.9L-168.8 218.4L-166.6 219.1L-163.2 219.7L-159.8 220.0L-156.3 220.1L-149.8 220.1L-147.1 219.8L-142.6 219.1L-140.4 218.4L-138.4 217.6L-136.5 216.4L-134.5 214.4L-132.9 212.0L-132.0 209.8L-131.1 205.7L-130.6 196.8L-130.7 193.8L-131.2 191.9L-132.0 191.0L-133.1 190.6L-143.3 190.4L-147.0 190.1L-148.0 190.2L-148.8 190.6L-149.3 191.5L-149.6 192.5L-149.5 195.2L-148.9 197.5L-148.3 198.1L-147.4 198.4L-145.9 198.6L-142.1 198.5L-141.4 198.7L-141.0 199.5L-141.2 203.2L-141.4 204.4L-142.2 206.2L-143.3 207.5L-144.2 208.3L-145.8 208.8L-147.0 208.9L-148.0 208.8L-149.8 208.3L-151.1 207.4L-152.3 206.0L-153.2 204.3L-154.0 201.6L-154.7 196.4L-154.9 184.2L-154.6 179.5L-153.9 175.2L-153.1 173.3L-152.3 172.0L-151.4 171.1L-149.9 170.1L-148.2 169.5L-147.1 169.3L-145.6 169.4L-143.7 170.1L-142.5 171.1L-141.6 172.2L-141.1 173.5L-140.8 178.3L-140.5 179.1L-140.1 179.7L-139.4 179.9L-137.6 180.1L-134.0 179.9L-132.5 179.4L-131.8 178.8L-131.5 177.8L-131.5 173.9L-132.0 168.7L-132.7 166.9L-133.4 165.4L-134.9 163.6L-135.9 163.0L-137.4 162.1L-139.3 161.5L-142.2 160.8L-147.3 160.2L-150.7 160.0L-156.4 160.1L-163.1 160.7L-166.7 161.5zM-132.4 162.3L-132.6 162.7L-132.6 163.2L-131.2 165.6L-130.6 167.2L-129.8 170.3L-129.7 175.1L-129.8 178.8L-130.5 180.1L-131.6 181.0L-133.3 181.6L-135.7 182.0L-136.3 182.4L-136.6 183.1L-136.8 187.6L-136.7 188.1L-136.1 188.5L-132.7 188.9L-131.6 189.2L-130.8 189.6L-129.8 190.5L-129.1 192.4L-128.9 196.7L-129.1 203.8L-129.9 209.3L-130.7 211.6L-132.4 215.0L-132.4 215.6L-132.0 216.4L-130.6 217.6L-128.5 218.4L-121.1 218.8L-110.8 218.8L-103.6 219.2L-98.1 219.2L-95.1 219.0L-90.7 218.4L-89.7 218.1L-88.7 217.7L-87.8 216.3L-87.5 214.8L-87.7 209.6L-88.1 207.9L-88.7 207.2L-89.3 206.9L-90.1 206.7L-101.9 207.0L-105.2 206.6L-106.9 206.2L-108.2 205.4L-109.4 204.0L-110.2 202.2L-110.8 198.8L-111.1 195.3L-111.1 181.6L-110.3 174.1L-109.8 171.9L-109.6 169.8L-109.0 167.7L-108.8 164.9L-108.9 164.0L-109.3 163.3L-109.8 162.9L-111.2 162.1L-114.5 161.3L-128.2 161.3L-130.2 161.6zM-91.4 161.5L-92.5 162.3L-93.1 164.3L-93.9 171.6L-94.6 194.6L-94.4 203.6L-94.2 204.5L-93.7 204.9L-92.7 205.0L-90.3 204.9L-88.3 205.2L-87.2 206.0L-86.3 207.3L-85.8 210.4L-85.5 214.0L-85.6 215.2L-86.3 217.4L-87.7 219.2L-87.8 219.6L-87.5 219.8L-86.8 220.0L-73.6 220.2L-68.4 219.8L-66.3 219.2L-65.7 218.8L-65.1 218.1L-64.7 216.5L-65.3 211.6L-65.4 209.5L-65.5 198.3L-65.3 193.3L-64.7 185.4L-64.6 180.3L-64.0 170.4L-63.4 164.9L-63.4 163.1L-63.5 162.5L-64.3 161.6L-65.5 161.3L-69.1 161.3L-80.4 161.2L-88.1 160.7L-89.5 160.9zM-61.6 161.2L-61.8 161.8L-61.6 164.9L-62.0 170.2L-62.5 174.5L-62.7 181.7L-63.4 191.6L-63.6 207.8L-63.0 216.1L-63.2 218.5L-63.0 219.0L-62.6 219.3L-61.2 219.5L-58.7 219.8L-55.1 220.0L-52.1 219.8L-46.3 219.0L-44.2 218.3L-43.2 217.5L-42.8 216.5L-42.6 215.6L-42.5 212.3L-43.3 203.5L-44.0 199.5L-44.4 190.5L-44.3 189.2L-44.0 188.8L-43.7 188.8L-43.4 189.1L-39.6 197.7L-35.2 206.7L-34.1 208.4L-32.3 209.8L-30.3 210.5L-28.7 210.7L-24.3 210.7L-22.6 210.4L-20.6 209.9L-19.8 209.3L-19.0 208.5L-17.0 205.4L-7.5 188.2L-6.8 187.6L-6.6 187.7L-6.4 188.0L-6.3 190.2L-6.9 196.4L-6.9 198.9L-7.5 203.1L-7.7 206.8L-8.9 215.1L-8.9 216.9L-8.5 217.7L-8.0 218.3L-7.1 218.9L-6.2 219.1L-3.1 219.2L-1.5 219.0L-0.2 218.6L0.6 217.9L1.6 216.2L2.3 213.0L3.1 207.8L3.3 203.4L2.8 186.5L3.2 172.7L3.7 168.4L4.1 165.0L3.8 163.5L3.1 162.5L2.3 162.1L0.4 161.5L-7.3 161.3L-15.5 161.4L-18.8 162.0L-19.7 162.4L-20.3 163.1L-21.7 166.0L-29.2 184.1L-31.3 188.2L-31.6 188.5L-31.9 188.6L-32.4 188.3L-33.9 185.4L-37.4 176.8L-42.0 163.9L-43.1 162.4L-43.8 161.9L-44.9 161.4L-49.9 160.7L-52.3 160.6L-58.8 160.7L-60.9 160.9zM7.0 163.4L6.1 165.0L5.3 169.8L4.7 179.5L4.7 194.2L5.3 202.1L5.3 204.7L6.1 210.6L6.9 214.0L7.5 215.9L8.3 217.6L8.9 218.3L10.6 219.1L14.2 219.6L16.3 219.8L20.7 220.0L22.9 219.8L28.1 219.1L30.4 218.4L31.5 217.6L31.8 216.9L32.0 215.7L32.1 212.9L31.7 206.5L31.2 203.6L31.0 201.0L30.4 197.6L30.4 190.5L30.5 189.1L30.7 188.6L31.0 188.8L31.5 189.6L34.7 197.0L39.1 206.0L40.5 208.2L42.3 209.7L44.3 210.5L45.8 210.7L50.3 210.7L52.2 210.4L54.1 209.9L55.1 209.1L55.8 208.3L57.4 205.9L61.0 199.5L67.0 188.6L67.5 187.9L67.8 187.7L68.1 187.9L68.1 188.4L68.1 193.8L67.4 202.2L66.9 206.5L66.7 209.1L66.1 212.0L65.7 215.7L65.8 216.8L66.1 217.7L66.6 218.2L67.5 218.9L68.4 219.1L71.5 219.2L73.2 219.0L74.5 218.6L75.2 218.0L76.0 216.9L76.6 215.0L77.4 210.7L77.6 207.0L78.2 203.3L78.3 200.8L78.9 196.8L79.0 194.4L79.5 188.3L79.7 179.2L79.5 171.0L78.8 164.8L78.3 163.2L77.6 162.4L76.8 161.9L75.1 161.5L68.7 161.3L59.1 161.4L56.0 162.0L55.1 162.3L54.1 163.5L52.6 166.6L47.4 179.8L45.2 184.7L43.4 188.1L43.1 188.6L42.8 188.7L42.5 188.6L42.1 188.1L40.5 184.7L36.9 175.9L33.0 164.9L32.2 163.1L31.4 162.1L29.8 161.5L25.0 160.7L22.4 160.6L16.0 160.7L9.9 161.5L8.5 162.2zM80.8 162.5L80.4 162.9L80.3 163.4L81.1 167.7L81.4 179.5L81.1 192.4L80.2 201.3L79.7 204.2L79.5 208.1L78.8 213.2L78.1 216.4L77.6 217.7L77.8 218.6L78.5 219.1L80.6 219.9L84.1 220.6L86.6 220.7L96.5 220.7L105.6 220.1L110.9 220.0L119.8 219.3L120.4 219.1L120.6 218.7L120.2 216.6L120.4 211.7L120.3 211.2L120.0 210.9L118.8 210.7L113.5 211.3L107.9 211.5L107.4 211.5L107.0 211.2L106.4 209.3L106.0 207.0L105.5 205.1L105.3 203.0L104.8 200.0L104.7 197.8L104.8 195.0L105.0 194.6L105.4 194.4L119.1 194.1L119.9 193.9L120.2 193.4L120.3 192.8L120.0 186.8L119.9 186.2L119.4 185.6L118.7 185.5L112.6 185.7L106.7 186.2L105.2 186.0L103.7 185.6L103.0 184.9L102.6 183.9L102.4 177.1L102.6 171.8L102.8 171.3L103.2 171.0L113.0 171.4L118.8 171.5L119.4 171.4L119.8 170.7L119.9 166.5L120.6 163.5L120.6 163.0L120.0 162.6L118.1 162.2L114.8 162.0L98.8 162.0L94.0 161.8L82.4 162.3zM122.9 163.4L122.1 164.6L121.8 165.7L121.7 172.8L121.8 187.3L122.3 202.0L122.3 208.6L121.8 216.4L122.0 217.1L122.3 217.6L123.3 218.2L124.4 218.5L131.5 218.8L137.6 218.8L144.1 218.5L146.0 218.3L147.6 217.8L148.0 217.4L148.3 216.7L148.7 215.0L149.0 212.4L149.1 199.9L149.3 199.5L149.8 199.3L153.3 199.0L154.0 199.2L154.6 199.7L160.0 208.9L162.9 213.3L165.5 216.7L167.5 218.6L168.4 219.1L169.3 219.3L173.3 219.8L176.9 219.6L180.3 219.2L180.9 219.1L181.4 218.7L181.8 218.0L181.9 217.2L181.8 216.4L181.4 215.6L180.4 214.1L174.0 205.4L168.3 197.1L167.6 195.9L167.6 195.5L168.0 195.1L173.5 192.6L175.6 191.2L176.9 190.2L177.9 189.0L179.5 186.8L180.3 184.9L181.0 182.8L181.3 179.3L181.1 175.9L180.3 172.4L179.4 170.1L177.9 167.5L177.0 166.2L175.5 164.7L173.3 163.2L171.6 162.2L167.8 160.8L164.1 159.9L155.8 159.3L147.0 159.2L134.2 160.1L131.9 160.5L129.8 160.7L126.6 161.5L124.6 162.2zM150.2 167.9L154.5 167.9L157.1 168.7L158.7 169.4L159.8 170.3L160.7 171.4L161.7 174.1L162.0 177.8L161.7 183.4L161.0 185.0L160.0 186.3L158.1 187.5L156.4 188.3L153.8 189.0L151.8 189.0L150.5 188.7L149.4 188.2L149.0 187.4L148.8 184.9L148.7 169.4L148.9 168.8L149.1 168.4z" fill="#590828" fill-rule="evenodd"/></svg></div><div id="photo"><svg id="stars" width="100%" height="100%" aria-hidden="true"><svg x="4%" y="6%" overflow="visible"><path transform="scale(0.50)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="41%" y="35%" overflow="visible"><path transform="scale(0.67)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="78%" y="18%" overflow="visible"><path transform="scale(0.83)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="18%" y="1%" overflow="visible"><path transform="scale(1.00)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="55%" y="30%" overflow="visible"><path transform="scale(1.17)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="92%" y="13%" overflow="visible"><path transform="scale(1.33)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="32%" y="42%" overflow="visible"><path transform="scale(0.50)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="69%" y="25%" overflow="visible"><path transform="scale(0.67)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="9%" y="8%" overflow="visible"><path transform="scale(0.83)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="46%" y="37%" overflow="visible"><path transform="scale(1.00)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="83%" y="20%" overflow="visible"><path transform="scale(1.17)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="23%" y="3%" overflow="visible"><path transform="scale(1.33)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="60%" y="32%" overflow="visible"><path transform="scale(0.50)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="0%" y="15%" overflow="visible"><path transform="scale(0.67)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="37%" y="44%" overflow="visible"><path transform="scale(0.83)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="74%" y="27%" overflow="visible"><path transform="scale(1.00)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="14%" y="10%" overflow="visible"><path transform="scale(1.17)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="51%" y="39%" overflow="visible"><path transform="scale(1.33)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="88%" y="22%" overflow="visible"><path transform="scale(0.50)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg><svg x="28%" y="5%" overflow="visible"><path transform="scale(0.67)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#ffe7bf"/></svg></svg>
+    <div id="sg" class="cf"><picture><source media="(max-width:760px),(max-height:500px)" srcset="sign-s.webp 2x, sign.webp 3x"><img src="sign.webp" width="920" height="600" alt="" decoding="async"></picture><svg class="wm" viewBox="-185 155 370 70" style="left:29.891%;width:40.217%;top:25.833%;height:11.667%" aria-hidden="true"><use href="#wmk"/></svg></div>
+    <div id="lit" class="cf"><picture><source media="(max-width:760px),(max-height:500px)" srcset="lit-s.webp 2x, lit.webp 3x"><img src="lit.webp" width="920" height="600" alt="" decoding="async"></picture><svg class="wm" viewBox="-185 155 370 70" style="left:29.891%;width:40.217%;top:25.833%;height:11.667%" aria-hidden="true"><use href="#wmk"/></svg></div><div id="dk"></div></div></div>
+  <div class="pin front">
+    <div class="cap" id="c1"><h1>This is Glimmy.</h1><p>Half cup, half foam, fully awake.</p></div>
+    <div class="cap" id="c2" style="opacity:0"><h2>Glimmy owns a cafe in Koregaon Park.</h2></div>
+    <div class="cap" id="c3" style="opacity:0"><h2>It’s called</h2></div>
+    <button id="hey" type="button">Hi! Tap to hear me</button>
+    <div id="go">Scroll to make him run</div>
+  </div>
+</section>
+
+<style>
+#likes{height:240vh;margin-bottom:-100vh;margin-bottom:-100svh}
+#lk{position:absolute;left:var(--g);right:var(--g);top:0;bottom:0;color:var(--fg);text-align:center;will-change:opacity}
+#lk h2{font:400 clamp(44px,6.6vw,104px)/1 Lilita,Impact,sans-serif;margin:0;padding-top:13vh}
+#lks{list-style:none;margin:7vh 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:2.2vw;align-items:center}
+#lks li{background:var(--c);color:var(--t);font:400 clamp(24px,3.3vw,60px)/1.02 Lilita,Impact,sans-serif;padding:.8em .35em;border-radius:1.1em;border:6px solid #fff;box-shadow:0 12px 26px rgba(89,8,40,.24);transform:scale(0);will-change:transform}
+@media(max-width:760px){#lk h2{font-size:min(13vw,7.6vh);padding-top:82px}#lks{margin-top:3vh;display:block}#lks li{display:table;font-size:min(8vw,4.4vh);padding:.5em .8em;margin:0 0 1.5vh;white-space:nowrap}#lks li:nth-child(even){margin-left:auto}}
+@media(max-height:480px){#lk h2{padding-top:62px;font-size:40px}#lks{margin-top:3vh}#lks li{font-size:21px;padding:.5em}}
+#specials{height:640vh}
+.nm{position:absolute;left:var(--g);right:var(--g);top:44%;display:flex;justify-content:space-between;align-items:center;font:400 8.4vw/.9 Lilita,Impact,sans-serif;transform:translateY(-54%);opacity:0;will-change:opacity,transform}.nm span{width:29vw}.nm span:last-child{text-align:right}
+.inf{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
+.inf .l{position:absolute;left:var(--g);bottom:9vh;max-width:18em}
+.inf .l b{display:block;font-size:26px;line-height:1.25;margin-top:4px}
+.inf .q{position:absolute;right:var(--g);bottom:9vh;display:flex;align-items:flex-end;text-align:right}
+.inf .q img{width:min(15vw,190px);height:auto;margin-right:20px}
+.inf .pr{font:400 44px/1 Lilita,Impact,sans-serif;margin-bottom:14px}
+#opt{position:absolute;top:88px;left:0;right:0;display:flex;flex-wrap:wrap;padding:0 calc(var(--g) - 6px)}
+#opt label{margin:4px 6px;font-size:14px;font-weight:800}
+#opt select{display:block;background:rgba(255,255,255,.14);border-radius:14px;margin-top:3px;min-height:44px;padding:0 12px}#opt option{color:#590828;background:#fff}
+#smp{position:absolute;bottom:9vh;right:var(--g);font-weight:800}
+@media(max-width:760px){.nm{transform:none;top:88px;height:calc(100% - 88px - 128px);flex-direction:column;align-items:center;font-size:17vw}.nm span,.nm span:last-child{width:auto;text-align:center}
+#smp{bottom:18px;left:0;right:0;text-align:center;font-weight:500;font-size:14px}.inf .l{bottom:52px;right:var(--g);max-width:none;text-align:center}.inf .l b{font-size:20px}.inf .q{left:var(--g);bottom:48px;align-items:center;justify-content:space-between}.inf .q img{position:absolute;right:0;bottom:64px;width:92px;margin:0}.inf .q>div{display:flex;width:100%;align-items:center;justify-content:space-between}.inf .pr{margin:0;font-size:34px}}
+</style>
+<section id="likes" class="stack"><div class="pin back"><div id="lk"><h2>Glimmy likes these four things.</h2><ul id="lks"><li style="--c:#7a0f36;--t:#fff;--r:-5deg">Black Forest in a Cup</li><li style="--c:#b9dcff;--t:#590828;--r:4deg">Cookie Pie Latte</li><li style="--c:#fff;--t:#c2121c;--r:-3deg">Creamy Baileys</li><li style="--c:#2f5fc4;--t:#fff;--r:5deg">Mont Blanc</li></ul></div></div></section>
+<section id="specials" class="stack">
+  <div class="pin back" id="nms" aria-hidden="true"></div>
+  <div class="pin front"><div id="infs"></div>
+    <p id="smp">Coffee specials at Glimmer</p></div>
+</section>
+
+<style>
+#beans{z-index:1;padding:clamp(120px,24vh,220px) var(--g) 90px}
+#beans .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;margin-bottom:clamp(170px,34vh,300px)}
+#beans h2{font-size:clamp(42px,7vw,100px);max-width:8em}
+#opt{display:flex;flex-wrap:wrap;margin:18px 0 0}
+#opt label{margin:4px 6px;font-size:14px;font-weight:800}
+#opt select{display:block;background:rgba(255,255,255,.45);border-radius:14px;margin-top:3px;min-height:46px;padding:0 12px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:26px;max-width:1240px;margin:0 auto}
+.card{text-align:center;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;max-width:260px;margin:0 auto}
+.card h3{font-size:27px;margin-top:12px}.card p{flex:1;margin:4px 0 8px;font-size:16px}.card b{font:400 28px/1 Lilita,Impact,sans-serif}
+.card button{margin-top:12px;background:#590828;color:#fff;border-color:#590828;padding:0 10px}
+@media(max-width:760px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:34px 14px}}
+</style>
+<section id="beans"><div class="hd"><h2>Take the run home.</h2><div id="opt"><label for="size">Pack size<select id="size"><option value="250">250 g</option><option value="500">500 g</option><option value="1000">1 kg</option></select></label><label for="grind">Grind<select id="grind"><option>Whole bean</option><option>Filter</option><option>Espresso</option><option>French press</option><option>South Indian filter</option></select></label></div></div>
+  <div id="grid"></div><p style="text-align:center;margin-top:26px;font-size:15px">Sample beans, packs and prices, to be replaced with Glimmer’s own.</p></section>
+
+</section>
+
+<style>
+#drink{height:200vh}
+#drink .pin{z-index:1;background:#590828}
+#drink .st{position:absolute;top:0;left:0;width:100%;height:100%}
+#drink h2{position:absolute;left:0;right:0;top:12vh;text-align:center;font-size:min(15.5vh,13vw);line-height:.96;color:#fff}
+#drink h2 span{display:block}#drink h2 span:nth-child(2){color:#f9a9c0}#drink h2 span:nth-child(3){color:#b9dcff}
+@media(max-width:760px){#drink h2{top:16vh;font-size:20vw}}
+</style>
+<section id="drink" class="stack"><div class="pin"><svg class="st" aria-hidden="true"><svg x="6%" y="20%" overflow="visible"><path transform="scale(2.2)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#f9a9c0"/></svg><svg x="15%" y="62%" overflow="visible"><path transform="scale(1.2)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#b9dcff"/></svg><svg x="24%" y="34%" overflow="visible"><path transform="scale(1)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#f8e3e8"/></svg><svg x="9%" y="84%" overflow="visible"><path transform="scale(1.5)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#f8e3e8"/></svg><svg x="78%" y="30%" overflow="visible"><path transform="scale(1.1)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#f8e3e8"/></svg><svg x="91%" y="22%" overflow="visible"><path transform="scale(1.7)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#b9dcff"/></svg><svg x="86%" y="58%" overflow="visible"><path transform="scale(2.3)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#f9a9c0"/></svg><svg x="95%" y="82%" overflow="visible"><path transform="scale(1.1)" d="M0-12Q0 0 12 0 0 0 0 12 0 0-12 0 0 0 0-12z" fill="#f8e3e8"/></svg></svg><h2><span>Sweet.</span><span>Bold.</span><span>Playful.</span></h2></div></section>
+
+<style>
+#loc{height:360vh}
+#loc .big{position:absolute;left:0;bottom:-3vh;font:400 34vw/.8 Lilita,Impact,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(89,8,40,.13);white-space:nowrap;will-change:transform}
+#card{position:absolute;right:var(--g);top:50%;height:min(66vh,40vw);width:min(96vh,58.2vw);margin-top:calc(min(66vh,40vw)*-.47);will-change:transform,opacity}
+#clip{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:26px;overflow:hidden;border:5px solid #fff;background:#fff5f3;box-shadow:0 22px 44px rgba(89,8,40,.26)}
+#m{position:absolute;top:0;left:50%;height:100%;width:calc(min(66vh,40vw)*1.4545);margin-left:calc(min(66vh,40vw)*-.72725)}
+#m picture,#m img,#m svg{position:absolute;top:0;left:0;width:100%;height:100%;display:block}
+.lb{position:absolute;transform:translate(-50%,-50%) scale(var(--k,1));background:#590828;color:#fff;font-weight:800;font-size:14px;line-height:1;padding:7px 11px 7px 9px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1);--k:.5}
+.lb::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#f9a9c0;margin-right:6px;vertical-align:1px}
+.lb.blue{background:#2f5fc4}.lb.blue::before{background:#b9dcff}
+.show .lb{opacity:1;--k:1}.lb:nth-of-type(2){transition-delay:.08s}.lb:nth-of-type(3){transition-delay:.16s}.lb:nth-of-type(4){transition-delay:.24s}.lb:nth-of-type(5){transition-delay:.32s}
+#rt{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#spot{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:#c8141e;border:4px solid #fff;box-shadow:0 3px 8px rgba(89,8,40,.4)}
+#spot::after{content:"";position:absolute;top:-4px;left:-4px;right:-4px;bottom:-4px;border-radius:50%;border:3px solid #c8141e;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{to{transform:scale(2.7);opacity:0}}
+#here{position:absolute;margin-left:min(4.9vw,76px);transform:translate(0,-85%) rotate(4deg) scale(0);transform-origin:0 100%;background:#ffd34d;color:#590828;border-radius:15px;padding:9px 15px 10px;font:400 25px/1 Lilita,Impact,sans-serif;white-space:nowrap;transition:transform .5s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 16px rgba(89,8,40,.25)}
+#here small{display:block;font:800 13px/1.2 Figtree,sans-serif}#here.on{transform:translate(0,-85%) rotate(4deg) scale(1)}
+#osm{position:absolute;right:var(--g);bottom:14px;font-size:13px}
+#badge{position:absolute;right:-22px;bottom:-44px;width:132px;height:132px}
+#badge svg{width:100%;height:100%;animation:turn 16s linear infinite}#badge img{position:absolute;left:29px;top:29px;width:74px;height:74px;border-radius:50%}
+@keyframes turn{to{transform:rotate(360deg)}}
+#info{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);width:31vw}
+#info h2{font-size:clamp(44px,6.6vw,108px)}
+#info .ad{font:400 clamp(21px,2vw,31px)/1.12 Lilita,Impact,sans-serif;margin-top:20px;max-width:none}
+#hrs{display:inline-block;margin-top:18px;background:rgba(255,255,255,.5);border-radius:18px;padding:12px 18px;font-size:16px}#hrs b{display:block;font:400 25px/1.1 Lilita,Impact,sans-serif;color:#b3121b}
+#acts{display:flex;flex-wrap:wrap;margin:16px -5px 0}#acts .btn{margin:5px}#acts .btn:first-child{background:#590828;color:#fff;border-color:#590828}
+@media(max-width:760px){
+#info{width:auto;right:var(--g);top:78px;bottom:16px;transform:none}#info h2{font-size:13vw}
+#card{left:var(--g);right:var(--g);width:auto;top:calc(78px + 15.5vw);height:47vh;margin-top:0}#m{width:68.4vh;margin-left:-34vh}
+#lo{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column}#info .ad{margin-top:0;font-size:21px}#hrs{margin-top:8px;padding:8px 14px;align-self:flex-start;font-size:14px}#hrs b{font-size:20px}#acts{margin-top:6px}#acts .btn{flex:1;padding:0 12px;white-space:nowrap}
+.lb{font-size:13px;padding:6px 9px 6px 7px}.lb:nth-of-type(1){margin-left:15px}.lb:nth-of-type(3){margin-left:-27px}#here{margin-left:47px;font-size:20px;padding:7px 11px 8px}#badge{display:none}#osm{bottom:auto;top:calc(78px + 62.5vh - 15.5vh + 15.5vw - 32px);right:calc(var(--g) + 10px);background:rgba(255,255,255,.85);border-radius:9px;padding:1px 7px}}
+@media(max-width:760px) and (max-height:660px){#card{height:37vh}#m{width:53.8vh;margin-left:-26.7vh}#hrs span{display:none}#osm{top:calc(78px + 37vh + 15.5vw - 32px)}}
+@media(max-height:500px) and (min-width:561px){#info h2{font-size:9.5vh}#info .ad{font-size:18px;margin-top:8px}#hrs{margin-top:8px;padding:6px 12px;font-size:13px}#hrs b{font-size:18px}#acts{margin-top:6px}#badge{display:none}.lb{font-size:13px}#info{width:38vw}#card{width:50vw}#m{width:50vw;height:34.4vw;margin-left:-25vw;top:-2.5vw}}
+</style>
+<section id="loc" class="stack" aria-label="Where to find Glimmer">
+  <span id="find" style="position:absolute;bottom:102vh"></span>
+  <div class="pin back"><div class="big" id="bigw" aria-hidden="true">KOREGAON PARK</div>
+    <div id="card"><div id="clip"><div id="m">
+      <picture><source media="(max-width:760px),(max-height:500px)" srcset="map-s.webp 2x, map.webp 3x"><img src="map.webp" width="1661" height="1142" alt="Street map showing Glimmer just north of North Main Road in Koregaon Park, close to The KOPA and The Westin" decoding="async"></picture>
+      <svg viewBox="0 0 960 660" aria-hidden="true"><polyline points="251,291 288,306 365,347 442,390 447,345" id="rt0" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><polyline id="rt" points="251,291 288,306 365,347 442,390 447,345" stroke="#c8141e" stroke-width="8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg>
+      <span class="lb" style="left:25.00%;top:31.21%">The Westin</span><span class="lb" style="left:30.42%;top:39.85%">The KOPA</span><span class="lb" style="left:76.56%;top:70.00%">Google</span><span class="lb" style="left:58.33%;top:79.09%">North Main Road</span><span class="lb blue" style="left:59.38%;top:15.45%">Mula-Mutha River</span>
+      <i id="spot" style="left:48.75%;top:52.27%"></i><div id="here" style="left:48.75%;top:52.27%">Here!<small>Glimmer</small></div>
+    </div></div>
+    <div id="badge" aria-hidden="true"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="65" fill="#fff"/><path id="cp" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0" fill="none"/><text font-family="Figtree,sans-serif" font-weight="800" font-size="13" fill="#590828"><textPath href="#cp" textLength="296">a little of this • a little of that • a lot of Glimmer •</textPath></text></svg><img src="logo.webp" alt="" width="74" height="74"></div></div>
+  </div>
+  <div class="pin front"><div id="info"><h2>Find Glimmer.</h2><div id="lo">
+    <p class="ad">Koregaon Park Annexe,<br>Pune 411036</p>
+    <div id="hrs"><b id="open">Open today</b><span>Every day, 8 AM to 11 PM</span></div>
+    <div id="acts"><a class="btn" href="https://maps.app.goo.gl/dhv4oAFKHRFX5qeb8">Directions</a><a class="btn" href="https://www.instagram.com/glimmerpune">@glimmerpune</a></div>
+    </div></div><a id="osm" href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap</a></div>
+</section>
+
+<style>
+#visit{height:200vh}
+#visit .in{position:sticky;z-index:3;top:0;height:100vh;height:100svh;overflow:hidden;pointer-events:none}
+#visit h2{position:absolute;left:var(--g);top:96px;font-size:clamp(34px,3.7vw,58px);max-width:9.5em}
+#visit dl{position:absolute;right:var(--g);top:108px;margin:0;display:grid;grid-template-columns:auto auto;grid-gap:6px 20px}
+dt{font-weight:800}dd{margin:0}
+#visit .f{position:absolute;left:var(--g);right:var(--g);bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+#visit h2 span{display:block;white-space:nowrap}
+#visit a{pointer-events:auto}
+@media(max-width:760px){#visit h2{top:82px;font-size:min(9.6vw,5.4vh);max-width:none}#visit dl{top:auto;bottom:84px;left:var(--g);right:auto;font-size:16px}}
+#draw{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;color:#590828;padding:22px;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .3s,visibility .3s}
+#draw.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax rgba(20,2,10,.55)}
+#list{flex:1;overflow-y:auto;margin:16px 0}
+.li{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid #f0c3ce}.li div{flex:1}.li small{display:block;font-size:14px}.li button{width:46px;padding:0;margin-left:6px}
+.row{display:flex;justify-content:space-between;align-items:center}
+#pay{background:#590828;color:#fff;border-color:#590828;margin-top:14px}
+</style>
+<section id="visit"><div class="in">
+  <h2><span>A little of this.</span> <span>A little of that.</span> <span>A lot of Glimmer.</span></h2>
+  <div class="f"><span>Concept design prepared for Glimmer by ZIVO TECH. Not the official website.</span><a href="#hero">Back to top</a></div>
+</div></section>
+
+<aside id="draw" role="dialog" aria-label="Your bag">
+  <div class="row"><h2 style="font-size:32px">Your bag</h2><button id="close" type="button">Close</button></div>
+  <div id="list"></div>
+  <div class="row" style="font-size:20px;font-weight:800"><span>Total</span><span id="tot"></span></div>
+  <button id="pay" type="button">Checkout</button><p id="msg" role="status" style="margin-top:10px"></p>
+</aside>
+
+<script src="three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),seg=(p,a,b)=>ease(cl((p-a)/(b-a)));
+const hex=h=>[h>>16&255,h>>8&255,h&255],mixc=(a,b,t)=>{a=hex(a);b=hex(b);return a.map((v,i)=>mix(v,b[i],t))};
+
+/* the four coffees: name, notes, roast, price, page, cup, text, print on cup */
+const P=[['Night Spark','Dark chocolate, walnut, brown sugar','Medium dark roast',480,0x3d0a1f,0xeba0b5,0xf8e3e8,0x590828],['Pink Hour','Strawberry, rose, honey','Light roast',560,0xf2b7c6,0x64092c,0x4a0a24,0xf8e3e8],['First Light','Orange, caramel, black tea','Medium roast',520,0xb8141d,0xf3e4d8,0xffffff,0xb8141d],['Slow Glow','Milk chocolate, fig, almond','Medium roast',500,0xf1e6db,0xc2121c,0x590828,0xffffff]];
+const Q=[['Black Forest|in a Cup','When coffee meets dessert.',0x7a0f36,0xf4a9bf,0xf8e3e8,0x590828],['Cookie|Pie Latte','Your cookie cravings, caffeinated.',0xb9dcff,0x64092c,0x590828,0x590828],['Creamy|Baileys','Smooth, creamy and worth coming back for.',0xf9c0d0,0x8fc4f7,0x590828,0x590828],['Mont|Blanc','A little out of the ordinary.',0x2f5fc4,0xf6ebe2,0xffffff,0x590828]];
+const mul={250:1,500:1.9,1000:3.6},rs=n=>'₹'+n.toLocaleString('en-IN'),price=(i,s)=>Math.round(P[i][3]*mul[s]/10)*10,css=h=>'#'+h.toString(16).padStart(6,'0');
+$('nms').innerHTML=Q.map(q=>`<div class="nm" style="color:${css(q[4])};opacity:0">${q[0].split('|').map(w=>`<span>${w}</span>`).join('')}</div>`).join('');
+$('infs').innerHTML=Q.map(q=>`<article class="inf"><div class="l"><h3 style="position:absolute;clip:rect(0 0 0 0)">${q[0].replace('|',' ')}</h3><b>${q[1]}</b></div></article>`).join('');
+$('grid').innerHTML=P.map(([n,t,r],i)=>`<article class="card"><img src="bag${i}.webp" width="420" height="560" alt="${n} coffee pack"><h3>${n}</h3><p>${t}</p><b data-p="${i}"></b><button type="button" data-add="${i}" aria-label="Add ${n} to bag">Add to bag</button></article>`).join('');
+const nms=[...document.querySelectorAll('.nm')],infs=[...document.querySelectorAll('.inf')],lks=[...document.querySelectorAll('#lks li')];
+let cart=[],nod=0;
+const prices=()=>document.querySelectorAll('[data-p]').forEach(b=>b.textContent=rs(price(b.dataset.p,$('size').value)));
+const bag=()=>{$('bagN').textContent=cart.reduce((a,c)=>a+c.q,0);$('tot').textContent=rs(cart.reduce((a,c)=>a+c.q*price(c.i,c.s),0));$('pay').disabled=!cart.length;
+ $('list').innerHTML=cart.map((c,j)=>`<div class="li"><div><b>${P[c.i][0]}</b><small>${c.s==1000?'1 kg':c.s+' g'}, ${c.g}</small><small>${rs(price(c.i,c.s))} × ${c.q}</small></div><button type="button" data-q="-1" data-j="${j}" aria-label="Remove one">−</button><button type="button" data-q="1" data-j="${j}" aria-label="Add one">+</button></div>`).join('')||'<p>Nothing here yet.</p>'};
+{const t=new Date(Date.now()+(330+new Date().getTimezoneOffset())*6e4),h=t.getHours();$('open').textContent=h>=8&&h<23?'Open now, until 11 PM':h<8?'Opens today at 8 AM':'Opens tomorrow at 8 AM'}
+$('size').onchange=prices;prices();bag();
+$('grid').onclick=e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=+b.dataset.add,s=$('size').value,g=$('grind').value,f=cart.find(c=>c.i===i&&c.s===s&&c.g===g);f?f.q++:cart.push({i,s,g,q:1});bag();b.textContent='Added';setTimeout(()=>b.textContent='Add to bag',1100);nod=1;S.pop();S.say('g_yum')};
+$('list').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[b.dataset.j];c.q+=+b.dataset.q;if(c.q<1)cart.splice(b.dataset.j,1);bag()};
+const drawer=o=>{$('draw').classList.toggle('open',o);$('msg').textContent='';(o?$('close'):$('bagBtn')).focus({preventScroll:true})};
+$('bagBtn').onclick=()=>drawer(true);$('close').onclick=()=>drawer(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('draw').classList.contains('open'))drawer(false)});
+document.addEventListener('pointerdown',e=>{if($('draw').classList.contains('open')&&!e.target.closest('#draw'))drawer(false)});
+$('pay').onclick=()=>$('msg').textContent='This is a demo. The finished site opens UPI and card payment here.';
+
+/* where Glimmy is at every point of the scroll: x, y of his feet on screen, s size, h hop */
+let W,H,small,B={};
+function measure(){
+ W=R.clientWidth;H=$('nms').offsetHeight;small=W<760;const y0=scrollY;
+ for(const i of['hero','likes','specials','beans','grid','drink','loc','visit']){const r=$(i).getBoundingClientRect();B[i]={y:r.top+y0,h:r.height,e:r.top+y0+r.height-H}}
+ {const q=$('m').getBoundingClientRect(),k=$('loc').querySelector('.pin').getBoundingClientRect();MR={x:q.left/W,y:(q.top-k.top)/H,w:q.width/W,h:q.height/H}}
+}
+const RT=[[0.2615, 0.4409], [0.3, 0.4636], [0.3802, 0.5258], [0.4604, 0.5909], [0.4656, 0.5227]],SP=[0.4875, 0.5227];let MR=null;
+const RL=RT.slice(1).map((q,i)=>Math.hypot((q[0]-RT[i][0])*1.4545,q[1]-RT[i][1])),RS=RL.reduce((a,b)=>a+b,0);
+const along=t=>{let d=t*RS,i=0;while(i<RL.length-1&&d>RL[i])d-=RL[i++];const k=cl(d/RL[i]);return[mix(RT[i][0],RT[i+1][0],k),mix(RT[i][1],RT[i+1][1],k)]};
+const m2=(a,z)=>small?a:z,SKY=0xb9dcff,PNK=0xf9c0d0,DARK=0x14050b,WN=0x64092c,PK=0xf8e3e8;
+function pose(y){
+ const a=B.hero,b=B.specials,n=B.beans,gr=B.grid,d=B.drink,v=B.visit,o={x:.5,y:.94,s:.6,h:0,c:hex(WN),k:hex(PK),f:hex(WN),bg:hex(SKY),wave:0,road:0};
+ const lt=m2(.6,.585),gnd=1-.74*(80/600)+.012;
+ const L=B.likes;if(y<L.y-H*.15){
+  const p=cl((y-a.y)/(a.e-a.y)),q=(y-a.e)/(H*.8),rx=m2(.4,.36);
+  o.road=ease(cl((p-.1)/.36))*.55+cl((p-.1)/.36)*.45;
+  o.x=p<.5?mix(.5,rx,seg(p,.09,.17)):mix(rx,.5,seg(p,.6,.7));
+  o.s=mix(mix(m2(.8,.86),m2(.5,.54),seg(p,.08,.17)),m2(.44,.46),seg(p,.68,.78));
+  o.y=mix(mix(m2(.88,.915),gnd,seg(p,.08,.17)),.95,seg(p,.47,.56));o.y=mix(o.y,lt,seg(p,.82,.9));
+  /* clear the court net exactly when it reaches him */
+  const hw=H*.74/600,nx=(1920*hw-o.road*(3130*hw-W/2))/W-o.x;o.h=Math.max(0,1-Math.pow(nx/(210*hw/W),2))*.25*(p>.12&&p<.46?1:0)+Math.sin(Math.PI*cl((p-.82)/.09))*.16;
+  o.wave=p<.08||p>.92?1:0;const nt=seg(p,.46,.52);o.bg=mixc(SKY,DARK,nt);o.f=mixc(WN,PK,nt);
+  if(q>0){o.x=mix(.5,1.25,q);o.y=lt-Math.sin(Math.PI*cl(q*1.1))*.2+q*q*.3;o.wave=0}
+  if(y>L.y-H*.45){const t=seg(y,L.y-H*.4,L.y-H*.15);o.bg=mixc(DARK,PNK,t);o.f=mixc(PK,WN,t)}
+ }else if(y<b.y-H*.12){
+  /* he runs past his four favourites and hops under each one */
+  const u=(y-(L.y-H*.15))/(b.y-L.y+H*.03);o.x=mix(-.2,1.22,cl(u/.94));o.y=m2(.955,.95);o.s=m2(H<700?.21:.3,H<480?.42:.5);
+  o.h=[.125,.375,.625,.875].reduce((h,c)=>Math.max(h,1-Math.pow((o.x-c)/.085,2)),0)*m2(.035,.06);o.bg=hex(PNK);o.f=hex(WN);
+ }else if(y<n.y-H*.6){
+  const r=cl((y-(b.y-H*.12))/(b.e+H*.35-b.y),0,.9999)*4,i=r|0,f=r-i,q=Q[i],z=Q[Math.min(3,i+1)];
+  /* he runs in as a cup, then every jump lands him in the shape of the next drink */
+  const t0=cl((r-.24)/.26),tk=Math.round(r),tj=tk>0&&tk<4?cl((r-tk+.16)/.32):0,s_=r<.6?t0:tj;
+  o.m=ease(t0)+[1,2,3].reduce((a,k)=>a+ease(cl((r-k+.16)/.32)),0);
+  o.x=r<.24?mix(-.2,.5,1-Math.pow(1-r/.24,1.7)):r>3.76?mix(.5,1.22,Math.pow((r-3.76)/.24,1.5)):.5+m2(.05,.075)*Math.sin(r*Math.PI*2)*seg(r,.5,.62)*(1-seg(r,3.6,3.76));
+  o.y=m2(H<700?.672:.71,W<H?.83:.93);o.s=m2(H<700?.56:.66,small?.9:.9*cl(W/H*.8,.56,1));o.h=Math.sin(Math.PI*s_)*m2(.06,.09);o.spin=ease(s_)*Math.PI*2;
+  o.c=hex(q[3]);o.k=hex(q[5]);const t=i<3?seg(f,.88,1):0;o.bg=mixc(q[2],z[2],t);o.f=mixc(q[4],z[4],t);
+  if(!i)o.bg=mixc(PNK,q[2],seg(f,0,.12));if(i===3){const t2=seg(y,b.e,n.y-H*.6);o.bg=mixc(q[2],PNK,t2);o.f=mixc(q[4],WN,t2)}
+ }else if(y<d.y-H*.55){
+  /* hop along the tops of the coffee packs */
+  const top=gr.y+m2(20,18),t=cl((y-(top-H*.8))/(H*m2(.55,.6)));o.bg=hex(PNK);o.c=hex(0xc2121c);o.k=hex(PK);o.s=m2(.36,.42);o.x=mix(-.2,1.2,t);o.y=(top-y)/H;o.h=Math.abs(Math.sin(t*1.4*4*Math.PI/1.02))*.1;if(o.y<-.1)o.x=2;
+ }else if(y<B.loc.y-H*.4){
+  const p=(y-(d.y-H*.55))/(B.loc.y-H*.4-d.y+H*.55);o.x=mix(-.25,1.25,cl((p-.25)/.55));o.y=.97;o.s=m2(.4,.52);o.h=Math.abs(Math.sin(cl((p-.25)/.55)*Math.PI*3))*.1;o.c=hex(0xf4a9bf);o.k=hex(WN);const t=seg(p,.0,.25),t3=seg(p,.72,.95);o.bg=mixc(PNK,SKY,t);o.f=mixc(WN,PK,t).map((q,i)=>mix(q,hex(WN)[i],t3));
+ }else if(y<v.y-H*.4){
+  /* the map: he lands by The Westin, runs the real road, then hops onto the spot */
+  const l=B.loc,p=(y-l.y)/(l.e-l.y),off=y<l.y?(l.y-y)/H:y>l.e?(l.e-y)/H:0,q=along(cl((p-.24)/.42)),j=seg(p,.68,.76);
+  o.x=MR.x+MR.w*mix(q[0],SP[0],j);o.y=MR.y+MR.h*mix(q[1],SP[1]+.01,j)+off;o.s=m2(.23,.24)*(small?1:cl(W/H/1.5,.7,1.1));
+  const fall=1-cl((p-.1)/.1);o.h=fall*fall*.75+Math.sin(Math.PI*cl((p-.68)/.09))*.09;if(p<.1)o.x=2;o.wave=p>.8?1:0;
+ }else{
+  const p=cl((y-(v.y-H*.4))/(v.e-v.y+H*.4)),l2=m2(.63,.62);o.x=mix(-.2,.5,seg(p,.22,.6));o.s=m2(.56,.6);o.y=mix(.95,l2,seg(p,.62,.76));o.h=Math.sin(Math.PI*cl((p-.62)/.16))*.18;o.wave=p>.8?1:0;
+ }
+ return o}
+
+/* page text, straight from the scroll */
+const memo=new Map(),op=(e,v)=>{v=Math.round(v*250)/250;if(memo.get(e)!==v){memo.set(e,v);e.style.opacity=v}};
+let lastBg='',lastF='';
+function page(y,o){
+ const bg=`rgb(${o.bg.map(Math.round)})`,fg=`rgb(${o.f.map(Math.round)})`;if(bg!==lastBg){lastBg=bg;$('bg').style.backgroundColor=bg}if(fg!==lastF){lastF=fg;R.style.setProperty('--fg',fg)}
+ const a=B.hero;if(y<a.y+a.h){const p=(y-a.y)/(a.e-a.y);
+  $('hey').classList.toggle('far',p>.07);op($('c1'),1-seg(p,.07,.13));op($('go'),1-seg(p,.015,.05));op($('c2'),seg(p,.18,.24)*(1-seg(p,.66,.7)));op($('c3'),seg(p,.73,.79));
+  $('street').style.transform=`translate3d(${(-o.road*(3130*H*.74/600-W/2)).toFixed(1)}px,0,0)`;op($('photo'),seg(p,.45,.53));op($('sg'),p<.55?0:p<.565?.8:p<.58?.1:p<.6?.9:p<.61?.3:1);op($('lit'),seg(p,.61,.68));op($('dk'),seg(p,.7,.79)*.72)}
+ const l=B.loc;if(y>l.y-H&&y<l.y+l.h){const p=(y-l.y)/(l.e-l.y),k=seg(p,-.22,.06);$('card').style.transform=`translate3d(0,${((1-k)*16).toFixed(2)}vh,0) rotate(${((1-k)*5).toFixed(2)}deg)`;
+  $('card').classList.toggle('show',p>.05);const t=(1-cl((p-.24)/.42)).toFixed(3);if(memo.get('rt')!==t){memo.set('rt',t);$('rt').style.strokeDashoffset=t;$('rt0').style.strokeDashoffset=t}
+  $('here').classList.toggle('on',p>.77);$('bigw').style.transform=`translate3d(${(-p*26).toFixed(2)}vw,0,0)`}
+ const L=B.likes;if(y>L.y-H*1.1&&y<L.y+L.h){const e=B.specials.y,u=(y-(L.y-H*.15))/(e-L.y+H*.03);op($('lk'),1-seg(y,e-H*.2,e-H*.05));lks.forEach((l,i)=>{const k=cl((cl(u/.94)*1.42-.2-(.045+i*.25))/.1),v=k<=0?0:k>=1?1:1+2.4*Math.pow(k-1,3)+1.4*Math.pow(k-1,2);if(l._v!==v){l._v=v;l.style.transform=`rotate(calc(var(--r)*${(4-3*k).toFixed(2)})) scale(${v.toFixed(3)})`}if(k>.2&&!l._k){l._k=1;if(S.on&&S.once('lk'+i)){S.pop();S.tone([523,587,659,784][i],[523,587,659,784][i],.35,.09,'sine',.09)}}else if(k<=0)l._k=0})}
+ const b=B.specials;if(y>b.y-H&&y<b.y+b.h){const r=cl((y-(b.y-H*.12))/(b.e+H*.35-b.y),0,.9999)*4;P.forEach((_,i)=>{const e=seg(r,i+(i?.04:0),i+.2)*(i<3?1-seg(r,i+.84,i+.98):1);op(nms[i],e);op(infs[i],e);const vis=e>.05?'visible':'hidden';if(infs[i].style.visibility!==vis)infs[i].style.visibility=vis;if(e>0&&e<1)nms[i].style.transform=`translateY(${small?0:-54}%) scale(${mix(1.1,1,e).toFixed(3)})`})}
+}
+measure();page(scrollY,pose(scrollY));
+
+/* sound: spoken lines are recordings, everything else is made live */
+const S={done:new Set(),up:false,acc:0,on:false,lvl:0,ctx:null,buf:{},want:'',said:'',t:0};
+const LINES=['n1','n2','n3','s0','s1','s2','s3','b1','d1','m1','v1','g_hi','g_woo','g_yum','g_bye'];
+S.tone=(f0,f1,d,v,type='sine',at=0)=>{if(!S.on)return;const c=S.ctx,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(S.fx);o.start(t);o.stop(t+d+.02)};
+S.air=(f0,f1,d,v,q=1,type='bandpass')=>{if(!S.on)return;const c=S.ctx,t=c.currentTime,n=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();n.buffer=S.noise;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.3);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(b).connect(g).connect(S.fx);n.start(t,Math.random()*.5,d+.05)};
+S.step=(k,v)=>{S.tone(k?155:135,60,.09,.34*v);S.air(k?1500:1250,500,.05,.16*v,.8)};
+S.blink=()=>{S.tone(1500,2500,.05,.07);S.tone(2300,1700,.06,.05,'sine',.075)};
+S.swish=()=>S.air(900,2100,.2,.09,1.4);
+S.jump=()=>{S.tone(230,760,.26,.2,'triangle');S.air(500,2200,.28,.09)};
+S.land=v=>{S.tone(170,48,.17,.5*v);S.air(700,200,.1,.2*v,.7);S.tone(520,300,.09,.06,'triangle',.03)};
+S.spin=()=>S.air(400,1900,.5,.13,1.2);
+S.note=i=>{const f=[523,587,659,784,880,1047,1175][i];S.tone(f,f*.995,.42,.22);S.tone(f*3.01,f*3,.12,.06);S.tone(120,55,.12,.36)};
+S.buzz=()=>{S.tone(118,112,.13,.09,'sawtooth');S.air(3200,2600,.07,.06,3)};
+S.glow=()=>[523,659,784,1047].forEach((f,i)=>S.tone(f,f,.7,.08,'sine',i*.09));
+S.pop=()=>{S.tone(420,980,.09,.2);S.tone(980,1400,.12,.12,'sine',.08)};
+S.stop=()=>{if(S.src){const{n,g}=S.src,t=S.ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.04);n.stop(t+.2);S.src=null}};
+S.say=(id,then)=>{if(!S.on||!S.buf[id])return;S.stop();const c=S.ctx,n=c.createBufferSource(),g=c.createGain();n.buffer=S.buf[id];g.gain.value=id[0]==='g'?.75:1;n.connect(g).connect(S.vo);const me=S.src={n,g};n.onended=()=>{if(S.src===me){S.src=null;if(then)S.say(then)}};n.start()};
+/* which line belongs to this point of the scroll */
+S.once=k=>!S.up&&!S.done.has(k)&&!!S.done.add(k);
+S.scene=y=>{const a=B.hero,p=(y-a.y)/(a.e-a.y),b=B.specials,n=B.beans,d=B.drink,v=B.visit;
+ if(p<.1)return'n1';if(p>.19&&p<.6)return'n2';if(p>.72&&y<a.e+H*.3)return'n3';
+ if(y>b.y-H*.12&&y<n.y-H*.6){const r=cl((y-(b.y-H*.12))/(b.e+H*.35-b.y),0,.9999)*4,f=r%1;return f>.1&&f<.9?'s'+(r|0):''}
+ if(y>n.y-H*.45&&y<n.y+H*.5)return'b1';if(y>d.y-H*.35&&y<d.y+H*.8)return'd1';{const l=B.loc,q=(y-l.y)/(l.e-l.y);if(q>.02&&q<.95)return'm1'}if(y>v.y-H*.3)return'v1';return''};
+S.tick=(y,dt,sv)=>{
+ /* 40px upward counts as going back up; any real move down ends it */
+ S.acc=sv<0?Math.min(S.acc,0)+sv:sv>0?Math.max(S.acc,0)+sv:S.acc;const was=S.up;if(S.acc<-40)S.up=true;else if(S.acc>12)S.up=false;
+ if(!S.on)return;if(S.up!==was){S.fx.gain.setTargetAtTime(S.up?.22:.8,S.ctx.currentTime,.08);if(S.up){S.stop();S.want=''}}
+ const w=S.scene(y);if(w!==S.want){S.want=w;S.t=0}else S.t+=dt;if(w&&!S.up&&S.t>160&&S.once(w))S.say(w,w==='v1'?'g_bye':'');
+ if(S.src){S.an.getByteTimeDomainData(S.arr);let m=0;for(const q of S.arr)m=Math.max(m,Math.abs(q-128));S.lvl=mix(S.lvl,cl(m/70),.4)}else S.lvl=mix(S.lvl,0,.2)};
+S.toggle=async()=>{const on=!S.on;$('hey').classList.add('gone');$('snd').setAttribute('aria-pressed',on);
+ if(!on){S.stop();S.on=false;S.lvl=0;S.ctx.suspend();return}
+ if(!S.ctx){const c=S.ctx=new(window.AudioContext||window.webkitAudioContext)(),m=c.createDynamicsCompressor();m.connect(c.destination);S.fx=c.createGain();S.fx.gain.value=.8;S.fx.connect(m);S.vo=c.createGain();S.vo.connect(m);S.an=c.createAnalyser();S.an.fftSize=256;S.arr=new Uint8Array(256);S.vo.connect(S.an);
+  S.noise=c.createBuffer(1,c.sampleRate*1.2,c.sampleRate);const a=S.noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+ S.ctx.resume();S.on=true;S.pop();
+ if(!S.buf.n1)await Promise.all(LINES.map(i=>fetch(i+'.mp3').then(q=>q.arrayBuffer()).then(b=>new Promise((ok,no)=>S.ctx.decodeAudioData(b,ok,no))).then(b=>{S.buf[i]=b}).catch(()=>{})));
+ if(!S.on)return;const w=S.scene(scrollY);S.want=w;S.done.clear();S.up=false;S.acc=0;S.fx.gain.value=.8;if(w)S.done.add(w);S.say('g_hi',w)};
+$('snd').onclick=S.toggle;$('hey').onclick=()=>{if(!S.on)S.toggle()};
+document.addEventListener('visibilitychange',()=>{if(S.ctx&&S.on)document.hidden?S.ctx.suspend():S.ctx.resume()});
+
+/* 3D Glimmy */
+function start(D,hairPts){
+ const T=THREE,mem=navigator.deviceMemory||0,low=mem>0&&mem<=4,lite=small||low||matchMedia('(pointer:coarse)').matches;
+ /* phones skip the second glossy coat: nearly the same look for about half the work */
+ const mat=o=>{if(!lite)return new T.MeshPhysicalMaterial(o);o=Object.assign({},o);delete o.clearcoat;delete o.clearcoatRoughness;return new T.MeshStandardMaterial(o)};
+ const rd=new T.WebGLRenderer({canvas:$('gl'),alpha:true,antialias:true,powerPreference:'high-performance'});
+ rd.outputEncoding=T.sRGBEncoding;rd.toneMapping=T.ACESFilmicToneMapping;rd.toneMappingExposure=1.12;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);cam.position.z=13;
+ /* studio of soft lamps, only seen as reflections */
+ {const st=new T.Scene(),box=(x,y,z,w,h,d,c,k)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c}));m.material.color.multiplyScalar(k);m.position.set(x,y,z);m.lookAt(0,0,0);st.add(m)};
+ st.add(new T.Mesh(new T.SphereGeometry(20,24,16),new T.MeshBasicMaterial({color:0x3a2028,side:T.BackSide})));
+ box(-8,4,6,3,9,.2,0xffffff,7);box(9,2,3,1.6,10,.2,0xffd9c4,6);box(0,10,1,9,5,.2,0xffffff,5);box(2,-7,5,8,2,.2,0xff8aa0,1.4);box(6,3,-8,4,8,.2,0xffb7c6,5);box(-7,1,-7,3,8,.2,0xffffff,5);
+ const g=new T.PMREMGenerator(rd);sc.environment=g.fromScene(st,.02).texture;g.dispose()}
+ const key=new T.DirectionalLight(0xfff1e6,1.1);key.position.set(-4,6,7);sc.add(key);
+ const LEG=.86,tilt=new T.Group(),cup=new T.Group(),rig=new T.Group();rig.add(tilt);tilt.add(cup);sc.add(rig);cup.position.y=LEG;
+ const V=(x,y)=>new T.Vector2(x,y),prof=t=>.6+.8*Math.pow(Math.sin(t*Math.PI/2),.78),yy=t=>.14+1.62*t,seg_=small?64:96;
+ const glaze=mat({color:WN,roughness:.2,metalness:0,clearcoat:1,clearcoatRoughness:.07,envMapIntensity:.85,side:T.DoubleSide});
+ const cream=mat({color:0xfbf1ea,roughness:.26,clearcoat:.8,clearcoatRoughness:.12,envMapIntensity:.8,side:T.DoubleSide});
+ const out=[V(0,.05),V(.5,.05),V(.52,0),V(.62,0),V(.64,.08)];for(let i=0;i<=28;i++)out.push(V(prof(i/28),yy(i/28)));
+ const RO=prof(1),RY=yy(1);out.push(V(RO-.01,RY+.035),V(RO-.045,RY+.05));
+ const inn=[V(RO-.045,RY+.05),V(RO-.085,RY+.03),V(RO-.1,RY-.02)];for(let i=26;i>=6;i--)inn.push(V(prof(i/28)-.1,yy(i/28)));
+ /* the four signature drinks: outlines measured from Glimmer's own poster */
+ const GP=[[0.714,0.736,0.754,0.77,0.784,0.791,0.797,0.803,0.812,0.816,0.822,0.826,0.829,0.833,0.837,0.84,0.843,0.848,0.854,0.868,0.894,0.919,0.938,0.951,0.96,0.966,0.97,0.971,0.973,0.978,0.981,0.985,0.989,0.991,0.995,0.998,1.001,1.005,1.004,1.0],[0.703,0.727,0.745,0.762,0.777,0.789,0.798,0.804,0.812,0.817,0.821,0.828,0.831,0.834,0.839,0.843,0.85,0.853,0.87,0.895,0.915,0.932,0.945,0.953,0.96,0.964,0.968,0.97,0.972,0.976,0.981,0.987,0.99,0.992,0.994,0.998,1.001,1.002,1.005,1.0],[0.747,0.772,0.792,0.804,0.816,0.823,0.831,0.838,0.846,0.849,0.855,0.861,0.863,0.869,0.874,0.877,0.882,0.886,0.892,0.897,0.915,0.936,0.952,0.961,0.966,0.972,0.977,0.979,0.983,0.985,0.987,0.989,0.993,0.995,0.995,0.999,1.002,1.004,1.005,1.0],[0.734,0.756,0.774,0.788,0.801,0.81,0.817,0.824,0.826,0.83,0.832,0.834,0.838,0.84,0.843,0.849,0.853,0.855,0.859,0.867,0.882,0.904,0.921,0.936,0.949,0.955,0.959,0.963,0.965,0.972,0.976,0.98,0.983,0.987,0.991,0.994,0.998,1.004,1.006,1.0]],GR=1.3,GY=t=>.07+1.83*t,gr=(q,t)=>{const x=cl(t)*39,i=Math.min(38,x|0);return GR*mix(GP[q][i],GP[q][i+1],x-i)};
+ const morph=(base,m,make,n,...arc)=>{const g=new T.LatheGeometry(base,n,...arc);g.morphAttributes.position=[];g.morphAttributes.normal=[];for(let q=0;q<4;q++){const h=new T.LatheGeometry(make(q),n,...arc);g.morphAttributes.position.push(h.attributes.position);g.morphAttributes.normal.push(h.attributes.normal)}m.morphTargets=m.morphNormals=true;const o=new T.Mesh(g,m);o.frustumCulled=false;mo.push(o);cup.add(o);return g},mo=[];
+ const body=glaze.clone(),inner=cream.clone(),TX=['forest','cookie','baileys','mont'].map(n=>{const t=new T.TextureLoader().load('w_'+n+'.webp',t=>{try{rd.initTexture(t)}catch(e){}});t.wrapS=T.RepeatWrapping;t.anisotropy=4;return t});
+ const U={tA:{value:TX[0]},tB:{value:TX[0]},uA:{value:0},uW:{value:0}};body.map=TX[0];
+ body.onBeforeCompile=q=>{Object.assign(q.uniforms,U);q.fragmentShader='uniform sampler2D tA,tB;uniform float uA,uW;\n'+q.fragmentShader.replace('#include <map_fragment>',`
+  vec3 dA=mix(diffuseColor.rgb,pow(texture2D(tA,vUv).rgb,vec3(2.2)),uA),dB=pow(texture2D(tB,vUv).rgb,vec3(2.2));
+  float lv=uW*1.3-.15+.03*sin(vUv.x*31.4)+.018*sin(vUv.x*69.1+2.),kk=1.-smoothstep(lv-.012,lv+.012,vUv.y),gl=mix(uA,1.,kk);
+  diffuseColor.rgb=mix(dA,dB,kk);`).replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*gl*.34;')};
+ {const g=morph(out,body,q=>{const b=gr(q,0),a=[V(0,.03),V(b*.6,.03),V(b*.66,0),V(b*.9,0),V(b*.97,.025)];for(let i=0;i<=28;i++)a.push(V(gr(q,i/28),GY(i/28)));a.push(V(GR-.008,GY(1)+.025),V(GR-.035,GY(1)+.035));return a},seg_),uv=g.attributes.uv,n=out.length;for(let i=0;i<uv.count;i++){const j=i%n;uv.setXY(i,uv.getX(i)+.5,cl((j-5)/28))}
+ morph(inn,inner,q=>{const a=[V(GR-.035,GY(1)+.035),V(GR-.065,GY(1)+.02),V(GR-.075,GY(1)-.02)];for(let i=26;i>=6;i--)a.push(V(gr(q,i/28)-.07,GY(i/28)));return a},seg_)}
+ const hands_=[];
+ for(const s of[1,-1]){const e=new T.Mesh(new T.TorusGeometry(.27,.105,18,40,Math.PI*1.25),glaze);e.position.set(s*1.34,1.36,0);e.rotation.z=(s>0?-Math.PI*.625:Math.PI*.375);e.scale.set(.82,.9,1.1);cup.add(e);hands_.push(e)}
+ /* coffee with a four-point star poured in milk */
+ const cv=document.createElement('canvas');cv.width=cv.height=512;{const x=cv.getContext('2d'),g=x.createRadialGradient(256,256,20,256,256,256);g.addColorStop(0,'#b0693a');g.addColorStop(.62,'#8a4520');g.addColorStop(.9,'#5b2710');g.addColorStop(1,'#3a1508');x.fillStyle=g;x.fillRect(0,0,512,512);
+  const st=(r,c)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<4;i++){const a=i*Math.PI/2,b=a+Math.PI/2;if(!i)x.moveTo(256+Math.sin(a)*r,256-Math.cos(a)*r);x.quadraticCurveTo(256+Math.sin(a+Math.PI/4)*r*.2,256-Math.cos(a+Math.PI/4)*r*.2,256+Math.sin(b)*r,256-Math.cos(b)*r)}x.fill()};
+  x.filter='blur(1.5px)';st(214,'#f7e6d3');st(168,'#a45f33');st(138,'#f9ebdb');st(84,'#b0693a');st(58,'#fbf0e4');for(let i=0;i<150;i++){const a=i*2.4,r=214+i*7%34;x.fillStyle='rgba(240,205,165,.35)';x.beginPath();x.arc(256+Math.cos(a)*r,256+Math.sin(a)*r,1+i%3,0,7);x.fill()}}
+ const ct=new T.CanvasTexture(cv);ct.encoding=T.sRGBEncoding;ct.anisotropy=4;const CY=1.52;
+ const cof=new T.Mesh(new T.CircleGeometry(1.265,seg_),mat({map:ct,roughness:.32,clearcoat:.6,clearcoatRoughness:.2,envMapIntensity:.4}));cof.rotation.x=-Math.PI/2;cof.position.y=CY;cup.add(cof);
+ /* the wordmark, printed on the back */
+ const print=new T.MeshStandardMaterial({color:PK,roughness:.35,transparent:true,envMapIntensity:.5});new T.TextureLoader().load('mark.png',t=>{t.anisotropy=4;print.alphaMap=null;print.map=t;print.needsUpdate=true});
+ {const a=[];for(let i=0;i<=10;i++){const t=mix(.47,.72,i/10);a.push(V(prof(t)+.006,yy(t)))}morph(a,print,q=>a.map((v,i)=>{const t=mix(.62,.86,i/10);return V(gr(q,t)+.008,GY(t))}),40,Math.PI-.86,1.72)}
+ let nose;const shape=q=>new T.Shape(q.map(v=>V(v[0],v[1])));
+ const starS=r=>{const s=new T.Shape();s.moveTo(0,r);for(const[a,b]of[[r,0],[0,-r],[-r,0],[0,r]])s.quadraticCurveTo(0,0,a,b);return s};
+ const ext=(sh,d,b,o)=>new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:o,bevelSegments:small?4:6,curveSegments:20});
+ {const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.moveTo(128,8);for(const[a,b]of[[248,128],[128,248],[8,128],[128,8]])x.quadraticCurveTo(128,128,a,b);x.fill();
+ const m=print.clone();m.map=new T.CanvasTexture(c);nose=m;const a=[];for(let i=0;i<=10;i++){const t=mix(.55,.93,i/10);a.push(V(prof(t)+.006,yy(t)))}morph(a,m,q=>a.map((v,i)=>{const t=mix(.6,.94,i/10);return V(gr(q,t)+.008,GY(t))}),24,-.27,.54)}
+ /* Glimmy: foam hair and eyes */
+ const gm=new T.Group(),foam=mat({color:0xffffff,roughness:.45,clearcoat:.3,clearcoatRoughness:.4,envMapIntensity:.95}),dark=mat({color:0x4a0820,roughness:.18,clearcoat:1,envMapIntensity:.7});
+ /* round the light over the small facets of the foam */
+ const soft=g=>{const P=g.attributes.position,N=g.attributes.normal,M=new Map(),n=P.count,out=new Float32Array(n*3);for(let i=0;i<n;i++){const k=Math.round(P.getX(i)*1e3)+','+Math.round(P.getY(i)*1e3)+','+Math.round(P.getZ(i)*1e3);M.has(k)?M.get(k).push(i):M.set(k,[i])}
+  M.forEach(a=>{for(const i of a){let x=0,y=0,z=0;for(const j of a)if(N.getX(i)*N.getX(j)+N.getY(i)*N.getY(j)+N.getZ(i)*N.getZ(j)>.45){x+=N.getX(j);y+=N.getY(j);z+=N.getZ(j)}const l=Math.hypot(x,y,z)||1;out.set([x/l,y/l,z/l],i*3)}});g.setAttribute('normal',new T.BufferAttribute(out,3));return g};
+ const hs=shape(hairPts),hairM=foam.clone(),h1=new T.Mesh(soft(ext(hs,.16,.13,-.1)),hairM),h0=new T.Mesh(soft(ext(hs,.06,.05,.045)),dark);h0.position.z=-.03;h1.position.z=-.02;gm.add(h1,h0);
+ const arch=(w,h)=>{const s=new T.Shape();s.moveTo(-w,0);s.lineTo(-w,h-w);s.absarc(0,h-w,w,Math.PI,0,true);s.lineTo(w,0);s.lineTo(-w,0);return s},pup=[];
+ for(const s of[-1,1]){const e=new T.Group();e.position.set(s*.36,.02,.27);const a=new T.Mesh(ext(arch(.3,.72),.02,.02,-.01),dark),b=new T.Mesh(ext(arch(.235,.645),.02,.02,-.01),foam),c=new T.Mesh(ext(arch(.145,.45),.03,.03,-.015),dark),g=new T.Mesh(new T.ShapeGeometry(starS(.095)),new T.MeshBasicMaterial({color:0xffffff}));b.position.z=.035;c.position.z=.065;g.position.set(.05,.3,.135);e.add(a,b,c,g);e.userData={c,g};pup.push(e);gm.add(e)}
+ gm.position.set(0,CY-.02,.42);cup.add(gm);
+ /* what sits on each drink: cherry and chocolate, wafer and crumbs, nothing, gold flakes */
+ const head=new T.Mesh(new T.CircleGeometry(1.2,seg_),hairM);head.rotation.x=-Math.PI/2;head.visible=false;cup.add(head);
+ const tops=[0,1,2,3].map(()=>{const g=new T.Group();g.visible=false;gm.add(g);return g}),lin=m=>{m.color.convertSRGBToLinear();return m};
+ {const ch=new T.Group(),cm=lin(mat({color:0xa3081c,roughness:.12,clearcoat:1,envMapIntensity:1}));const b=new T.Mesh(new T.SphereGeometry(.23,24,18),cm);b.scale.y=.92;const st=new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(0,.17,0),new T.Vector3(.02,.5,0),new T.Vector3(-.24,.72,.02)),14,.022,8),lin(mat({color:0x7a1020,roughness:.4})));ch.add(b,st);ch.position.set(.5,1.2,.1);ch.rotation.z=-.16;tops[0].add(ch);
+ const w=new T.Group(),wl=lin(mat({color:0xd79a52,roughness:.75})),ck=lin(mat({color:0x3d1a0e,roughness:.4,clearcoat:.4}));for(let i=0;i<4;i++){const l=new T.Mesh(new T.BoxGeometry(.92,.052,.3),wl);l.position.y=i*.085-.13;w.add(l);if(i<3){const c=new T.Mesh(new T.BoxGeometry(.9,.034,.285),ck);c.position.y=i*.085-.087;w.add(c)}}const e=new T.Mesh(new T.BoxGeometry(.13,.36,.33),ck);e.position.x=-.44;w.add(e);const u=new T.Mesh(new T.BoxGeometry(.95,.05,.32),ck);u.position.y=-.18;w.add(u);w.position.set(.62,1.08,.02);w.rotation.set(.25,-.3,.62);w.scale.setScalar(.95);tops[1].add(w);
+ const inside=(x,y)=>{let c=false;for(let i=0,j=hairPts.length-1;i<hairPts.length;j=i++){const a=hairPts[i],b=hairPts[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+ const bits=(g,n,c,sz,ro,me)=>{const m=lin(mat({color:c,roughness:ro,metalness:me})),I=new T.InstancedMesh(new T.BoxGeometry(1,.34,.4),m,n),o=new T.Object3D();let k=0,i=1;for(;k<n&&i<900;i++){const x=((i*.61803)%1)*2.3-1.15,y=((i*.75488)%1)*1.1+.06;if(Math.abs(x)<.74&&y<.82||![[0,0],[.08,0],[-.08,0],[0,.08],[0,-.08]].every(q=>inside(x+q[0],y+q[1])))continue;o.position.set(x,y,.255);o.rotation.set(i,i*2.1,i*1.7);o.scale.setScalar(sz*(.6+(i*.37%1)*.8));o.updateMatrix();I.setMatrixAt(k++,o.matrix)}I.count=k;g.add(I)};
+ bits(tops[0],small?26:38,0x3a160b,.085,.5,0);bits(tops[1],small?12:18,0x6b3517,.075,.6,0);bits(tops[3],small?16:24,0xe0a02c,.07,.3,.55)}
+ /* arms, legs, shoes, gloves */
+ const red=mat({color:0xd31622,roughness:.25,clearcoat:.8,envMapIntensity:.8});
+ const hose=mat({color:0x8a1a42,roughness:.34,clearcoat:.5,clearcoatRoughness:.25,envMapIntensity:.75});
+ /* rounded capsule, thicker or thinner at one end */
+ const cap=(a,b,l)=>{const q=[];for(let i=0;i<=6;i++){const t=-Math.PI/2+i/6*Math.PI/2;q.push(V(Math.cos(t)*b,-l+Math.sin(t)*b))}for(let i=0;i<=6;i++){const t=i/6*Math.PI/2;q.push(V(Math.max(0,Math.cos(t)*a),Math.sin(t)*a))}return new T.LatheGeometry(q,14)};
+ const add=(g,geo,m,x=0,y=0,z=0,sx=1,sy=1,sz=1)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);g.add(o);return o},ball=new T.SphereGeometry(1,22,16),ring=(a,b)=>new T.TorusGeometry(a,b,10,24);
+ /* one soft tube per arm and leg: it bends in a curve, with no visible joint */
+ const NR=16,NS=12,tv=new T.Vector3(),tn=new T.Vector3(),tb=new T.Vector3(),ln=new T.Vector3(),P0=new T.Vector3(),P1=new T.Vector3(),P2=new T.Vector3(),qa=new T.Quaternion();
+ const limb=(x,y,z,l,r0,r1)=>{const a=new T.Group(),b=new T.Group();b.position.y=-l;a.add(b);a.position.set(x,y,z);tilt.add(a);
+  const g=new T.BufferGeometry(),pos=new Float32Array((NR+1)*(NS+1)*3),nor=new Float32Array(pos.length),ix=[];for(let i=0;i<NR;i++)for(let j=0;j<NS;j++){const q=i*(NS+1)+j;ix.push(q,q+1,q+NS+1,q+1,q+NS+2,q+NS+1)}
+  g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(nor,3).setUsage(T.DynamicDrawUsage));g.setIndex(ix);const m=new T.Mesh(g,hose);m.frustumCulled=false;tilt.add(m);add(a,ball,hose,0,0,0,r0,r0,r0);
+  return{a,b,l,bend(){P0.copy(a.position);P1.set(0,-l,0).applyQuaternion(a.quaternion).add(P0);qa.copy(a.quaternion).multiply(b.quaternion);P2.set(0,-l,0).applyQuaternion(qa).add(P1);
+   /* pull the curve out through the elbow or knee */
+   P1.x+=(P1.x-(P0.x+P2.x)/2)*.55;P1.y+=(P1.y-(P0.y+P2.y)/2)*.55;P1.z+=(P1.z-(P0.z+P2.z)/2)*.55;
+   for(let i=0;i<=NR;i++){const t=i/NR,u=1-t;tv.set(0,0,0).addScaledVector(P0,-2*u).addScaledVector(P1,2*(u-t)).addScaledVector(P2,2*t).normalize();
+    if(!i){ln.set(1,0,0);if(Math.abs(tv.x)>.9)ln.set(0,0,1)}ln.addScaledVector(tv,-ln.dot(tv)).normalize();tb.crossVectors(tv,ln);
+    const cx=u*u*P0.x+2*u*t*P1.x+t*t*P2.x,cy=u*u*P0.y+2*u*t*P1.y+t*t*P2.y,cz=u*u*P0.z+2*u*t*P1.z+t*t*P2.z,rr=mix(r0,r1,Math.sqrt(t));
+    for(let j=0;j<=NS;j++){const h=j/NS*Math.PI*2,c=Math.cos(h),w=Math.sin(h),k=(i*(NS+1)+j)*3;tn.set(ln.x*c+tb.x*w,ln.y*c+tb.y*w,ln.z*c+tb.z*w);nor[k]=tn.x;nor[k+1]=tn.y;nor[k+2]=tn.z;pos[k]=cx+tn.x*rr;pos[k+1]=cy+tn.y*rr;pos[k+2]=cz+tn.z*rr}}
+   g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true}}};
+ const soleS=new T.Shape();soleS.moveTo(0,-.3);soleS.bezierCurveTo(.2,-.3,.22,-.12,.2,.04);soleS.bezierCurveTo(.19,.2,.3,.28,.27,.46);soleS.bezierCurveTo(.23,.66,-.23,.66,-.27,.46);soleS.bezierCurveTo(-.3,.28,-.19,.2,-.2,.04);soleS.bezierCurveTo(-.22,-.12,-.2,-.3,0,-.3);
+ const soleG=ext(soleS,.05,.04,-.01);soleG.rotateX(Math.PI/2);
+ const legs=[-1,1].map(s=>{const k=limb(s*.34,LEG+.12,0,.43,.17,.125),sh=new T.Group();sh.position.y=-k.l;sh.rotation.order='YXZ';
+  add(sh,soft(soleG),foam,0,-.115,-.02);                                   /* chunky white sole */
+  add(sh,ball,red,0,.0,-.06,.215,.2,.25);add(sh,ball,red,0,-.03,.2,.245,.165,.27);   /* heel and upper */
+  add(sh,ball,foam,0,-.06,.4,.215,.115,.17);                         /* toe cap */
+  const co=add(sh,ring(.15,.055),foam,0,.15,-.05);co.rotation.x=Math.PI/2;add(sh,cap(.13,.13,.1),foam,0,.22,-.04);  /* sock */
+  for(let i=0;i<3;i++){const c=add(sh,cap(.024,.024,.19),foam,-.095,.155-i*.043,.1+i*.085);c.rotation.z=Math.PI/2;c.rotation.y=0}
+  k.b.add(sh);k.s=sh;sh.rotation.y=s*.2;return k});
+ const arms=[-1,1].map(s=>{const k=limb(s*1.13,LEG+.98,.1,.55,.155,.105),g=new T.Group();g.position.y=-k.l-.02;
+  const cu=add(g,ring(.135,.062),foam);cu.rotation.x=Math.PI/2;      /* cuff */
+  add(g,ball,foam,0,-.19,0,.2,.2,.13);                               /* palm */
+  k.f=[-1,0,1].map(q=>{const f=new T.Group();f.position.set(q*.12,-.29,0);f.rotation.z=q*.2;add(f,cap(.074,.082,q?.17:.2),foam);g.add(f);return f});
+  const t=new T.Group();t.position.set(-s*.15,-.15,.03);t.rotation.z=-s*.95;add(t,cap(.075,.08,.15),foam);g.add(t);k.t=t;
+  k.b.add(g);k.g=g;k.d=s;return k});
+ const sc2=document.createElement('canvas');sc2.width=sc2.height=128;{const x=sc2.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'rgba(20,2,10,.62)');g.addColorStop(1,'rgba(20,2,10,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
+ const shad=new T.Mesh(new T.PlaneGeometry(3.4,3.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc2),transparent:true,depthWrite:false}));shad.rotation.x=-Math.PI/2+.18;rig.add(shad);
+ /* steam */
+ const sv=document.createElement('canvas');sv.width=64;sv.height=128;{const x=sv.getContext('2d');x.filter='blur(9px)';x.fillStyle='#fff';x.beginPath();x.ellipse(32,64,8,42,.12,0,7);x.fill()}
+ const stT=new T.CanvasTexture(sv),steam=Array.from({length:4},()=>{const m=new T.Sprite(new T.SpriteMaterial({map:stT,transparent:true,opacity:0,depthWrite:false}));cup.add(m);return m});
+ /* the wordmark as 3D letters behind the cup */
+ const word=new T.Group(),lf=mat({color:0xf4cdd7,roughness:.35,clearcoat:.5,envMapIntensity:.55}),ls=mat({color:0xb8141d,roughness:.3,clearcoat:.6,envMapIntensity:.7});sc.add(word);
+ const L=D.map((l,i)=>{const s=shape(l.p[0]);l.p.slice(1).forEach(h=>s.holes.push(new T.Path(h.map(v=>V(v[0],v[1])))));const m=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.34,bevelEnabled:true,bevelThickness:.04,bevelSize:.03,bevelOffset:-.03,bevelSegments:3}),[lf,ls]);m.userData={x:l.x,y:l.y};word.add(m);return m});
+ const rnd=(i,k)=>{const v=Math.sin(i*91.7+k*47.3)*4375.5;return(v-Math.floor(v))*2-1};
+ let base=99,qual=1,avg=16,seen=0,blank=false,flip=0,ys=null;
+ let vw,vh,t0=performance.now(),pt=0,ph=0,run=0,face=0,lastX=null,lastRoad=null,lastY=scrollY,still_=0,sgn=1,pos=0,wt=null;
+ /* mouse wheel glides, and Glimmy always sits exactly on the scroll */
+ addEventListener('wheel',e=>{if(e.ctrlKey||still||e.target.closest('#draw')||$('draw').classList.contains('open'))return;e.preventDefault();const k=e.deltaMode===1?34:e.deltaMode===2?H:1;if(wt===null)wt=pos=scrollY;wt=cl(wt+e.deltaY*k,0,R.scrollHeight-H)},{passive:false});
+ for(const n of['keydown','pointerdown','touchstart'])addEventListener(n,()=>{wt=null},{passive:true});
+ const size=()=>{rd.setPixelRatio(Math.min(devicePixelRatio||1,lite?(low?1.6:mem?2.1:2.5):1.35)*qual);rd.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();vh=2*13*Math.tan(14*Math.PI/180);vw=vh*cam.aspect};
+ const col=(m,c)=>{m.color.setRGB(c[0]/255,c[1]/255,c[2]/255).convertSRGBToLinear()};
+ for(const m of[glaze,cream,print,foam,dark,red,hose,lf,ls])m.color.convertSRGBToLinear();
+ const E={up:false};
+ /* springs: things that hang off him arrive late and settle after he does */
+ const spr=(k,c)=>{const o={x:0,v:0,go(to,dt){const h=dt/1000/2;for(let i=0;i<2;i++){o.v+=(k*(to-o.x)-c*o.v)*h;o.x+=o.v*h}return o.x}};return o};
+ const sqz=spr(300,15),hz=spr(150,9),hx=spr(130,8.5),lean=spr(120,11),lk=spr(170,24),lky=spr(170,24);
+ let mx=null,my=null,air0=false,lh=0,stp0=0;if(matchMedia('(hover:hover)').matches)addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+ const pc=document.createElement('canvas');pc.width=pc.height=64;{const x=pc.getContext('2d'),g=x.createRadialGradient(32,32,4,32,32,30);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.6,'rgba(255,236,241,.7)');g.addColorStop(1,'rgba(255,236,241,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}
+ const pt_=new T.CanvasTexture(pc),puffs=Array.from({length:small?6:10},()=>{const m=new T.Sprite(new T.SpriteMaterial({map:pt_,transparent:true,depthWrite:false,opacity:0}));m.visible=false;sc.add(m);m.userData.l=0;return m});let pi=0;
+ const puff=(x,y,k,vx)=>{const m=puffs[pi++%puffs.length],q=m.userData;q.l=1;q.k=k;q.vx=vx;q.vy=k*.5;m.position.set(x,y,.3);m.visible=true};
+ const HC=[[255,255,255],[236,196,160],[240,206,156],[255,250,244],[255,246,230]],pop=t=>t<=0?0:t>=1?1:1+2.4*Math.pow(t-1,3)+1.4*Math.pow(t-1,2);let lm=-1;
+ /* dress him: m is 0 as a cup, then 1 to 4 for the drinks */
+ const dress=m=>{const i=Math.min(3,Math.floor(m)),w=m-i,g=cl(m);U.uA.value=i?1:0;U.tA.value=TX[Math.max(0,i-1)];U.tB.value=TX[i];U.uW.value=w;if(m===lm)return;lm=m;
+  const e=ease(cl((w-.1)/.8)),b=i?1:e;for(const o of mo)for(let q=0;q<4;q++)o.morphTargetInfluences[q]=q===i?e:q===i-1?1-e:0;
+  col(hairM,mixc3(HC[i],HC[i+1],e));col(inner,mixc3(m<1?[251,241,234]:HC[i],HC[i+1],e));hands_.forEach(h=>{h.visible=b<.98;const k=1-b;h.scale.set(.82*k+.001,.9*k+.001,1.1*k+.001)});
+  gm.position.z=mix(.42,.5,b);gm.position.y=CY-.02+.3*b;head.visible=b>.5;head.position.y=GY(.93);head.scale.setScalar(.99);body.roughness=mix(.2,.09,b);arms.forEach(k=>k.a.position.x=k.d*mix(1.13,1.17,b));
+  tops.forEach((t,q)=>{const v=pop(q===i?cl((w-.45)/.5):q===i-1?cl((.4-w)/.35):0);t.visible=v>.01;t.scale.setScalar(Math.max(v,.01));t.position.y=(1-v)*.6})};
+ const mixc3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+ function draw(now){
+  const raw=now-pt;
+  /* at rest on a phone, half the frames are enough: it stays cool, so it stays fast */
+  if(lite&&still_>500&&wt===null&&Math.abs(scrollY-lastY)<.5&&now-t0>2500&&(flip^=1))return;
+  const T_=(now-t0)/1000,dt=Math.min(raw,50);pt=now;
+  /* still struggling while scrolling? draw a little smaller, at most twice */
+  if(still_<200&&raw<150&&T_>3){avg=mix(avg,raw,.06);seen++;if(seen===50)base=Math.min(base,avg);if(seen>60&&avg>Math.max(25,Math.min(base,34)*1.45)&&qual>.7){qual*=.8;seen=0;avg=16;size()}}
+  if(wt!==null){pos=mix(pos,wt,1-Math.exp(-dt/95));if(Math.abs(wt-pos)<.6){pos=wt;wt=null}scrollTo(0,pos)}
+  const yr=wt===null?scrollY:pos;ys=ys===null||still||Math.abs(yr-ys)>H*1.5?yr:mix(ys,yr,1-Math.exp(-dt/(lite?48:30)));if(Math.abs(yr-ys)<.05)ys=yr;
+  const y=ys,o=pose(y),d=still?0:T_;page(y,o);
+  /* standing on the packs he must follow the real page, not the glide */
+  if(y>B.beans.y-H*.6&&y<B.drink.y-H*.55)o.y+=(y-yr)/H;else if((y<B.loc.y&&y>B.loc.y-H*.4)||(y>B.loc.e&&y<B.visit.y-H*.4))o.y+=(y-yr)/H;
+  const u=vh/6.1*(small?Math.min(1,vw/vh*2.05):1),s=u*o.s,intro=still?1:cl((T_-.1)/.75),X=(o.x-.5)*vw,sv=y-lastY;lastY=y;
+  if(lastX===null||Math.abs(X-lastX)>vw*.7)lastX=X;const dx=X-lastX;lastX=X;const road=(o.road-(lastRoad===null?o.road:lastRoad))*6;lastRoad=o.road;
+  if(Math.abs(sv)>.2){sgn=Math.sign(sv);still_=0}else still_+=dt;
+  /* he runs whenever the page moves, and turns to where he is going */
+  const sp=cl(Math.max(Math.abs(dx)/vh*55,Math.abs(sv)/9));run=still?0:mix(run,sp,1-Math.exp(-dt/(sp>run?60:170)));if(run<.01)run=0;
+  ph+=run*dt*.0165;const want=still_>200?0:cl(dx/vh*160+road*160,-1.12,1.12);face=mix(face,want,1-Math.exp(-dt/110));
+  nod=nod>.01?nod*.93:0;const air=cl(o.h*9),drop=(1-ease(intro))*vh*.9,bob=Math.abs(Math.sin(ph))*.15*run,g0=(.5-o.y)*vh;
+  rig.position.set(X,g0,0);rig.scale.setScalar(s);rig.rotation.set(.1,0,0);rig.visible=o.x>-.24&&o.x<1.24;
+  const sec=dt,hv=(o.h-lh)/Math.max(dt,1)*1000;lh=o.h;const inAir=o.h>.012,soon=!still&&!inAir&&run>.05&&pose(y+(sv<0?-1:1)*H*.07).h>.03;
+  if(!still&&inAir!==air0){if(rig.visible){if(inAir)sqz.v+=2.1;else{sqz.v-=3.6;hx.v+=2.4;for(let i=0;i<4;i++)puff(X+(i-1.5)*.34*s,g0+.12*s,s*(.5+i%2*.16),(i-1.5)*.9*s)}}air0=inAir}
+  const st_=Math.floor(ph/Math.PI);if(st_!==stp0){stp0=st_;if(run>.45&&!inAir&&rig.visible&&!still)puff(X-face*.35*s,g0+.1*s,s*.34,-face*1.1*s)}
+  puffs.forEach(m=>{const q=m.userData;if(q.l<=0)return;q.l-=dt/520;if(q.l<=0){m.visible=false;return}const g=1-q.l;m.position.x+=q.vx*dt/1000-dx*.6;m.position.y+=q.vy*q.l*dt/1000+sv/H*vh*0;m.scale.setScalar(q.k*(.55+g*1.1));m.material.opacity=q.l*q.l*.85});
+  const sqv=still?0:cl(sqz.go(soon?-.13:cl(Math.abs(hv)*.05,0,.09),sec),-.24,.24),leanX=still?0:lean.go(run*.2*Math.min(1,Math.abs(face)+.15)-air*.1,sec);
+  tilt.position.y=(o.h*vh+drop)/s+bob+nod*.5+S.lvl*.05;tilt.rotation.set(leanX,face+(o.spin||0)+(run?0:Math.sin(d*.7)*.08)-.12*(1-run),Math.sin(ph)*.06*run+Math.sin(d*1.2)*.02);
+  const land=intro>=1?Math.exp(-(T_-.85)*7)*Math.sin((T_-.85)*18)*.12:0,sq=1+land+sqv+(run?0:Math.sin(d*2.4)*.014);tilt.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
+  shad.material.opacity=cl(1-o.h*4-drop/vh);shad.scale.setScalar(1-cl(o.h*2,0,.5));
+  legs.forEach((k,i)=>{const a=ph+i*Math.PI,t=Math.sin(a)*1.05*run+air*(i?.75:-.35)*(1-run*.5),b=Math.max(0,Math.cos(a))*1.5*run+air*.8;k.a.rotation.x=-t;k.b.rotation.x=b;k.s.rotation.x=(t-b)*.6+Math.max(0,-Math.sin(a))*.35*run-air*.35;k.bend()});
+  arms.forEach((k,i)=>{const a=ph-.35+(i?0:Math.PI),idle=!still&&still_>2600&&(still_%7000)>2600&&(still_%7000)<4500,w=(o.wave||idle)&&i&&run<.35?1-run/.35:0;k.w=mix(k.w||0,w,.12);const out=mix(.42,.2,run)+air*(small?.8:1.5);k.a.rotation.set(-Math.sin(a)*1.05*run*(1-k.w),0,k.d*mix(out,2.35+Math.sin(d*7)*.12,k.w));k.b.rotation.set(mix(-.35,-1.45,run)*(1-k.w),0,k.d*(k.w*(.35+Math.sin(d*7)*.38)-(1-k.w)*(1-run)*.28));
+   /* hands: open to wave or fly, relaxed at rest, loose fists to run; wrists trail the arm */
+   const curl=mix(mix(.35,1.35,run),.02,Math.max(k.w,air));k.f.forEach((f,q)=>{f.rotation.x=-curl-Math.sin(d*1.7+q)*.05;f.rotation.z=(q-1)*mix(.12,.34,Math.max(k.w,air))});
+   k.g.rotation.set(Math.sin(a-.7)*.3*run,0,k.d*k.w*Math.sin(d*7-.8)*.38);k.bend()});
+  col(glaze,o.c);col(body,o.c);dress(o.m||0);col(print,o.k);col(nose,o.k);
+  gm.rotation.z=still?0:hz.go(cl(-Math.sin(face)*run*.06-dx/vh*7,-.26,.26)+Math.sin(d*1.3)*.025-Math.sin(ph-.6)*.07*run,sec);gm.rotation.x=still?0:cl(hx.go(-run*.13-cl(hv*.16,-.22,.22),sec),-.34,.3);
+  {const near=mx!==null&&still_>250,ex=near?cl((mx-(X/vw+.5)*W)/(W*.35),-1,1):still_<250?cl(Math.sin(face)*1.1,-1,1):Math.sin(d*.55)>.72?1:Math.sin(d*.55)<-.8?-1:0,ey=near?cl(((1-(.5+(g0+2.2*s)/vh))*H-my)/(H*.4),-1,1):0,px=still?0:lk.go(ex,sec),py=still?0:lky.go(ey,sec);
+  pup.forEach(e=>{const q=e.userData;q.c.position.x=px*.06;q.g.position.x=.05+px*.075;q.g.position.y=.3+py*.05})}
+  gm.scale.y=1+Math.sin(d*2.2)*.014+Math.sin(ph*2)*.05*run+air*.08+S.lvl*.13;
+  const bl=still?1:T_%3.4>3.27?.08:1;pup.forEach(e=>e.scale.y=bl);
+  steam.forEach((m,i)=>{const k=(d*.17+i/4)%1;m.position.set(Math.sin(i*2.1+k*3)*.45,1.9+k*2,-.35);m.scale.set(.7+k*.8,1.4+k*1.1,1);m.material.opacity=Math.sin(k*Math.PI)*.1*(1-run)*(1-cl(o.m||0))});
+  /* 3D letters: rain down under him in the story, and again at the end */
+  const A=B.hero,Z=B.visit,p=(y-A.y)/(A.e-A.y),inA=y<A.e+H&&p>.68,inZ=y>Z.y-H*.4;word.visible=inA||inZ;
+  if(word.visible){const a=inA?cl((p-.7)/.13):cl((y-(Z.y-H*.1))/(Z.e-Z.y)/.52),off=inA?Math.max(0,yr-A.e)/H:0,ww=vw*(small?.93:.74)/7,top=inA?m2(.6,.585):m2(.63,.62);word.scale.setScalar(ww);word.position.set(0,(.5-top)*vh-.6*ww+off*vh,0);word.rotation.x=.06;
+   const hit=inA?cl((p-.89)/.04):cl((y-(Z.y-H*.4))/(Z.e-Z.y+H*.4)/1-.76)*12,dip=Math.sin(Math.PI*cl(hit))*.13;
+   L.forEach((m,i)=>{const q=m.userData,t=cl((a-((i*3)%7)*.05)/.68),n=1-t,e=t<.75?(t/.75)*(t/.75):1-Math.sin((t-.75)/.25*Math.PI)*.1;m.visible=t>0;q.t=t;m.position.set(q.x+rnd(i,1)*1.5*n,q.y+(1-e)*vh/ww*1.1-dip*Math.max(0,1-Math.abs(q.x)/2.2),n*2);m.rotation.set(n*(i%2?5:-5),n*rnd(i,7)*5+Math.sin(d*.7+i*.6)*.05,n*rnd(i,9)*2)})}
+  /* sounds follow the picture */
+  S.tick(y,dt,sv);if(S.on){const zone=inZ?'z':'a';
+   const stp=Math.floor(ph/Math.PI);if(stp!==E.stp){if(run>.16&&o.h<.03&&rig.visible)S.step(stp&1,cl(.35+run*.65));E.stp=stp}
+   const up=o.h>.03;if(up!==E.up){if(rig.visible){if(up){S.jump();if(y<B.hero.e*.5&&y>H*.4&&!S.src&&S.once('woo'))S.say('g_woo')}else S.land(1)}E.up=up}
+   const bk=bl<1;if(bk&&!E.bk&&run<.3&&rig.visible)S.blink();E.bk=bk;
+   const sw=Math.sin(d*7)>0;if(sw!==E.sw&&arms[1].w>.6)S.swish();E.sw=sw;
+   const mi=Math.round(o.m||0);if(mi!==E.mi&&mi&&E.mi!==undefined&&S.once('dk'+mi)){S.air(380,1500,.55,.16,1.2);S.tone(1900,1880,.35,.09,'sine',.3);S.tone(2850,2820,.25,.045,'sine',.31)}E.mi=mi;const sp2=!!o.spin&&o.spin<6.2;if(sp2&&!E.sp&&!S.up)S.spin();E.sp=sp2;
+   const hp=(y-B.hero.y)/(B.hero.e-B.hero.y),fl=hp<.55?0:hp<.565?1:hp<.58?2:hp<.6?3:hp<.61?4:5;if(fl!==E.fl&&E.fl!==undefined&&hp<.7&&fl&&S.once('bz'+fl))S.buzz();E.fl=fl;const hr=$('here').classList.contains('on');if(hr&&!E.hr&&S.once('here')){S.pop();S.tone(660,1320,.25,.12)}E.hr=hr;const gw=hp>.63&&hp<1;if(gw&&!E.gw&&S.once('glow'))S.glow();E.gw=gw;
+   L.forEach((m,i)=>{const q=word.visible&&m.userData.t>=.75;if(q&&!m.userData.dn&&S.once(zone+i))S.note(i);m.userData.dn=q})}
+  const any=rig.visible||word.visible||puffs.some(m=>m.visible);if(any||!blank)rd.render(sc,cam);blank=!any;
+ }
+ size();word.visible=true;puffs.forEach(m=>m.visible=true);rd.compile(sc,cam);rd.render(sc,cam);puffs.forEach(m=>m.visible=false);
+ const loop=n=>{if(!document.hidden)draw(n);if(!still)requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ if(still)addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});
+ return size;
+}
+let resize3=null;
+const plain=()=>{R.classList.add('no3d');addEventListener('scroll',()=>requestAnimationFrame(()=>page(scrollY,pose(scrollY))),{passive:true})};
+if(window.THREE)Promise.all(['letters.json','hair.json'].map(f=>fetch(f).then(r=>r.json()))).then(([d,h])=>{resize3=start(d,h)}).catch(e=>{console.error(e);plain()});else plain();
+let rw=innerWidth,rh=innerHeight;const re=()=>{measure();if(resize3)resize3();page(scrollY,pose(scrollY))};
+addEventListener('resize',()=>{if(innerWidth===rw&&Math.abs(innerHeight-rh)<130&&matchMedia('(pointer:coarse)').matches)return;rw=innerWidth;rh=innerHeight;re()});
+addEventListener('load',re);if(document.fonts)document.fonts.ready.then(re);
+
+}
+</script>
+</body>
+</html>
