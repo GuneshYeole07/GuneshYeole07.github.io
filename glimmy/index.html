@@ -88,17 +88,17 @@ nav .sp{flex:1}nav a.t{font-weight:800;text-decoration:none;margin-right:26px;pa
 <style>
 #likes{height:300vh;margin-bottom:-100vh;margin-bottom:-100svh}
 #lk{position:absolute;left:var(--g);right:var(--g);top:0;bottom:0;color:var(--fg);text-align:center;will-change:opacity}
-#lk h2{font:400 clamp(44px,6.6vw,104px)/1 Lilita,Impact,sans-serif;margin:0;padding-top:13vh}
-#lks{list-style:none;margin:7vh 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:2.2vw;align-items:center}
+#lk h2{font:400 clamp(44px,6vw,96px)/1 Lilita,Impact,sans-serif;margin:0;padding-top:12vh}#lks small{display:block;font:800 .42em/1.2 Figtree,sans-serif;font-size:max(12px,.42em);margin-top:.5em;text-wrap:balance}
+#lks{list-style:none;margin:5vh 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:2.2vw;align-items:center}
 #lks li{background:var(--c);color:var(--t);font:400 clamp(24px,3.3vw,60px)/1.02 Lilita,Impact,sans-serif;padding:.8em .35em;border-radius:1.1em;border:6px solid #fff;box-shadow:0 12px 26px rgba(89,8,40,.24);transform:scale(0);will-change:transform}
 #lk2{position:absolute;left:0;right:0;bottom:12vh;margin:0;font:400 clamp(40px,6vw,96px)/1.05 Lilita,Impact,sans-serif}#lk2 span{display:inline-block;transform:scale(0);will-change:transform}@media(min-width:761px){#lk2 br{display:none}}
-@media(max-width:760px){#lk2{bottom:2.6vh;font-size:min(10vw,5.3vh)}#lk h2{font-size:min(13vw,7.6vh);padding-top:82px}#lks{margin-top:3vh;display:block}#lks li{display:table;font-size:min(8vw,4.4vh);padding:.5em .8em;margin:0 0 1.5vh;white-space:nowrap}#lks li:nth-child(even){margin-left:auto}}
+@media(max-width:760px){#lk2{bottom:2.6vh;font-size:min(10vw,5.3vh)}#lk h2{font-size:min(9.3vw,6vh);line-height:1.04;padding-top:88px}#lks{margin-top:3.4vh;display:block}#lks li{display:table;font-size:min(8vw,3.9vh);padding:.4em .8em .45em;margin:0 0 1.5vh;white-space:nowrap}#lks small{font-size:.5em;margin-top:.25em}#lks li:nth-child(even){margin-left:auto}}
 @media(max-height:480px){#lk2{bottom:9vh;font-size:44px}#lk h2{padding-top:62px;font-size:40px}#lks{margin-top:3vh}#lks li{font-size:21px;padding:.5em}}
 #specials{height:640vh}
 .nm{position:absolute;left:var(--g);right:var(--g);top:44%;display:flex;justify-content:space-between;align-items:center;font:400 8.4vw/.9 Lilita,Impact,sans-serif;transform:translateY(-54%);opacity:0;will-change:opacity,transform}.nm span{width:29vw}.nm span:last-child{text-align:right}
 .inf{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;visibility:hidden}
 .inf .l{position:absolute;left:var(--g);bottom:9vh;max-width:18em}
-.inf .l b{display:block;font-size:26px;line-height:1.25;margin-top:4px}
+.inf .l b{display:block;font-size:26px;line-height:1.25;margin-top:4px}.inf .l i{display:block;font-style:normal;font-weight:500;font-size:18px;line-height:1.3;margin-top:4px}@media(max-width:1000px){.inf .l{max-width:26vw}.inf .l b{font-size:19px}.inf .l i{font-size:15px}}
 .inf .q{position:absolute;right:var(--g);bottom:9vh;display:flex;align-items:flex-end;text-align:right}
 .inf .q img{width:min(15vw,190px);height:auto;margin-right:20px}
 .inf .pr{font:400 44px/1 Lilita,Impact,sans-serif;margin-bottom:14px}
@@ -107,9 +107,9 @@ nav .sp{flex:1}nav a.t{font-weight:800;text-decoration:none;margin-right:26px;pa
 #opt select{display:block;background:rgba(255,255,255,.14);border-radius:14px;margin-top:3px;min-height:44px;padding:0 12px}#opt option{color:#590828;background:#fff}
 #smp{position:absolute;bottom:9vh;right:var(--g);font-weight:800}
 @media(max-width:760px){.nm{transform:none;top:88px;height:calc(100% - 88px - 128px);flex-direction:column;align-items:center;font-size:17vw}.nm span,.nm span:last-child{width:auto;text-align:center}
-#smp{bottom:18px;left:0;right:0;text-align:center;font-weight:500;font-size:14px}.inf .l{bottom:52px;right:var(--g);max-width:none;text-align:center}.inf .l b{font-size:20px}.inf .q{left:var(--g);bottom:48px;align-items:center;justify-content:space-between}.inf .q img{position:absolute;right:0;bottom:64px;width:92px;margin:0}.inf .q>div{display:flex;width:100%;align-items:center;justify-content:space-between}.inf .pr{margin:0;font-size:34px}}
+#smp{bottom:18px;left:0;right:0;text-align:center;font-weight:500;font-size:14px}.inf .l{bottom:52px;right:var(--g);max-width:none;text-align:center}.inf .l b{font-size:min(4.5vw,20px)}.inf .l i{font-size:min(3.8vw,15px);margin-top:2px}.inf .q{left:var(--g);bottom:48px;align-items:center;justify-content:space-between}.inf .q img{position:absolute;right:0;bottom:64px;width:92px;margin:0}.inf .q>div{display:flex;width:100%;align-items:center;justify-content:space-between}.inf .pr{margin:0;font-size:34px}}
 </style>
-<section id="likes" class="stack"><div class="pin back"><div id="lk"><h2>Glimmy likes these four things.</h2><ul id="lks"><li style="--c:#7a0f36;--t:#fff;--r:-5deg">Black Forest in a Cup</li><li style="--c:#b9dcff;--t:#590828;--r:4deg">Cookie Pie Latte</li><li style="--c:#fff;--t:#c2121c;--r:-3deg">Creamy Baileys</li><li style="--c:#2f5fc4;--t:#fff;--r:5deg">Mont Blanc</li></ul><p id="lk2"><span>Glimmy is</span> <span style="color:#c2121c">sweet,</span> <br><span>bold and</span> <span style="color:#1f4fae">playful.</span></p></div></div></section>
+<section id="likes" class="stack"><div class="pin back"><div id="lk"><h2>Glimmy likes these <br>four dessert coffees.</h2><ul id="lks"><li style="--c:#7a0f36;--t:#fff;--r:-5deg">Black Forest in a Cup<small>coffee, chocolate and a cherry</small></li><li style="--c:#b9dcff;--t:#590828;--r:4deg">Cookie Pie Latte<small>milky coffee, chocolate wafer</small></li><li style="--c:#fff;--t:#c2121c;--r:-3deg">Creamy Baileys<small>dark coffee, thick soft cream</small></li><li style="--c:#2f5fc4;--t:#fff;--r:5deg">Mont Blanc<small>coffee with a snowy cream top</small></li></ul><p id="lk2"><span>Glimmy is</span> <span style="color:#c2121c">sweet,</span> <br><span>bold and</span> <span style="color:#1f4fae">playful.</span></p></div></div></section>
 <section id="specials" class="stack">
   <div class="pin back" id="nms" aria-hidden="true"></div>
   <div class="pin front"><div id="infs"></div>
@@ -235,10 +235,10 @@ const hex=h=>[h>>16&255,h>>8&255,h&255],mixc=(a,b,t)=>{a=hex(a);b=hex(b);return 
 
 /* the four coffees: name, notes, roast, price, page, cup, text, print on cup */
 const P=[['Night Spark','Dark chocolate, walnut, brown sugar','Medium dark roast',480,0x3d0a1f,0xeba0b5,0xf8e3e8,0x590828],['Pink Hour','Strawberry, rose, honey','Light roast',560,0xf2b7c6,0x64092c,0x4a0a24,0xf8e3e8],['First Light','Orange, caramel, black tea','Medium roast',520,0xb8141d,0xf3e4d8,0xffffff,0xb8141d],['Slow Glow','Milk chocolate, fig, almond','Medium roast',500,0xf1e6db,0xc2121c,0x590828,0xffffff]];
-const Q=[['Black Forest|in a Cup','When coffee meets dessert.',0x7a0f36,0xf4a9bf,0xf8e3e8,0x590828],['Cookie|Pie Latte','Your cookie cravings, caffeinated.',0xb9dcff,0x64092c,0x590828,0x590828],['Creamy|Baileys','Smooth, creamy and worth coming back for.',0xf9c0d0,0x8fc4f7,0x590828,0x590828],['Mont|Blanc','A little out of the ordinary.',0x2f5fc4,0xf6ebe2,0xffffff,0x590828]];
+const Q=[['Black Forest|in a Cup','When coffee meets dessert.|Coffee, chocolate and a cherry on top.',0x7a0f36,0xf4a9bf,0xf8e3e8,0x590828],['Cookie|Pie Latte','Your cookie cravings, caffeinated.|Milky coffee with a chocolate wafer.',0xb9dcff,0x64092c,0x590828,0x590828],['Creamy|Baileys','Smooth, creamy and worth coming back for.|Dark coffee under thick, soft cream.',0xf9c0d0,0x8fc4f7,0x590828,0x590828],['Mont|Blanc','A little out of the ordinary.|Coffee with a snowy cream top.',0x2f5fc4,0xf6ebe2,0xffffff,0x590828]];
 const mul={250:1,500:1.9,1000:3.6},rs=n=>'₹'+n.toLocaleString('en-IN'),price=(i,s)=>Math.round(P[i][3]*mul[s]/10)*10,css=h=>'#'+h.toString(16).padStart(6,'0');
 $('nms').innerHTML=Q.map(q=>`<div class="nm" style="color:${css(q[4])};opacity:0">${q[0].split('|').map(w=>`<span>${w}</span>`).join('')}</div>`).join('');
-$('infs').innerHTML=Q.map(q=>`<article class="inf"><div class="l"><h3 style="position:absolute;clip:rect(0 0 0 0)">${q[0].replace('|',' ')}</h3><b>${q[1]}</b></div></article>`).join('');
+$('infs').innerHTML=Q.map(q=>`<article class="inf"><div class="l"><h3 style="position:absolute;clip:rect(0 0 0 0)">${q[0].replace('|',' ')}</h3><b>${q[1].split('|')[1]}</b><i>${q[1].split('|')[0]}</i></div></article>`).join('');
 $('grid').innerHTML=P.map(([n,t,r],i)=>`<article class="card"><img src="bag${i}.webp" width="420" height="560" alt="${n} coffee pack"><h3>${n}</h3><p>${t}</p><b data-p="${i}"></b><button type="button" data-add="${i}" aria-label="Add ${n} to bag">Add to bag</button></article>`).join('');
 const nms=[...document.querySelectorAll('.nm')],infs=[...document.querySelectorAll('.inf')],lks=[...document.querySelectorAll('#lks li')],lkw=[...document.querySelectorAll('#lk2 span')];
 let cart=[],nod=0;
